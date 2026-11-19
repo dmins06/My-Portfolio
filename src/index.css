@@ -1,0 +1,88 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-paper: #FAFAF8;
+    --text-ink: #111111;
+    --text-muted: #777777;
+    --border-rule: #E5E5E5;
+  }
+
+  html {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #FAFAF8;
+    color: #111111;
+  }
+
+  /* Custom Swiss Grid Background */
+  .swiss-grid-bg {
+    background-size: 48px 48px;
+    background-image: 
+      linear-gradient(to right, rgba(229, 229, 229, 0.55) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(229, 229, 229, 0.55) 1px, transparent 1px);
+  }
+
+  .swiss-dot-bg {
+    background-image: radial-gradient(#CCCCCC 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+
+  /* Subtle 1990s print grain overlay */
+  .print-noise {
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' opacity='0.025'/%3E%3C/svg%3E");
+  }
+}
+
+/* Editorial Label Utility */
+.tech-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 0.7rem;
+  text-transform: uppercase;
+  letter-spacing: 0.16em;
+  color: #777777;
+}
+
+/* Registration Crosshair Marks */
+.crosshair-corner {
+  position: relative;
+}
+.crosshair-corner::before,
+.crosshair-corner::after {
+  content: '';
+  position: absolute;
+  background-color: #111111;
+  pointer-events: none;
+}
+
+/* Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Custom minimal scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: #FAFAF8;
+  border-left: 1px solid #E5E5E5;
+}
+::-webkit-scrollbar-thumb {
+  background: #111111;
+}

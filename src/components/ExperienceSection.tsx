@@ -1,0 +1,236 @@
+import React, { useEffect, useRef } from 'react';
+import { Download, GraduationCap, MapPin } from 'lucide-react';
+import { motion } from 'framer-motion';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { PERSONAL_INFO, TIMELINE_ENTRIES } from '../data/portfolioData';
+
+gsap.registerPlugin(ScrollTrigger);
+
+export const ExperienceSection: React.FC = () => {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const timelineLineRef = useRef<HTMLDivElement | null>(null);
+
+  useEffect(() => {
+    if (!sectionRef.current) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const ctx = gsap.context(() => {
+      // Header reveal
+      gsap.fromTo(
+        '.exp-header-reveal',
+        { y: 34, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power4.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 85%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      // Left Education card reveal
+      gsap.fromTo(
+        '.exp-left-reveal',
+        { x: -30, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          duration: 0.85,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 78%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+
+      // Progressive vertical timeline line draw on scroll
+      if (timelineLineRef.current) {
+        gsap.fromTo(
+          timelineLineRef.current,
+          { scaleY: 0 },
+          {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 70%',
+              end: 'bottom 80%',
+              scrub: 0.5,
+            },
+          }
+        );
+      }
+
+      // Timeline items slide in
+      gsap.fromTo(
+        '.timeline-entry-reveal',
+        { y: 36, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          duration: 0.8,
+          stagger: 0.16,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 74%',
+            toggleActions: 'play none none reverse',
+          },
+        }
+      );
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
+  return (
+    <section
+      id="experience"
+      ref={sectionRef}
+      className="mx-auto max-w-[1440px] border-x border-b border-rule bg-paper"
+    >
+      {/* Top Section Header */}
+      <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
+        <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
+          <span className="exp-header-reveal tech-label">ABOUT &amp; EXPERIENCE</span>
+        </div>
+
+        <div className="md:col-span-8 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <h2 className="exp-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
+            About &amp; Experience.
+          </h2>
+
+          <motion.a
+            whileHover={{ y: -2 }}
+            whileTap={{ scale: 0.98 }}
+            href={PERSONAL_INFO.cvUrl}
+            download={PERSONAL_INFO.cvFileName}
+            data-cursor="DOWNLOAD"
+            className="exp-header-reveal inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-3 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors self-start sm:self-end"
+          >
+            <Download className="w-3.5 h-3.5" />
+            <span>Download CV (PDF)</span>
+          </motion.a>
+        </div>
+      </div>
+
+      {/* Main Split: Left Academic Background / Right Vertical Timeline */}
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Left Column: Academic Background */}
+        <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-paper">
+          <div className="exp-left-reveal space-y-8">
+            <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
+              <GraduationCap className="w-3.5 h-3.5 text-ink" />
+              <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
+                EDUCATION
+              </span>
+            </div>
+
+            <div className="space-y-3">
+              <h3 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-snug">
+                {PERSONAL_INFO.university}
+              </h3>
+              <div className="flex items-center gap-2 font-mono text-xs text-muted">
+                <MapPin className="w-3.5 h-3.5 text-ink" />
+                <span>{PERSONAL_INFO.location}</span>
+              </div>
+            </div>
+
+            {/* Structured Info Table */}
+            <div className="border-t border-rule divide-y divide-rule font-mono text-xs">
+              <div className="py-3.5 flex items-center justify-between">
+                <span className="text-muted uppercase tracking-technical">NAME</span>
+                <span className="text-ink font-semibold">{PERSONAL_INFO.fullName}</span>
+              </div>
+              <div className="py-3.5 flex items-center justify-between">
+                <span className="text-muted uppercase tracking-technical">MAJOR</span>
+                <span className="text-ink font-semibold">{PERSONAL_INFO.major}</span>
+              </div>
+              <div className="py-3.5 flex items-center justify-between">
+                <span className="text-muted uppercase tracking-technical">ROLE</span>
+                <span className="text-ink font-semibold">{PERSONAL_INFO.role}</span>
+              </div>
+            </div>
+
+            <div className="pt-2">
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={PERSONAL_INFO.cvUrl}
+                download={PERSONAL_INFO.cvFileName}
+                data-cursor="DOWNLOAD"
+                className="w-full inline-flex items-center justify-center gap-2.5 border border-ink bg-paper text-ink px-5 py-3.5 font-mono text-xs uppercase tracking-technical hover:bg-ink hover:text-paper transition-colors"
+              >
+                <Download className="w-4 h-4" />
+                <span>Download Full CV</span>
+              </motion.a>
+            </div>
+          </div>
+        </div>
+
+        {/* Right Column: Minimal Vertical Timeline */}
+        <div className="lg:col-span-7 p-6 sm:p-10 md:p-12">
+          <div className="relative ml-2 sm:ml-4 pl-6 sm:pl-10 space-y-12">
+            {/* Background Guide Line */}
+            <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-rule" />
+            {/* Scroll-Animated Ink Line */}
+            <div
+              ref={timelineLineRef}
+              className="absolute left-0 top-0 bottom-0 w-[1.5px] bg-ink origin-top"
+            />
+
+            {TIMELINE_ENTRIES.map((entry, idx) => (
+              <div key={entry.id} className="timeline-entry-reveal relative group">
+                <span
+                  className={`absolute -left-[28px] sm:-left-[44px] top-1.5 h-2.5 w-2.5 border border-ink transition-transform duration-300 group-hover:scale-125 ${
+                    idx === 0 ? 'bg-ink' : 'bg-paper group-hover:bg-ink'
+                  }`}
+                />
+
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-rule">
+                  <span className="font-mono text-xs font-semibold uppercase tracking-technical text-ink">
+                    {entry.institution}
+                  </span>
+                  <span className="font-mono text-xs uppercase tracking-technical text-muted">
+                    {entry.period}
+                  </span>
+                </div>
+
+                <div className="mt-4">
+                  <h4 className="font-mono text-xl sm:text-2xl font-bold tracking-tight text-ink">
+                    {entry.title}
+                  </h4>
+                </div>
+
+                <p className="mt-3 font-sans text-sm sm:text-base text-muted leading-relaxed">
+                  {entry.description}
+                </p>
+
+                <ul className="mt-4 space-y-1.5 pt-3 border-t border-rule/70">
+                  {entry.highlights.map((item) => (
+                    <li
+                      key={item}
+                      className="font-mono text-xs text-ink flex items-start gap-2.5"
+                    >
+                      <span className="text-muted select-none">—</span>
+                      <span>{item}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
