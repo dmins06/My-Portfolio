@@ -32,6 +32,17 @@ export interface TimelineEntry {
   highlights: string[];
 }
 
+export interface CertificateItem {
+  id: string;
+  index: string;
+  title: string;
+  issuer: string;
+  platform: string;
+  issuedDate: string;
+  recipient: string;
+  href: string;
+}
+
 export const PERSONAL_INFO = {
   brand: 'DIMINN.',
   name: 'Minh',
@@ -152,21 +163,22 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
   },
 ];
 
+export const EDUCATION_ENTRY: TimelineEntry = {
+  id: 'uth-degree',
+  period: '2024 — PRESENT',
+  title: 'B.S. in Data Science and Artificial Intelligence',
+  institution: 'University of Transport Ho Chi Minh City (UTH)',
+  location: 'Ho Chi Minh City, Vietnam',
+  description:
+    'Pursuing core theoretical and applied training in computational statistics, algorithmic systems, relational databases, and artificial intelligence.',
+  highlights: [
+    'Machine Learning & Statistical Pattern Recognition',
+    'Database Systems, SQL Architecture & Data Mining',
+    'Time Series Analysis & Data Structures and Algorithms',
+  ],
+};
+
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
-  {
-    id: 'uth-degree',
-    period: '2024 — PRESENT',
-    title: 'B.S. in Data Science and Artificial Intelligence',
-    institution: 'University of Transport Ho Chi Minh City (UTH)',
-    location: 'Ho Chi Minh City, Vietnam',
-    description:
-      'Pursuing core theoretical and applied training in computational statistics, algorithmic systems, relational databases, and artificial intelligence.',
-    highlights: [
-      'Machine Learning & Statistical Pattern Recognition',
-      'Database Systems, SQL Architecture & Data Mining',
-      'Time Series Analysis & Data Structures and Algorithms',
-    ],
-  },
   {
     id: 'data-pipelines-research',
     period: '2026',
@@ -192,7 +204,40 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     highlights: [
       'Document ingestion, chunking, and Retrieval-Augmented Generation (RAG)',
       'Backend API design with FastAPI, TypeScript, and relational storage',
-      'Gemini Certified Student — University (Google for Education)',
     ],
   },
 ];
+
+export const CERTIFICATES: CertificateItem[] = [
+  {
+    id: 'ibm-data-literacy',
+    index: '01',
+    title: 'Data Literacy',
+    issuer: 'IBM SkillsBuild',
+    platform: 'Credly',
+    issuedDate: '2026',
+    recipient: 'Le Hoang Duy Minh',
+    href: 'https://www.credly.com/go/1vU9oCAI',
+  },
+  {
+    id: 'ibm-generative-ai',
+    index: '02',
+    title: 'Generative AI in Action',
+    issuer: 'IBM SkillsBuild',
+    platform: 'Credly',
+    issuedDate: '2026',
+    recipient: 'Le Hoang Duy Minh',
+    href: 'https://www.credly.com/badges/450fd78f-c282-4217-bdca-d84a91ff963e',
+  },
+  {
+    id: 'google-gemini-student',
+    index: '03',
+    title: 'Gemini Certified University Student',
+    issuer: 'Google for Education',
+    platform: 'Accredible',
+    issuedDate: '2025 — 2028',
+    recipient: 'Le Hoang Duy Minh',
+    href: 'https://edu.google.accredible.com/4e20f6cf-4d03-4e45-9460-07f37aa16644#acc.cxAU9p2j',
+  },
+];
+

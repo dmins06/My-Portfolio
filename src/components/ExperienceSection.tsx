@@ -1,9 +1,9 @@
 import React, { useEffect, useRef } from 'react';
-import { Download, GraduationCap, MapPin } from 'lucide-react';
+import { Download, FolderGit2, GraduationCap, MapPin } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PERSONAL_INFO, TIMELINE_ENTRIES } from '../data/portfolioData';
+import { EDUCATION_ENTRY, PERSONAL_INFO, TIMELINE_ENTRIES } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -104,12 +104,12 @@ export const ExperienceSection: React.FC = () => {
       {/* Top Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="exp-header-reveal tech-label">ABOUT &amp; EXPERIENCE</span>
+          <span className="exp-header-reveal tech-label">EDUCATION &amp; EXPERIENCE</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="exp-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            About &amp; Experience.
+            Education &amp; Projects.
           </h2>
 
           <motion.a
@@ -126,41 +126,65 @@ export const ExperienceSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split: Left Academic Background / Right Vertical Timeline */}
+      {/* Main Split: Left Education / Right Project Experience */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
-        {/* Left Column: Academic Background */}
+        {/* Left Column: Education (UTH) */}
         <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-paper">
-          <div className="exp-left-reveal space-y-8">
-            <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
-              <GraduationCap className="w-3.5 h-3.5 text-ink" />
-              <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                EDUCATION
+          <div className="exp-left-reveal space-y-6">
+            <div className="flex items-center justify-between">
+              <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
+                <GraduationCap className="w-3.5 h-3.5 text-ink" />
+                <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
+                  EDUCATION
+                </span>
+              </div>
+              <span className="font-mono text-xs uppercase tracking-technical text-muted">
+                {EDUCATION_ENTRY.period}
               </span>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-2">
               <h3 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-snug">
-                {PERSONAL_INFO.university}
+                {EDUCATION_ENTRY.institution}
               </h3>
-              <div className="flex items-center gap-2 font-mono text-xs text-muted">
+              <div className="font-mono text-sm font-semibold text-ink">
+                {EDUCATION_ENTRY.title}
+              </div>
+              <div className="flex items-center gap-2 font-mono text-xs text-muted pt-1">
                 <MapPin className="w-3.5 h-3.5 text-ink" />
-                <span>{PERSONAL_INFO.location}</span>
+                <span>{EDUCATION_ENTRY.location}</span>
               </div>
             </div>
 
+            <p className="font-sans text-sm sm:text-base text-muted leading-relaxed pt-2 border-t border-rule">
+              {EDUCATION_ENTRY.description}
+            </p>
+
+            {/* Core Coursework / Highlights */}
+            <div className="space-y-2.5 pt-2">
+              <div className="tech-label">KEY COURSEWORK</div>
+              <ul className="space-y-2 border-t border-rule pt-3">
+                {EDUCATION_ENTRY.highlights.map((item) => (
+                  <li
+                    key={item}
+                    className="font-mono text-xs text-ink flex items-start gap-2.5"
+                  >
+                    <span className="text-muted select-none">—</span>
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
             {/* Structured Info Table */}
-            <div className="border-t border-rule divide-y divide-rule font-mono text-xs">
-              <div className="py-3.5 flex items-center justify-between">
-                <span className="text-muted uppercase tracking-technical">NAME</span>
+            <div className="border-t border-rule divide-y divide-rule font-mono text-xs pt-2">
+              <div className="py-3 flex items-center justify-between">
+                <span className="text-muted uppercase tracking-technical">STUDENT</span>
                 <span className="text-ink font-semibold">{PERSONAL_INFO.fullName}</span>
               </div>
-              <div className="py-3.5 flex items-center justify-between">
+              <div className="py-3 flex items-center justify-between">
                 <span className="text-muted uppercase tracking-technical">MAJOR</span>
                 <span className="text-ink font-semibold">{PERSONAL_INFO.major}</span>
-              </div>
-              <div className="py-3.5 flex items-center justify-between">
-                <span className="text-muted uppercase tracking-technical">ROLE</span>
-                <span className="text-ink font-semibold">{PERSONAL_INFO.role}</span>
               </div>
             </div>
 
@@ -180,8 +204,20 @@ export const ExperienceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Minimal Vertical Timeline */}
+        {/* Right Column: Project Experience Timeline (Separate from Education) */}
         <div className="lg:col-span-7 p-6 sm:p-10 md:p-12">
+          <div className="timeline-entry-reveal mb-8 flex items-center justify-between">
+            <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
+              <FolderGit2 className="w-3.5 h-3.5 text-ink" />
+              <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
+                PROJECT EXPERIENCE
+              </span>
+            </div>
+            <span className="font-mono text-xs uppercase tracking-technical text-muted">
+              2026
+            </span>
+          </div>
+
           <div className="relative ml-2 sm:ml-4 pl-6 sm:pl-10 space-y-12">
             {/* Background Guide Line */}
             <div className="absolute left-0 top-0 bottom-0 w-[1px] bg-rule" />

@@ -6,11 +6,12 @@ import { Hero } from './components/Hero';
 import { ProjectsSection } from './components/ProjectsSection';
 import { StackSection } from './components/StackSection';
 import { ExperienceSection } from './components/ExperienceSection';
+import { CertificatesSection } from './components/CertificatesSection';
 import { GithubSection } from './components/GithubSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 
-const SECTION_IDS = ['hero', 'work', 'stack', 'experience', 'contact'];
+const SECTION_IDS = ['hero', 'work', 'stack', 'experience', 'certificates', 'contact'];
 
 export const App: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
@@ -54,6 +55,7 @@ export const App: React.FC = () => {
         <ProjectsSection />
         <StackSection />
         <ExperienceSection />
+        <CertificatesSection />
         <GithubSection />
         <ContactSection />
       </main>
