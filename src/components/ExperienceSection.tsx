@@ -24,13 +24,14 @@ export const ExperienceSection: React.FC = () => {
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
+          duration: 0.8,
           stagger: 0.1,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
+            start: 'top 86%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -42,12 +43,13 @@ export const ExperienceSection: React.FC = () => {
         {
           x: 0,
           opacity: 1,
-          duration: 0.85,
+          duration: 0.8,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+            start: 'top 82%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -62,28 +64,29 @@ export const ExperienceSection: React.FC = () => {
             ease: 'none',
             scrollTrigger: {
               trigger: sectionRef.current,
-              start: 'top 70%',
-              end: 'bottom 80%',
-              scrub: 0.5,
+              start: 'top 75%',
+              end: 'bottom 75%',
+              scrub: 0.4,
             },
           }
         );
       }
 
-      // Timeline items slide in
+      // Timeline items slide in (both scroll down & scroll up)
       gsap.fromTo(
         '.timeline-entry-reveal',
         { y: 36, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
-          stagger: 0.16,
+          duration: 0.75,
+          stagger: 0.14,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 74%',
-            toggleActions: 'play none none reverse',
+            start: 'top 80%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );

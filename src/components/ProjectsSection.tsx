@@ -314,23 +314,23 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Modern scroll-triggered clip-path + scale entrance
+      // Modern scroll-triggered clip-path + scale entrance (both scroll down and scroll up)
       if (visualWrapRef.current) {
         gsap.fromTo(
           visualWrapRef.current,
-          { clipPath: 'inset(18% 14% 18% 14%)', opacity: 0, y: 40, scale: 0.94 },
+          { clipPath: 'inset(16% 12% 16% 12%)', opacity: 0, y: 36, scale: 0.94 },
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             opacity: 1,
             y: 0,
             scale: 1,
-            duration: 1.05,
+            duration: 0.95,
             ease: 'power4.out',
-            clearProps: 'clipPath',
             scrollTrigger: {
               trigger: rowRef.current,
-              start: 'top 84%',
-              toggleActions: 'play none none reverse',
+              start: 'top 86%',
+              end: 'bottom 14%',
+              toggleActions: 'play reverse play reverse',
             },
           }
         );
@@ -343,12 +343,13 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
           {
             yPercent: 0,
             opacity: 1,
-            duration: 0.8,
+            duration: 0.75,
             ease: 'power4.out',
             scrollTrigger: {
               trigger: rowRef.current,
-              start: 'top 85%',
-              toggleActions: 'play none none reverse',
+              start: 'top 86%',
+              end: 'bottom 14%',
+              toggleActions: 'play reverse play reverse',
             },
           }
         );
@@ -356,17 +357,18 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
 
       gsap.fromTo(
         '.project-stagger-item',
-        { y: 32, opacity: 0 },
+        { y: 30, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.75,
-          stagger: 0.09,
+          duration: 0.7,
+          stagger: 0.08,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: rowRef.current,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse',
+            start: 'top 84%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -543,8 +545,9 @@ export const ProjectsSection: React.FC = () => {
           ease: 'power4.out',
           scrollTrigger: {
             trigger: headerRef.current,
-            start: 'top 86%',
-            toggleActions: 'play none none reverse',
+            start: 'top 88%',
+            end: 'bottom 12%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );

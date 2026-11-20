@@ -23,7 +23,7 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Staggered headline & text line-by-line entrance
+      // Staggered headline & text line-by-line entrance (re-triggers on scroll up & down)
       gsap.fromTo(
         '.hero-reveal-line',
         { yPercent: 105, opacity: 0, rotateX: -15 },
@@ -31,10 +31,15 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
           yPercent: 0,
           opacity: 1,
           rotateX: 0,
-          duration: 0.95,
-          stagger: 0.09,
+          duration: 0.9,
+          stagger: 0.08,
           ease: 'power4.out',
-          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 90%',
+            end: 'bottom 12%',
+            toggleActions: 'play reverse play reverse',
+          },
         }
       );
 
@@ -44,8 +49,14 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 1.1,
+          duration: 1.05,
           ease: 'expo.out',
+          scrollTrigger: {
+            trigger: sectionRef.current,
+            start: 'top 90%',
+            end: 'bottom 12%',
+            toggleActions: 'play reverse play reverse',
+          },
         }
       );
 
@@ -57,10 +68,14 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
           {
             clipPath: 'inset(0% 0% 0% 0%)',
             y: 0,
-            duration: 1.15,
-            delay: 0.15,
+            duration: 1.05,
             ease: 'power4.out',
-            clearProps: 'clipPath,transform',
+            scrollTrigger: {
+              trigger: sectionRef.current,
+              start: 'top 90%',
+              end: 'bottom 12%',
+              toggleActions: 'play reverse play reverse',
+            },
           }
         );
       }

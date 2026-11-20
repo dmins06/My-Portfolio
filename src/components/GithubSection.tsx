@@ -116,30 +116,32 @@ export const GithubSection: React.FC = () => {
         {
           y: 0,
           opacity: 1,
-          duration: 0.8,
+          duration: 0.75,
           stagger: 0.1,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse',
+            start: 'top 86%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
 
       gsap.fromTo(
         '.gh-week-col',
-        { opacity: 0, scaleY: 0.4 },
+        { opacity: 0, scaleY: 0.35 },
         {
           opacity: 1,
           scaleY: 1,
           duration: 0.45,
-          stagger: 0.01,
+          stagger: 0.008,
           ease: 'power2.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 76%',
-            toggleActions: 'play none none reverse',
+            start: 'top 82%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );

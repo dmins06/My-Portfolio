@@ -49,13 +49,14 @@ export const ContactSection: React.FC = () => {
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.12,
+          duration: 0.8,
+          stagger: 0.1,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 82%',
-            toggleActions: 'play none none reverse',
+            start: 'top 86%',
+            end: 'bottom 12%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );

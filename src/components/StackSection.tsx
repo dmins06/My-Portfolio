@@ -119,13 +119,14 @@ export const StackSection: React.FC = () => {
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
+          duration: 0.8,
           stagger: 0.1,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 85%',
-            toggleActions: 'play none none reverse',
+            start: 'top 86%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -133,17 +134,18 @@ export const StackSection: React.FC = () => {
       // Column cards staggered slide-up
       gsap.fromTo(
         '.stack-col-card',
-        { y: 45, opacity: 0 },
+        { y: 42, opacity: 0 },
         {
           y: 0,
           opacity: 1,
-          duration: 0.85,
-          stagger: 0.14,
+          duration: 0.8,
+          stagger: 0.12,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 78%',
-            toggleActions: 'play none none reverse',
+            start: 'top 82%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -153,13 +155,14 @@ export const StackSection: React.FC = () => {
         { scaleX: 0 },
         {
           scaleX: 1,
-          duration: 0.95,
-          stagger: 0.15,
+          duration: 0.9,
+          stagger: 0.14,
           ease: 'expo.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 76%',
-            toggleActions: 'play none none reverse',
+            start: 'top 80%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
@@ -170,13 +173,14 @@ export const StackSection: React.FC = () => {
         {
           y: 0,
           opacity: 1,
-          duration: 0.55,
-          stagger: 0.035,
+          duration: 0.5,
+          stagger: 0.03,
           ease: 'power3.out',
           scrollTrigger: {
             trigger: sectionRef.current,
-            start: 'top 72%',
-            toggleActions: 'play none none reverse',
+            start: 'top 78%',
+            end: 'bottom 14%',
+            toggleActions: 'play reverse play reverse',
           },
         }
       );
