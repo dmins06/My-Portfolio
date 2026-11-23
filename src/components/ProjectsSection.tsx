@@ -508,8 +508,14 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
                 {project.number}
               </span>
             </div>
-            <div className="text-right font-mono text-xs uppercase tracking-technical text-muted">
-              {project.year}
+            <div className="text-right font-mono text-xs uppercase tracking-technical space-y-1.5">
+              <div className="text-muted">{project.year}</div>
+              {project.statusBadge && (
+                <div className="inline-flex items-center gap-1.5 border border-ink px-2.5 py-0.5 text-[10px] font-semibold text-ink bg-paper">
+                  <span className="h-1.5 w-1.5 rounded-full bg-ink animate-pulse" />
+                  <span>{project.statusBadge}</span>
+                </div>
+              )}
             </div>
           </div>
 
@@ -636,12 +642,13 @@ export const ProjectsSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // Support URL hash #case-study-otter-assistant for direct sharing
+  // Support URL hash #case-study-<id> for direct sharing
   useEffect(() => {
     const checkHash = () => {
-      if (window.location.hash === '#otter-assistant' || window.location.hash === '#case-study-otter-assistant') {
-        const otter = PROJECTS.find((p) => p.id === 'otter-assistant');
-        if (otter) setSelectedCaseStudy(otter);
+      const hash = window.location.hash.replace('#case-study-', '').replace('#', '');
+      const matched = PROJECTS.find((p) => p.id === hash && p.caseStudy);
+      if (matched) {
+        setSelectedCaseStudy(matched);
       }
     };
     checkHash();

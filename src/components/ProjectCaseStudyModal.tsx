@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, CheckCircle2, Cpu, Github, Layers, Shield, Terminal, X } from 'lucide-react';
+import { ArrowUpRight, CheckCircle2, Cpu, Globe, Github, Layers, Shield, Terminal, X } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ProjectItem } from '../data/portfolioData';
 
@@ -7,6 +7,776 @@ interface ProjectCaseStudyModalProps {
   project: ProjectItem | null;
   onClose: () => void;
 }
+
+const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  if (project.id === 'nexamin') {
+    return (
+      <svg
+        viewBox="0 0 880 310"
+        className="w-full min-w-[680px] h-auto block"
+        role="img"
+        aria-label="Sơ đồ kiến trúc kỹ thuật của Nexamin gồm React 18 Frontend, FastAPI Async Backend, Emin AI RAG Pipeline, PostgreSQL pgvector, Redis Celery và MinIO S3"
+      >
+        <rect width="880" height="310" fill="#FAFAF8" />
+        <rect
+          x="12"
+          y="12"
+          width="856"
+          height="286"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+
+        {/* Top Bar */}
+        <rect x="12" y="12" width="856" height="32" fill="#111111" />
+        <text
+          x="26"
+          y="32"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10.5"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          NEXAMIN // SYSTEM TOPOLOGY (REACT 18 · ASYNC FASTAPI · EMIN AI RAG · PGVECTOR · CELERY · MINIO)
+        </text>
+
+        {/* Column 1: Client Layer */}
+        <g transform="translate(32, 66)">
+          <rect
+            x="0"
+            y="0"
+            width="175"
+            height="96"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.2"
+          />
+          <text
+            x="14"
+            y="24"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9"
+            fill="#777777"
+          >
+            CLIENT 01 // WEB SPA
+          </text>
+          <text
+            x="14"
+            y="46"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="11"
+            fontWeight="700"
+            fill="#111111"
+          >
+            React 18 + Vite
+          </text>
+          <text
+            x="14"
+            y="66"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8.5"
+            fill="#777777"
+          >
+            TypeScript · React Router 7
+          </text>
+
+          <rect
+            x="0"
+            y="116"
+            width="175"
+            height="96"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.2"
+          />
+          <text
+            x="14"
+            y="140"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9"
+            fill="#777777"
+          >
+            CLIENT 02 // WORKSPACE
+          </text>
+          <text
+            x="14"
+            y="162"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="11"
+            fontWeight="700"
+            fill="#111111"
+          >
+            CodeMirror 6 &amp; WASI
+          </text>
+          <text
+            x="14"
+            y="182"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8.5"
+            fill="#777777"
+          >
+            In-Browser Code · SQL.js · 3D
+          </text>
+        </g>
+
+        {/* Column 2: Async FastAPI Core */}
+        <g transform="translate(255, 66)">
+          <rect
+            x="0"
+            y="0"
+            width="350"
+            height="212"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.5"
+          />
+          <rect x="0" y="0" width="350" height="28" fill="#111111" />
+          <text
+            x="14"
+            y="18"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="10"
+            fontWeight="700"
+            fill="#FAFAF8"
+          >
+            FASTAPI ASYNC BACKEND (/api/v1)
+          </text>
+
+          <rect
+            x="16"
+            y="44"
+            width="152"
+            height="72"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1"
+          />
+          <text
+            x="26"
+            y="66"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9.5"
+            fontWeight="700"
+            fill="#111111"
+          >
+            Academic &amp; Social
+          </text>
+          <text
+            x="26"
+            y="84"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            426 Universities · 6,783
+          </text>
+          <text
+            x="26"
+            y="98"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            Programs · Quizzes · Feed
+          </text>
+
+          <rect
+            x="182"
+            y="44"
+            width="152"
+            height="72"
+            fill="#111111"
+          />
+          <text
+            x="192"
+            y="66"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9.5"
+            fontWeight="700"
+            fill="#FAFAF8"
+          >
+            Emin AI &amp; RAG Engine
+          </text>
+          <text
+            x="192"
+            y="84"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#E5E5E5"
+          >
+            PDF/DOCX/PPTX/TXT Parse
+          </text>
+          <text
+            x="192"
+            y="98"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#E5E5E5"
+          >
+            Cited Context Retrieval
+          </text>
+
+          <rect
+            x="16"
+            y="128"
+            width="152"
+            height="68"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1"
+          />
+          <text
+            x="26"
+            y="150"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9.5"
+            fontWeight="700"
+            fill="#111111"
+          >
+            Security &amp; Quota
+          </text>
+          <text
+            x="26"
+            y="168"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            JWT · Argon2 · SlowAPI
+          </text>
+          <text
+            x="26"
+            y="182"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            AI Quota &amp; Upload Limits
+          </text>
+
+          <rect
+            x="182"
+            y="128"
+            width="152"
+            height="68"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1"
+          />
+          <text
+            x="192"
+            y="150"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="9.5"
+            fontWeight="700"
+            fill="#111111"
+          >
+            Celery &amp; Storage
+          </text>
+          <text
+            x="192"
+            y="168"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            Async Document Tasks
+          </text>
+          <text
+            x="192"
+            y="182"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8"
+            fill="#777777"
+          >
+            Local / S3 / MinIO Adapter
+          </text>
+        </g>
+
+        {/* Column 3: Data, Vector & Storage */}
+        <g transform="translate(652, 66)">
+          <rect
+            x="0"
+            y="0"
+            width="196"
+            height="62"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.2"
+          />
+          <text
+            x="14"
+            y="24"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="10"
+            fontWeight="700"
+            fill="#111111"
+          >
+            PostgreSQL + pgvector
+          </text>
+          <text
+            x="14"
+            y="44"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8.5"
+            fill="#777777"
+          >
+            AsyncAlchemy 2.0 · Alembic
+          </text>
+
+          <rect
+            x="0"
+            y="75"
+            width="196"
+            height="62"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.2"
+          />
+          <text
+            x="14"
+            y="99"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="10"
+            fontWeight="700"
+            fill="#111111"
+          >
+            Redis + Celery Broker
+          </text>
+          <text
+            x="14"
+            y="119"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8.5"
+            fill="#777777"
+          >
+            Task Queue &amp; Rate Cache
+          </text>
+
+          <rect
+            x="0"
+            y="150"
+            width="196"
+            height="62"
+            fill="#FAFAF8"
+            stroke="#111111"
+            strokeWidth="1.2"
+          />
+          <text
+            x="14"
+            y="174"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="10"
+            fontWeight="700"
+            fill="#111111"
+          >
+            Gemini API &amp; MinIO/S3
+          </text>
+          <text
+            x="14"
+            y="194"
+            fontFamily="IBM Plex Mono, monospace"
+            fontSize="8.5"
+            fill="#777777"
+          >
+            LLM Provider · Object Store
+          </text>
+        </g>
+
+        {/* Connectors */}
+        <line x1="207" y1="114" x2="255" y2="114" stroke="#111111" strokeWidth="1.5" />
+        <line x1="207" y1="226" x2="255" y2="226" stroke="#111111" strokeWidth="1.5" />
+        <line x1="605" y1="97" x2="652" y2="97" stroke="#111111" strokeWidth="1.5" />
+        <line x1="605" y1="172" x2="652" y2="172" stroke="#111111" strokeWidth="1.5" />
+        <line x1="605" y1="247" x2="652" y2="247" stroke="#111111" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 880 310"
+      className="w-full min-w-[680px] h-auto block"
+      role="img"
+      aria-label="Sơ đồ kiến trúc kỹ thuật của Otter Assistant gồm React Frontend, Telegram Bot, FastAPI Backend, AI Agent Gemini, APScheduler, MySQL và Redis"
+    >
+      <rect width="880" height="310" fill="#FAFAF8" />
+      <rect
+        x="12"
+        y="12"
+        width="856"
+        height="286"
+        fill="none"
+        stroke="#111111"
+        strokeWidth="1.2"
+      />
+
+      {/* Top Bar */}
+      <rect x="12" y="12" width="856" height="32" fill="#111111" />
+      <text
+        x="26"
+        y="32"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="#FAFAF8"
+      >
+        OTTER ASSISTANT // SYSTEM TOPOLOGY (REACT 19 · FASTAPI · GEMINI AGENT · MYSQL · REDIS · TELEGRAM)
+      </text>
+
+      {/* Column 1: Clients */}
+      <g transform="translate(32, 66)">
+        <rect
+          x="0"
+          y="0"
+          width="175"
+          height="96"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+        <text
+          x="14"
+          y="24"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9"
+          fill="#777777"
+        >
+          CLIENT 01 // WEB
+        </text>
+        <text
+          x="14"
+          y="46"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="11"
+          fontWeight="700"
+          fill="#111111"
+        >
+          React 19 + Vite
+        </text>
+        <text
+          x="14"
+          y="66"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#777777"
+        >
+          TypeScript UI (Nginx)
+        </text>
+
+        <rect
+          x="0"
+          y="116"
+          width="175"
+          height="96"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+        <text
+          x="14"
+          y="140"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9"
+          fill="#777777"
+        >
+          CLIENT 02 // MESSAGING
+        </text>
+        <text
+          x="14"
+          y="162"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="11"
+          fontWeight="700"
+          fill="#111111"
+        >
+          Telegram Bot
+        </text>
+        <text
+          x="14"
+          y="182"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#777777"
+        >
+          HTTPS Webhook + OTP Link
+        </text>
+      </g>
+
+      {/* Column 2: FastAPI Core */}
+      <g transform="translate(255, 66)">
+        <rect
+          x="0"
+          y="0"
+          width="350"
+          height="212"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.5"
+        />
+        <rect x="0" y="0" width="350" height="28" fill="#111111" />
+        <text
+          x="14"
+          y="18"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          FASTAPI BACKEND CORE (/api/v1)
+        </text>
+
+        <rect
+          x="16"
+          y="44"
+          width="152"
+          height="72"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1"
+        />
+        <text
+          x="26"
+          y="66"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9.5"
+          fontWeight="700"
+          fill="#111111"
+        >
+          Academic Services
+        </text>
+        <text
+          x="26"
+          y="84"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          Schedules, Subjects,
+        </text>
+        <text
+          x="26"
+          y="98"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          Assignments, Portal/LMS
+        </text>
+
+        <rect
+          x="182"
+          y="44"
+          width="152"
+          height="72"
+          fill="#111111"
+        />
+        <text
+          x="192"
+          y="66"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9.5"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          AI Agent &amp; Tools
+        </text>
+        <text
+          x="192"
+          y="84"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#E5E5E5"
+        >
+          LLM Provider Interface
+        </text>
+        <text
+          x="192"
+          y="98"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#E5E5E5"
+        >
+          Memory &amp; Tool Executor
+        </text>
+
+        <rect
+          x="16"
+          y="128"
+          width="152"
+          height="68"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1"
+        />
+        <text
+          x="26"
+          y="150"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9.5"
+          fontWeight="700"
+          fill="#111111"
+        >
+          Auth &amp; Security
+        </text>
+        <text
+          x="26"
+          y="168"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          JWT, Fernet Encryption
+        </text>
+        <text
+          x="26"
+          y="182"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          Rate Limit &amp; Isolation
+        </text>
+
+        <rect
+          x="182"
+          y="128"
+          width="152"
+          height="68"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1"
+        />
+        <text
+          x="192"
+          y="150"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="9.5"
+          fontWeight="700"
+          fill="#111111"
+        >
+          APScheduler Worker
+        </text>
+        <text
+          x="192"
+          y="168"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          Reminders, Summaries
+        </text>
+        <text
+          x="192"
+          y="182"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#777777"
+        >
+          Idempotent Job Locks
+        </text>
+      </g>
+
+      {/* Column 3: Data & External AI */}
+      <g transform="translate(652, 66)">
+        <rect
+          x="0"
+          y="0"
+          width="196"
+          height="62"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+        <text
+          x="14"
+          y="24"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fontWeight="700"
+          fill="#111111"
+        >
+          Google Gemini API
+        </text>
+        <text
+          x="14"
+          y="44"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#777777"
+        >
+          google-genai SDK
+        </text>
+
+        <rect
+          x="0"
+          y="75"
+          width="196"
+          height="62"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+        <text
+          x="14"
+          y="99"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fontWeight="700"
+          fill="#111111"
+        >
+          MySQL 8.4 Database
+        </text>
+        <text
+          x="14"
+          y="119"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#777777"
+        >
+          SQLAlchemy 2.0 + Alembic
+        </text>
+
+        <rect
+          x="0"
+          y="150"
+          width="196"
+          height="62"
+          fill="#FAFAF8"
+          stroke="#111111"
+          strokeWidth="1.2"
+        />
+        <text
+          x="14"
+          y="174"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fontWeight="700"
+          fill="#111111"
+        >
+          Redis 7 Alpine
+        </text>
+        <text
+          x="14"
+          y="194"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#777777"
+        >
+          Cache &amp; Distributed Locks
+        </text>
+      </g>
+
+      {/* Connectors */}
+      <line x1="207" y1="114" x2="255" y2="114" stroke="#111111" strokeWidth="1.5" />
+      <line x1="207" y1="226" x2="255" y2="226" stroke="#111111" strokeWidth="1.5" />
+      <line x1="605" y1="97" x2="652" y2="97" stroke="#111111" strokeWidth="1.5" />
+      <line x1="605" y1="172" x2="652" y2="172" stroke="#111111" strokeWidth="1.5" />
+      <line x1="605" y1="247" x2="652" y2="247" stroke="#111111" strokeWidth="1.5" />
+    </svg>
+  );
+};
 
 export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   project,
@@ -93,9 +863,15 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             </div>
 
-            {/* Hero Header & Official Banner */}
+            {/* Hero Header & Visual Banner */}
             <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-rule">
-              <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-rule">
+              <div
+                className={`${
+                  project.bannerImage
+                    ? 'lg:col-span-6 border-b lg:border-b-0 lg:border-r border-rule'
+                    : 'lg:col-span-12'
+                } p-6 sm:p-10 flex flex-col justify-between`}
+              >
                 <div className="space-y-4">
                   <div className="inline-flex items-center gap-2 border border-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical">
                     <span>{project.role}</span>
@@ -112,7 +888,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                     “{caseStudy.slogan}”
                   </p>
 
-                  <div className="space-y-3 pt-2">
+                  <div className="space-y-3 pt-2 max-w-3xl">
                     {caseStudy.overview.map((paragraph, idx) => (
                       <p
                         key={idx}
@@ -149,14 +925,15 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
 
-                    {project.portfolioUrl && (
+                    {project.liveUrl && (
                       <a
-                        href={project.portfolioUrl}
+                        href={project.liveUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-2 bg-paper text-ink px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors"
                       >
-                        <span>Portfolio Reference</span>
+                        <Globe className="w-3.5 h-3.5" />
+                        <span>Live Deployment</span>
                         <ArrowUpRight className="w-3.5 h-3.5" />
                       </a>
                     )}
@@ -164,9 +941,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 </div>
               </div>
 
-              {/* Right Column: Official Banner Image */}
-              <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center bg-paper swiss-grid-bg">
-                {project.bannerImage && (
+              {/* Right Column: Official Banner Image (if project has one) */}
+              {project.bannerImage && (
+                <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center bg-paper swiss-grid-bg">
                   <div className="border border-ink bg-paper overflow-hidden">
                     <img
                       src={project.bannerImage}
@@ -182,8 +959,8 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                       <span>YEAR // {project.year}</span>
                     </div>
                   </div>
-                )}
-              </div>
+                </div>
+              )}
             </div>
 
             {/* Problem & Solution Grid */}
@@ -191,7 +968,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               <div className="md:col-span-6 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-rule space-y-4">
                 <div className="tech-label">01 // VẤN ĐỀ THỰC TẾ (PROBLEM)</div>
                 <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
-                  Phân mảnh thông tin học tập của sinh viên
+                  {caseStudy.problem.title}
                 </h3>
                 <p className="font-sans text-sm sm:text-base text-muted leading-relaxed">
                   {caseStudy.problem.summary}
@@ -216,9 +993,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <div className="space-y-4">
                   <div className="tech-label">02 // GIẢI PHÁP (SOLUTION)</div>
                   <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
-                    Nền tảng học tập tập trung kết hợp AI Agent &amp; Telegram
+                    {caseStudy.solution.title}
                   </h3>
-                  {caseStudy.solution.map((paragraph, i) => (
+                  {caseStudy.solution.paragraphs.map((paragraph, i) => (
                     <p
                       key={i}
                       className="font-sans text-sm sm:text-base text-muted leading-relaxed"
@@ -232,12 +1009,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <div className="border border-ink p-5 bg-paper space-y-3">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-technical text-ink">
                     <Shield className="w-4 h-4" />
-                    <span>TRẠNG THÁI XÁC MINH MÃ NGUỒN</span>
+                    <span>TRẠNG THÁI XÁC MINH MÃ NGUỒN ({caseStudy.repoBadge})</span>
                   </div>
                   <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed">
-                    Toàn bộ tính năng dưới đây được đối chiếu trực tiếp từ repository{' '}
-                    <code className="font-mono text-ink">dmins06/OtterAssistant</code>{' '}
-                    (FastAPI routes, SQLAlchemy models, Gemini tool-calling agent, APScheduler jobs, Telegram webhook &amp; Docker Compose).
+                    {caseStudy.verifiedSummary}
                   </p>
                 </div>
               </div>
@@ -248,7 +1023,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="tech-label">03 // CÁC TÍNH NĂNG CHÍNH (VERIFIED KEY FEATURES)</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
-                  4 CORE FUNCTIONAL MODULES
+                  {caseStudy.keyFeatures.length} CORE FUNCTIONAL MODULES
                 </span>
               </div>
 
@@ -290,7 +1065,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <span className="tech-label">04 // KIẾN TRÚC KỸ THUẬT (SYSTEM ARCHITECTURE)</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
-                  MODULAR MONOLITH · DOCKER COMPOSE
+                  {caseStudy.architecture.badge}
                 </span>
               </div>
 
@@ -301,387 +1076,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
 
                 {/* Monochrome SVG Architecture Blueprint */}
                 <div className="border border-ink bg-paper p-4 sm:p-6 overflow-x-auto">
-                  <svg
-                    viewBox="0 0 880 310"
-                    className="w-full min-w-[680px] h-auto block"
-                    role="img"
-                    aria-label="Sơ đồ kiến trúc kỹ thuật của Otter Assistant gồm React Frontend, Telegram Bot, FastAPI Backend, AI Agent Gemini, APScheduler, MySQL và Redis"
-                  >
-                    <rect width="880" height="310" fill="#FAFAF8" />
-                    <rect
-                      x="12"
-                      y="12"
-                      width="856"
-                      height="286"
-                      fill="none"
-                      stroke="#111111"
-                      strokeWidth="1.2"
-                    />
-
-                    {/* Top Bar */}
-                    <rect x="12" y="12" width="856" height="32" fill="#111111" />
-                    <text
-                      x="26"
-                      y="32"
-                      fontFamily="IBM Plex Mono, monospace"
-                      fontSize="10.5"
-                      fontWeight="700"
-                      fill="#FAFAF8"
-                    >
-                      OTTER ASSISTANT // SYSTEM TOPOLOGY (REACT 19 · FASTAPI · GEMINI AGENT · MYSQL · REDIS · TELEGRAM)
-                    </text>
-
-                    {/* Column 1: Clients */}
-                    <g transform="translate(32, 66)">
-                      <rect
-                        x="0"
-                        y="0"
-                        width="175"
-                        height="96"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.2"
-                      />
-                      <text
-                        x="14"
-                        y="24"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9"
-                        fill="#777777"
-                      >
-                        CLIENT 01 // WEB
-                      </text>
-                      <text
-                        x="14"
-                        y="46"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="11"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        React 19 + Vite
-                      </text>
-                      <text
-                        x="14"
-                        y="66"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8.5"
-                        fill="#777777"
-                      >
-                        TypeScript UI (Nginx)
-                      </text>
-
-                      <rect
-                        x="0"
-                        y="116"
-                        width="175"
-                        height="96"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.2"
-                      />
-                      <text
-                        x="14"
-                        y="140"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9"
-                        fill="#777777"
-                      >
-                        CLIENT 02 // MESSAGING
-                      </text>
-                      <text
-                        x="14"
-                        y="162"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="11"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        Telegram Bot
-                      </text>
-                      <text
-                        x="14"
-                        y="182"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8.5"
-                        fill="#777777"
-                      >
-                        HTTPS Webhook + OTP Link
-                      </text>
-                    </g>
-
-                    {/* Column 2: FastAPI Core */}
-                    <g transform="translate(255, 66)">
-                      <rect
-                        x="0"
-                        y="0"
-                        width="350"
-                        height="212"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.5"
-                      />
-                      <rect x="0" y="0" width="350" height="28" fill="#111111" />
-                      <text
-                        x="14"
-                        y="18"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="10"
-                        fontWeight="700"
-                        fill="#FAFAF8"
-                      >
-                        FASTAPI BACKEND CORE (/api/v1)
-                      </text>
-
-                      {/* Sub-modules inside FastAPI */}
-                      <rect
-                        x="16"
-                        y="44"
-                        width="152"
-                        height="72"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1"
-                      />
-                      <text
-                        x="26"
-                        y="66"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9.5"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        Academic Services
-                      </text>
-                      <text
-                        x="26"
-                        y="84"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        Schedules, Subjects,
-                      </text>
-                      <text
-                        x="26"
-                        y="98"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        Assignments, Portal/LMS
-                      </text>
-
-                      <rect
-                        x="182"
-                        y="44"
-                        width="152"
-                        height="72"
-                        fill="#111111"
-                      />
-                      <text
-                        x="192"
-                        y="66"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9.5"
-                        fontWeight="700"
-                        fill="#FAFAF8"
-                      >
-                        AI Agent &amp; Tools
-                      </text>
-                      <text
-                        x="192"
-                        y="84"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#E5E5E5"
-                      >
-                        LLM Provider Interface
-                      </text>
-                      <text
-                        x="192"
-                        y="98"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#E5E5E5"
-                      >
-                        Memory &amp; Tool Executor
-                      </text>
-
-                      <rect
-                        x="16"
-                        y="128"
-                        width="152"
-                        height="68"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1"
-                      />
-                      <text
-                        x="26"
-                        y="150"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9.5"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        Auth &amp; Security
-                      </text>
-                      <text
-                        x="26"
-                        y="168"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        JWT, Fernet Encryption
-                      </text>
-                      <text
-                        x="26"
-                        y="182"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        Rate Limit &amp; Isolation
-                      </text>
-
-                      <rect
-                        x="182"
-                        y="128"
-                        width="152"
-                        height="68"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1"
-                      />
-                      <text
-                        x="192"
-                        y="150"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="9.5"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        APScheduler Worker
-                      </text>
-                      <text
-                        x="192"
-                        y="168"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        Reminders, Summaries
-                      </text>
-                      <text
-                        x="192"
-                        y="182"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8"
-                        fill="#777777"
-                      >
-                        Idempotent Job Locks
-                      </text>
-                    </g>
-
-                    {/* Column 3: Data & External AI */}
-                    <g transform="translate(652, 66)">
-                      <rect
-                        x="0"
-                        y="0"
-                        width="196"
-                        height="62"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.2"
-                      />
-                      <text
-                        x="14"
-                        y="24"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="10"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        Google Gemini API
-                      </text>
-                      <text
-                        x="14"
-                        y="44"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8.5"
-                        fill="#777777"
-                      >
-                        google-genai SDK
-                      </text>
-
-                      <rect
-                        x="0"
-                        y="75"
-                        width="196"
-                        height="62"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.2"
-                      />
-                      <text
-                        x="14"
-                        y="99"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="10"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        MySQL 8.4 Database
-                      </text>
-                      <text
-                        x="14"
-                        y="119"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8.5"
-                        fill="#777777"
-                      >
-                        SQLAlchemy 2.0 + Alembic
-                      </text>
-
-                      <rect
-                        x="0"
-                        y="150"
-                        width="196"
-                        height="62"
-                        fill="#FAFAF8"
-                        stroke="#111111"
-                        strokeWidth="1.2"
-                      />
-                      <text
-                        x="14"
-                        y="174"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="10"
-                        fontWeight="700"
-                        fill="#111111"
-                      >
-                        Redis 7 Alpine
-                      </text>
-                      <text
-                        x="14"
-                        y="194"
-                        fontFamily="IBM Plex Mono, monospace"
-                        fontSize="8.5"
-                        fill="#777777"
-                      >
-                        Cache &amp; Distributed Locks
-                      </text>
-                    </g>
-
-                    {/* Connectors */}
-                    <line x1="207" y1="114" x2="255" y2="114" stroke="#111111" strokeWidth="1.5" />
-                    <line x1="207" y1="226" x2="255" y2="226" stroke="#111111" strokeWidth="1.5" />
-                    <line x1="605" y1="97" x2="652" y2="97" stroke="#111111" strokeWidth="1.5" />
-                    <line x1="605" y1="172" x2="652" y2="172" stroke="#111111" strokeWidth="1.5" />
-                    <line x1="605" y1="247" x2="652" y2="247" stroke="#111111" strokeWidth="1.5" />
-                  </svg>
+                  <CaseStudyArchitectureDiagram project={project} />
                 </div>
 
                 {/* Layer breakdown list */}
@@ -780,9 +1175,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Modal Footer */}
             <div className="border-t border-ink px-6 sm:px-10 py-5 bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="font-mono text-xs text-muted">
-                REPOSITORY: github.com/dmins06/OtterAssistant
+                REPOSITORY: github.com/{caseStudy.repoBadge}
               </div>
-              <div className="flex items-center gap-3">
+              <div className="flex flex-wrap items-center gap-3">
                 <a
                   href={project.repoUrl}
                   target="_blank"
