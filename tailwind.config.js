@@ -1,5 +1,6 @@
 /** @type {import('tailwindcss').Config} */
 export default {
+  darkMode: 'class',
   content: [
     "./index.html",
     "./src/**/*.{js,ts,jsx,tsx}",
@@ -7,10 +8,10 @@ export default {
   theme: {
     extend: {
       colors: {
-        paper: '#FAFAF8',
-        ink: '#111111',
-        muted: '#777777',
-        rule: '#E5E5E5',
+        paper: 'var(--bg-paper)',
+        ink: 'var(--text-ink)',
+        muted: 'var(--text-muted)',
+        rule: 'var(--border-rule)',
       },
       fontFamily: {
         mono: ['"IBM Plex Mono"', '"Space Mono"', 'ui-monospace', 'SFMono-Regular', 'monospace'],

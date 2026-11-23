@@ -17,6 +17,27 @@ export const App: React.FC = () => {
   const [isLoaded, setIsLoaded] = useState(false);
   const [activeSection, setActiveSection] = useState('hero');
   const [scrollProgress, setScrollProgress] = useState(0);
+  const [theme, setTheme] = useState<'light' | 'dark'>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = window.localStorage.getItem('diminn-theme');
+      if (saved === 'dark' || saved === 'light') return saved;
+    }
+    return 'light';
+  });
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (theme === 'dark') {
+      root.classList.add('dark');
+    } else {
+      root.classList.remove('dark');
+    }
+    window.localStorage.setItem('diminn-theme', theme);
+  }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === 'light' ? 'dark' : 'light'));
+  };
 
   useEffect(() => {
     const handleScroll = () => {
@@ -48,7 +69,12 @@ export const App: React.FC = () => {
       <Preloader onComplete={() => setIsLoaded(true)} />
       <CustomCursor />
 
-      <Navbar activeSection={activeSection} scrollProgress={scrollProgress} />
+      <Navbar
+        activeSection={activeSection}
+        scrollProgress={scrollProgress}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
 
       <main>
         <Hero isReady={isLoaded} />

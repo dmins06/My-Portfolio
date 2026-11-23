@@ -1,10 +1,12 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowUpRight, Download, Menu, X } from 'lucide-react';
+import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 
 interface NavbarProps {
   activeSection: string;
   scrollProgress: number;
+  theme: 'light' | 'dark';
+  onToggleTheme: () => void;
 }
 
 const NAV_LINKS = [
@@ -15,7 +17,12 @@ const NAV_LINKS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export const Navbar: React.FC<NavbarProps> = ({ activeSection, scrollProgress }) => {
+export const Navbar: React.FC<NavbarProps> = ({
+  activeSection,
+  scrollProgress,
+  theme,
+  onToggleTheme,
+}) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -99,8 +106,18 @@ export const Navbar: React.FC<NavbarProps> = ({ activeSection, scrollProgress })
             </span>
           </div>
 
-          {/* Download CV & Get in Touch CTAs */}
+          {/* Theme Toggle, Download CV & Get in Touch CTAs */}
           <div className="col-span-6 md:col-span-3 px-4 sm:px-5 py-3 flex items-center justify-end md:justify-center gap-2">
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              data-cursor="THEME"
+              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              className="inline-flex items-center justify-center p-2 border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ink"
+            >
+              {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+            </button>
+
             <a
               href={PERSONAL_INFO.cvUrl}
               download={PERSONAL_INFO.cvFileName}

@@ -1,13 +1,40 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Github } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PROJECTS, ProjectItem } from '../data/portfolioData';
+import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 
 gsap.registerPlugin(ScrollTrigger);
 
 const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
+  if (project.visualType === 'otter-assistant' && project.bannerImage) {
+    return (
+      <div className="w-full bg-paper">
+        <div className="border-b border-ink bg-ink text-paper px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-technical">
+          <span>OTTER ASSISTANT — AI ACADEMIC ASSISTANT</span>
+          <span className="text-paper/80 hidden sm:inline">GEMINI AGENT + FASTAPI + REACT</span>
+        </div>
+        <div className="relative w-full aspect-[16/9] bg-[#A3F0E0] overflow-hidden flex items-center justify-center">
+          <img
+            src={project.bannerImage}
+            alt={
+              project.bannerAlt ||
+              'Otter Assistant — Your Personal Academic Assistant banner'
+            }
+            className="w-full h-full object-contain block select-none"
+            loading="lazy"
+          />
+        </div>
+        <div className="border-t border-ink bg-paper px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-technical text-muted">
+          <span>YOUR SCHEDULE. YOUR TASKS. YOUR OTTER.</span>
+          <span className="text-ink font-semibold">AI ENGINEERING · FULL-STACK</span>
+        </div>
+      </div>
+    );
+  }
+
   if (project.visualType === 'petrotwin') {
     return (
       <svg
@@ -300,9 +327,14 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
 interface ProjectRowProps {
   project: ProjectItem;
   reversed: boolean;
+  onOpenCaseStudy: (project: ProjectItem) => void;
 }
 
-const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
+const ProjectRow: React.FC<ProjectRowProps> = ({
+  project,
+  reversed,
+  onOpenCaseStudy,
+}) => {
   const rowRef = useRef<HTMLElement | null>(null);
   const visualWrapRef = useRef<HTMLDivElement | null>(null);
   const numberRef = useRef<HTMLSpanElement | null>(null);
@@ -396,6 +428,8 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
+  const hasCaseStudy = Boolean(project.caseStudy);
+
   return (
     <article
       ref={rowRef}
@@ -407,29 +441,54 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
           reversed ? 'lg:order-2 lg:border-l border-rule' : 'lg:order-1 lg:border-r border-rule'
         }`}
       >
-        <a
-          href={project.href}
-          target="_blank"
-          rel="noopener noreferrer"
-          data-cursor="VIEW"
-          aria-label={`View ${project.title} project`}
-          className="group block focus:outline-none"
-        >
-          <div
-            ref={visualWrapRef}
-            onMouseMove={handlePointerMove}
-            onMouseLeave={handlePointerLeave}
-            style={{
-              transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-              transition: 'transform 0.25s ease-out',
-            }}
-            className="overflow-hidden border border-ink bg-paper shadow-[0_0_0_0_rgba(17,17,17,1)] group-hover:shadow-[6px_6px_0_0_rgba(17,17,17,1)] transition-shadow duration-300"
+        {hasCaseStudy ? (
+          <button
+            type="button"
+            onClick={() => onOpenCaseStudy(project)}
+            data-cursor="CASE STUDY"
+            aria-label={`Open ${project.title} technical case study`}
+            className="group block w-full text-left focus:outline-none focus:ring-2 focus:ring-ink"
           >
-            <div className="transition-transform duration-700 ease-out group-hover:scale-[1.03]">
-              <ProjectVisual project={project} />
+            <div
+              ref={visualWrapRef}
+              onMouseMove={handlePointerMove}
+              onMouseLeave={handlePointerLeave}
+              style={{
+                transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+                transition: 'transform 0.25s ease-out',
+              }}
+              className="overflow-hidden border border-ink bg-paper transition-transform duration-300"
+            >
+              <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                <ProjectVisual project={project} />
+              </div>
             </div>
-          </div>
-        </a>
+          </button>
+        ) : (
+          <a
+            href={project.href}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-cursor="VIEW"
+            aria-label={`View ${project.title} project on GitHub`}
+            className="group block focus:outline-none focus:ring-2 focus:ring-ink"
+          >
+            <div
+              ref={visualWrapRef}
+              onMouseMove={handlePointerMove}
+              onMouseLeave={handlePointerLeave}
+              style={{
+                transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
+                transition: 'transform 0.25s ease-out',
+              }}
+              className="overflow-hidden border border-ink bg-paper transition-transform duration-300"
+            >
+              <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
+                <ProjectVisual project={project} />
+              </div>
+            </div>
+          </a>
+        )}
       </div>
 
       {/* Editorial Metadata & Description Column */}
@@ -481,7 +540,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
                   key={item}
                   className="font-mono text-xs text-ink flex items-center gap-2"
                 >
-                  <span className="h-1 w-1 bg-ink" />
+                  <span className="h-1 w-1 bg-ink shrink-0" />
                   <span>{item}</span>
                 </li>
               ))}
@@ -505,18 +564,38 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
           </div>
         </div>
 
-        {/* Bottom Action Link */}
-        <div className="project-stagger-item pt-10 mt-10 border-t border-rule flex items-center justify-between">
+        {/* Bottom Action Links */}
+        <div className="project-stagger-item pt-10 mt-10 border-t border-rule flex flex-wrap items-center gap-3">
+          {hasCaseStudy && (
+            <motion.button
+              type="button"
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              onClick={() => onOpenCaseStudy(project)}
+              data-cursor="CASE STUDY"
+              className="group inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ink"
+            >
+              <BookOpen className="w-4 h-4" />
+              <span>Case Study</span>
+            </motion.button>
+          )}
+
           <motion.a
-            whileHover={{ x: 4 }}
+            whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            href={project.href}
+            href={project.repoUrl}
             target="_blank"
             rel="noopener noreferrer"
-            data-cursor="OPEN"
-            className="group inline-flex items-center gap-3 bg-ink text-paper px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors duration-200"
+            data-cursor="GITHUB"
+            aria-label={`View ${project.title} source code on GitHub`}
+            className={`group inline-flex items-center gap-2.5 px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink transition-colors duration-200 ${
+              hasCaseStudy
+                ? 'bg-paper text-ink hover:bg-ink hover:text-paper'
+                : 'bg-ink text-paper hover:bg-paper hover:text-ink'
+            }`}
           >
-            <span>View Project</span>
+            <Github className="w-4 h-4" />
+            <span>{hasCaseStudy ? 'GitHub' : 'View Project'}</span>
             <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
           </motion.a>
         </div>
@@ -527,6 +606,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({ project, reversed }) => {
 
 export const ProjectsSection: React.FC = () => {
   const headerRef = useRef<HTMLDivElement | null>(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectItem | null>(null);
 
   useEffect(() => {
     if (!headerRef.current) return;
@@ -556,6 +636,29 @@ export const ProjectsSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
+  // Support URL hash #case-study-otter-assistant for direct sharing
+  useEffect(() => {
+    const checkHash = () => {
+      if (window.location.hash === '#otter-assistant' || window.location.hash === '#case-study-otter-assistant') {
+        const otter = PROJECTS.find((p) => p.id === 'otter-assistant');
+        if (otter) setSelectedCaseStudy(otter);
+      }
+    };
+    checkHash();
+    window.addEventListener('hashchange', checkHash);
+    return () => window.removeEventListener('hashchange', checkHash);
+  }, []);
+
+  const handleOpenCaseStudy = (project: ProjectItem) => {
+    setSelectedCaseStudy(project);
+    window.history.replaceState(null, '', `#case-study-${project.id}`);
+  };
+
+  const handleCloseCaseStudy = () => {
+    setSelectedCaseStudy(null);
+    window.history.replaceState(null, '', '#work');
+  };
+
   return (
     <section
       id="work"
@@ -581,9 +684,16 @@ export const ProjectsSection: React.FC = () => {
             key={project.id}
             project={project}
             reversed={idx % 2 === 1}
+            onOpenCaseStudy={handleOpenCaseStudy}
           />
         ))}
       </div>
+
+      {/* Case Study Detail Drawer / Modal */}
+      <ProjectCaseStudyModal
+        project={selectedCaseStudy}
+        onClose={handleCloseCaseStudy}
+      />
     </section>
   );
 };

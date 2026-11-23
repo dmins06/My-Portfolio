@@ -8,6 +8,17 @@
     --text-ink: #111111;
     --text-muted: #777777;
     --border-rule: #E5E5E5;
+    --grid-line: rgba(229, 229, 229, 0.55);
+    --dot-color: #CCCCCC;
+  }
+
+  html.dark {
+    --bg-paper: #0F0F0E;
+    --text-ink: #F4F4F0;
+    --text-muted: #9A9A95;
+    --border-rule: #262624;
+    --grid-line: rgba(38, 38, 36, 0.65);
+    --dot-color: #333330;
   }
 
   html {
@@ -19,20 +30,21 @@
 
   body {
     overflow-x: hidden;
-    background-color: #FAFAF8;
-    color: #111111;
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    transition: background-color 0.2s ease, color 0.2s ease;
   }
 
   /* Custom Swiss Grid Background */
   .swiss-grid-bg {
     background-size: 48px 48px;
     background-image: 
-      linear-gradient(to right, rgba(229, 229, 229, 0.55) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(229, 229, 229, 0.55) 1px, transparent 1px);
+      linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+      linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   }
 
   .swiss-dot-bg {
-    background-image: radial-gradient(#CCCCCC 1px, transparent 1px);
+    background-image: radial-gradient(var(--dot-color) 1px, transparent 1px);
     background-size: 16px 16px;
   }
 
@@ -48,7 +60,7 @@
   font-size: 0.7rem;
   text-transform: uppercase;
   letter-spacing: 0.16em;
-  color: #777777;
+  color: var(--text-muted);
 }
 
 /* Registration Crosshair Marks */
@@ -59,7 +71,7 @@
 .crosshair-corner::after {
   content: '';
   position: absolute;
-  background-color: #111111;
+  background-color: var(--text-ink);
   pointer-events: none;
 }
 
@@ -80,9 +92,9 @@
   width: 5px;
 }
 ::-webkit-scrollbar-track {
-  background: #FAFAF8;
-  border-left: 1px solid #E5E5E5;
+  background: var(--bg-paper);
+  border-left: 1px solid var(--border-rule);
 }
 ::-webkit-scrollbar-thumb {
-  background: #111111;
+  background: var(--text-ink);
 }
