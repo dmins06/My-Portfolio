@@ -15,7 +15,7 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
         viewBox="0 0 880 310"
         className="w-full min-w-[680px] h-auto block"
         role="img"
-        aria-label="Sơ đồ kiến trúc kỹ thuật của Nexamin gồm React 18 Frontend, FastAPI Async Backend, Emin AI RAG Pipeline, PostgreSQL pgvector, Redis Celery và MinIO S3"
+        aria-label="Technical architecture diagram of Nexamin including React 18 Frontend, FastAPI Async Backend, Emin AI RAG Pipeline, PostgreSQL pgvector, Redis Celery, and MinIO S3"
       >
         <rect width="880" height="310" fill="#FAFAF8" />
         <rect
@@ -399,7 +399,7 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
       viewBox="0 0 880 310"
       className="w-full min-w-[680px] h-auto block"
       role="img"
-      aria-label="Sơ đồ kiến trúc kỹ thuật của Otter Assistant gồm React Frontend, Telegram Bot, FastAPI Backend, AI Agent Gemini, APScheduler, MySQL và Redis"
+      aria-label="Technical architecture diagram of Otter Assistant including React Frontend, Telegram Bot, FastAPI Backend, Gemini AI Agent, APScheduler, MySQL, and Redis"
     >
       <rect width="880" height="310" fill="#FAFAF8" />
       <rect
@@ -873,8 +873,16 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 } p-6 sm:p-10 flex flex-col justify-between`}
               >
                 <div className="space-y-4">
-                  <div className="inline-flex items-center gap-2 border border-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical">
-                    <span>{project.role}</span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <div className="inline-flex items-center gap-2 border border-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical">
+                      <span>{project.role}</span>
+                    </div>
+                    {project.statusBadge && (
+                      <div className="inline-flex items-center gap-1.5 border border-ink px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-technical bg-paper text-ink">
+                        <span className="h-1.5 w-1.5 rounded-full bg-ink animate-pulse" />
+                        <span>{project.statusBadge}</span>
+                      </div>
+                    )}
                   </div>
 
                   <h2
@@ -966,7 +974,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Problem & Solution Grid */}
             <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
               <div className="md:col-span-6 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-rule space-y-4">
-                <div className="tech-label">01 // VẤN ĐỀ THỰC TẾ (PROBLEM)</div>
+                <div className="tech-label">01 // THE PROBLEM</div>
                 <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
                   {caseStudy.problem.title}
                 </h3>
@@ -991,7 +999,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
 
               <div className="md:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="tech-label">02 // GIẢI PHÁP (SOLUTION)</div>
+                  <div className="tech-label">02 // THE SOLUTION</div>
                   <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
                     {caseStudy.solution.title}
                   </h3>
@@ -1009,7 +1017,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <div className="border border-ink p-5 bg-paper space-y-3">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-technical text-ink">
                     <Shield className="w-4 h-4" />
-                    <span>TRẠNG THÁI XÁC MINH MÃ NGUỒN ({caseStudy.repoBadge})</span>
+                    <span>SOURCE CODE VERIFICATION ({caseStudy.repoBadge})</span>
                   </div>
                   <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed">
                     {caseStudy.verifiedSummary}
@@ -1021,7 +1029,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Key Features Section */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">03 // CÁC TÍNH NĂNG CHÍNH (VERIFIED KEY FEATURES)</span>
+                <span className="tech-label">03 // VERIFIED KEY FEATURES</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
                   {caseStudy.keyFeatures.length} CORE FUNCTIONAL MODULES
                 </span>
@@ -1063,7 +1071,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Technical Architecture & Visual Schematic */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">04 // KIẾN TRÚC KỸ THUẬT (SYSTEM ARCHITECTURE)</span>
+                <span className="tech-label">04 // SYSTEM ARCHITECTURE</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
                   {caseStudy.architecture.badge}
                 </span>
@@ -1102,7 +1110,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Engineering Highlights */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">05 // ĐIỂM NỔI BẬT VỀ KỸ THUẬT (ENGINEERING HIGHLIGHTS)</span>
+                <span className="tech-label">05 // ENGINEERING HIGHLIGHTS</span>
                 <Cpu className="w-4 h-4 text-ink" />
               </div>
 
@@ -1131,7 +1139,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Verified Technology Stack Table */}
             <div>
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">06 // BẢNG CÔNG NGHỆ &amp; PHIÊN BẢN ĐÃ XÁC MINH (TECHNOLOGY STACK)</span>
+                <span className="tech-label">06 // VERIFIED TECHNOLOGY STACK</span>
                 <Terminal className="w-4 h-4 text-ink" />
               </div>
 
@@ -1140,13 +1148,13 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   <thead>
                     <tr className="border-b border-ink bg-paper">
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold border-r border-rule">
-                        Danh mục
+                        Category
                       </th>
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold border-r border-rule">
-                        Công nghệ
+                        Technologies
                       </th>
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold">
-                        Chi tiết / Phiên bản (từ cấu hình repo)
+                        Verified Version / Specification
                       </th>
                     </tr>
                   </thead>

@@ -120,9 +120,10 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Otter Assistant',
     subtitle: 'Your schedule. Your tasks. Your Otter.',
     description:
-      'Trợ lý học tập ứng dụng AI, hỗ trợ sinh viên quản lý lịch học, bài tập và các hoạt động học tập thông qua hội thoại thông minh, nhắc nhở tự động và tích hợp Telegram.',
+      'An AI-powered personal academic assistant helping university students manage class schedules, coursework, and assignments through intelligent agent conversations, automated reminders, and Telegram integration. (Currently in active development).',
     role: 'AI Engineering · Full-stack Development',
     year: '2026',
+    statusBadge: 'IN DEVELOPMENT',
     focus: [
       'Tool-based AI Agent & Google Gemini',
       'Academic Schedule & Assignment Sync',
@@ -152,135 +153,135 @@ export const PROJECTS: ProjectItem[] = [
       slogan: 'Your schedule. Your tasks. Your Otter.',
       repoBadge: 'dmins06/OtterAssistant',
       verifiedSummary:
-        'Toàn bộ tính năng dưới đây được đối chiếu trực tiếp từ repository dmins06/OtterAssistant (FastAPI routes, SQLAlchemy models, Gemini tool-calling agent, APScheduler jobs, Telegram webhook & Docker Compose).',
+        'All features and specifications below are verified directly against the dmins06/OtterAssistant repository (FastAPI routes, SQLAlchemy models, Gemini tool-calling agent, APScheduler jobs, Telegram webhook, and Docker Compose). Project status: In Development.',
       overview: [
-        'Otter Assistant là trợ lý học tập cá nhân ứng dụng AI, kết hợp các quy trình quản lý học tập với khả năng tương tác hội thoại thông minh dành cho sinh viên trường Đại học Giao thông Vận tải TP.HCM (UTH).',
-        'Hệ thống tập trung dữ liệu lịch học, học phần, bài tập, bộ lập lịch nhắc nhở tự động và tích hợp Telegram Bot vào một nền tảng thống nhất.',
+        'Otter Assistant is an AI-powered personal academic assistant that unifies academic management workflows with intelligent conversational interactions for university students at the University of Transport Ho Chi Minh City (UTH).',
+        'Currently in active development, the platform centralizes class schedules, course subjects, assignments, automated reminder scheduling, and Telegram Bot integration into a single cohesive environment.',
       ],
       problem: {
-        title: 'Phân mảnh thông tin học tập của sinh viên',
+        title: 'Fragmented Academic Information Across University Systems',
         summary:
-          'Sinh viên đại học thường phải quản lý thông tin học tập phân tán trên nhiều hệ thống khác nhau, bao gồm:',
+          'University students frequently manage academic information scattered across multiple disconnected platforms, including:',
         points: [
-          'Lịch học (cổng thông tin đào tạo / thời khóa biểu học kỳ).',
-          'Học phần và thông tin môn học.',
-          'Bài tập và hạn nộp trên hệ thống LMS.',
-          'Nền tảng học tập và tài liệu môn học.',
-          'Nhắc nhở cá nhân và ghi chú hằng ngày.',
+          'Class timetables and semester schedules on university portals.',
+          'Course subjects and curriculum metadata.',
+          'Assignments and submission deadlines on LMS platforms.',
+          'Course materials and study resources.',
+          'Personal reminders and daily task notes.',
         ],
         conclusion:
-          'Việc chuyển đổi liên tục giữa các hệ thống khiến quá trình tổ chức, đối chiếu lịch trùng và theo dõi hạn nộp bài tập trở nên kém thuận tiện.',
+          'Constantly switching between separate tools makes tracking deadlines, detecting schedule conflicts, and organizing daily academic tasks inefficient.',
       },
       solution: {
-        title: 'Nền tảng học tập tập trung kết hợp AI Agent & Telegram',
+        title: 'Centralized Academic Workspace with Tool-Based AI Agent & Telegram',
         paragraphs: [
-          'Otter Assistant tập trung toàn bộ quy trình học tập liên quan vào một ứng dụng duy nhất, kết hợp giao diện React 19, dịch vụ backend FastAPI, tương tác hội thoại với AI Agent (Google Gemini) và thông báo tự động qua Telegram.',
+          'Otter Assistant consolidates academic workflows into a single platform combining a React 19 interface, a modular FastAPI backend, conversational interaction via a tool-based Google Gemini AI Agent, and automated notifications delivered through Telegram.',
         ],
       },
       keyFeatures: [
         {
-          category: 'Hội thoại AI & Kiến trúc Agent sử dụng Tool',
+          category: 'Conversational AI & Tool-Based Agent Architecture',
           items: [
-            'Trợ lý AI sử dụng Google Gemini API thông qua thư viện google-genai.',
-            'Kiến trúc Tool-based Agent cho phép AI truy vấn và thao tác trực tiếp trên dữ liệu lịch học, môn học, bài tập và lời nhắc của sinh viên.',
-            'Tách biệt logic mô hình qua giao diện LLM Provider (pluggable LLM provider interface).',
-            'Quản lý lịch sử hội thoại và ngữ cảnh người dùng (conversation history & memory management).',
+            'AI assistant powered by Google Gemini API via the google-genai SDK.',
+            'Tool-based agent architecture enabling the AI to query and operate directly on student schedules, subjects, assignments, and reminders.',
+            'Decoupled model logic through a pluggable LLM Provider interface.',
+            'Context-aware conversation history and session memory management.',
           ],
         },
         {
-          category: 'Quản lý lịch học, học phần & bài tập',
+          category: 'Schedule, Subject & Assignment Management',
           items: [
-            'Quản lý danh sách môn học, lịch học theo cấu trúc thời khóa biểu UTH và phát hiện xung đột lịch học.',
-            'Theo dõi bài tập, trạng thái hoàn thành và thời hạn nộp bài.',
-            'Module tích hợp đồng bộ dữ liệu lịch học (Portal integration) và bài tập (LMS integration).',
+            'Manage academic subjects, organize class timetables structured around UTH schedules, and detect timetable conflicts.',
+            'Track coursework assignments, completion status, and upcoming deadlines.',
+            'Dedicated integration modules for Portal schedule synchronization and LMS assignment synchronization.',
           ],
         },
         {
-          category: 'Nhắc nhở tự động & Lập lịch tác vụ nền',
+          category: 'Automated Reminders & Background Job Scheduling',
           items: [
-            'Tự động lên lịch nhắc nhở buổi học, hạn nộp bài tập và lời nhắc tùy chỉnh.',
-            'Tổng hợp báo cáo học tập theo ngày và theo tuần.',
-            'Sử dụng APScheduler kết hợp cơ chế khóa phân tán trên Redis và idempotency để tránh gửi trùng thông báo.',
+            'Automated scheduling for class reminders, assignment due dates, and custom user reminders.',
+            'Daily and weekly academic summary generation.',
+            'APScheduler background workers paired with Redis distributed locks and idempotency checks to prevent duplicate notifications.',
           ],
         },
         {
-          category: 'Tích hợp Telegram Bot & Liên kết tài khoản',
+          category: 'Telegram Bot Integration & Account Linking',
           items: [
-            'Liên kết tài khoản sinh viên với Telegram Bot bằng mã xác thực dùng một lần (one-time verification code).',
-            'Nhận thông báo nhắc nhở học tập và tương tác hai chiều qua Telegram HTTPS Webhook đã xác thực.',
+            'Link student accounts to the Telegram Bot using secure one-time verification codes.',
+            'Receive automated academic reminders and interact through a verified HTTPS Telegram webhook.',
           ],
         },
       ],
       architecture: {
         badge: 'MODULAR MONOLITH · DOCKER COMPOSE',
         summary:
-          'Hệ thống được thiết kế theo kiến trúc Modular Monolith, tách biệt rõ các tầng API routes, services, repositories, integrations, AI agent tools và background scheduler.',
+          'Engineered as a modular monolith separating API routes, domain services, data repositories, external integrations, AI agent tools, and background schedulers.',
         layers: [
           {
             name: 'React 19 + TypeScript Frontend',
-            role: 'Giao diện web quản lý lịch học, bài tập, cấu hình kết nối và khung hội thoại với Otter AI Agent (được phục vụ qua Nginx container).',
+            role: 'Web interface for managing schedules, assignments, external connections, and chatting with the Otter AI Agent (served via an Nginx container).',
           },
           {
             name: 'FastAPI Backend',
-            role: 'Cung cấp RESTful API (/api/v1) cho xác thực, môn học, lịch học, bài tập, lời nhắc, tích hợp Portal/LMS, Telegram và AI Agent.',
+            role: 'RESTful API (/api/v1) handling authentication, subjects, schedules, assignments, reminders, Portal/LMS sync, Telegram, and AI Agent endpoints.',
           },
           {
             name: 'AI Agent & LLM Provider Layer',
-            role: 'Điều phối hội thoại với Google Gemini API, thực thi các tool nghiệp vụ học tập và quản lý bộ nhớ phiên trò chuyện.',
+            role: 'Orchestrates Google Gemini API conversations, executes academic domain tools, and manages conversation memory.',
           },
           {
             name: 'MySQL 8.4 & SQLAlchemy 2.x + Alembic',
-            role: 'Lưu trữ quan hệ cho người dùng, học phần, lịch học, bài tập, lịch sử hội thoại, thông báo và thông tin kết nối.',
+            role: 'Relational persistence for users, academic entities, schedules, assignments, agent conversations, connections, and notifications.',
           },
           {
             name: 'Redis 7',
-            role: 'Phục vụ caching, quản lý khóa phân tán (distributed locks) cho worker lập lịch và điều phối trạng thái.',
+            role: 'Provides caching, distributed locking for scheduled background workers, and state coordination.',
           },
           {
             name: 'APScheduler Background Worker',
-            role: 'Thực thi các tác vụ định kỳ kiểm tra lịch học, hạn bài tập và phát thông báo.',
+            role: 'Executes periodic background jobs checking upcoming classes, assignment deadlines, and notification dispatches.',
           },
           {
             name: 'Telegram Bot & External Integrations',
-            role: 'Xử lý liên kết tài khoản, gửi thông báo đẩy và nhận tin nhắn qua webhook cùng các client đồng bộ Portal/LMS.',
+            role: 'Handles one-time account linking, push notifications, webhook message processing, and Portal/LMS synchronization clients.',
           },
         ],
       },
       engineeringHighlights: [
         {
-          title: 'Thiết kế Backend API & Tổ chức Module dịch vụ',
+          title: 'Modular Backend API & Service Architecture',
           detail:
-            'Phân tách rõ ràng giữa tầng điều hướng (`api/routes`), kiểm tra dữ liệu (`schemas` với Pydantic v2), xử lý nghiệp vụ (`services`) và truy xuất dữ liệu (`repositories`).',
+            'Clean separation of concerns across routing (`api/routes`), request/response validation (`schemas` with Pydantic v2), domain logic (`services`), and data access (`repositories`).',
         },
         {
-          title: 'Tích hợp AI Agent & Thực thi Tool',
+          title: 'AI Agent Integration & Tool Execution',
           detail:
-            'Xây dựng hệ thống tool chuyên biệt cho phép Gemini Agent gọi hàm truy vấn thời khóa biểu, bài tập sắp tới và tạo lời nhắc trực tiếp trên dữ liệu đã cô lập theo từng người dùng.',
+            'Domain-specific tool definitions allowing the Gemini Agent to query timetables, inspect upcoming assignments, and create reminders within user-isolated data scopes.',
         },
         {
-          title: 'Thiết kế Cơ sở dữ liệu & Migration',
+          title: 'Database Design & Schema Migrations',
           detail:
-            'Sử dụng SQLAlchemy 2.0 ORM cùng Alembic để quản lý lược đồ MySQL (UTF8MB4, chuẩn hóa múi giờ) cho các thực thể `user`, `academic`, `agent`, `connection` và `notification`.',
+            'SQLAlchemy 2.0 ORM paired with Alembic migrations managing MySQL 8.4 schemas (UTF8MB4, UTC timezone normalization) across `user`, `academic`, `agent`, `connection`, and `notification` models.',
         },
         {
-          title: 'Điều phối Redis & Lập lịch tác vụ nền',
+          title: 'Redis Coordination & Background Scheduling',
           detail:
-            'Kết hợp APScheduler (`scheduler/jobs.py`, `scheduler/locks.py`) với Redis để đảm bảo các tiến trình quét nhắc nhở chạy an toàn, có kiểm soát trùng lặp (idempotency).',
+            'APScheduler (`scheduler/jobs.py`, `scheduler/locks.py`) coordinated with Redis locks to ensure reminder scans execute safely with idempotency guarantees.',
         },
         {
-          title: 'Tích hợp API bên ngoài (Telegram, Portal, LMS)',
+          title: 'External API Integrations (Telegram, Portal, LMS)',
           detail:
-            'Sử dụng HTTPX bất đồng bộ để giao tiếp với Telegram Bot API (kèm cơ chế mã liên kết một lần và xác thực webhook) cùng các bộ parser/session manager cho hệ thống học tập.',
+            'Asynchronous HTTPX clients communicating with the Telegram Bot API (with one-time linking codes and webhook verification) alongside Portal/LMS parsers and session managers.',
         },
         {
-          title: 'Cơ chế Xác thực & Bảo mật ứng dụng',
+          title: 'Authentication & Application Security',
           detail:
-            'Xác thực bằng JWT (`PyJWT`, `bcrypt`), cô lập dữ liệu theo user, mã hóa thông tin tích hợp nhạy cảm bằng Fernet (`cryptography`), ẩn dữ liệu nhạy cảm trong structured logs và giới hạn tần suất (rate limiting).',
+            'JWT authentication (`PyJWT`, `bcrypt`), strict user-isolated data access, Fernet encryption (`cryptography`) for sensitive integration credentials, structured logging with secret redaction, and API rate limiting.',
         },
         {
-          title: 'Đóng gói Container & Hạ tầng triển khai',
+          title: 'Containerized Deployment Infrastructure',
           detail:
-            'Đóng gói toàn bộ hệ thống bằng Docker và Docker Compose gồm 4 dịch vụ (`mysql:8.4`, `redis:7-alpine`, `backend`, `frontend` Nginx) kèm cấu hình healthcheck đầy đủ.',
+            'Multi-container Docker and Docker Compose setup orchestrating 4 services (`mysql:8.4`, `redis:7-alpine`, `backend`, `frontend` Nginx) with container healthchecks.',
         },
       ],
       techStackTable: [
@@ -348,9 +349,10 @@ export const PROJECTS: ProjectItem[] = [
     title: 'Nexamin',
     subtitle: 'AI-Powered Learning Platform & Document-Grounded RAG',
     description:
-      'Không gian học tập ứng dụng AI dành cho sinh viên Việt Nam: quản lý môn học, xử lý tài liệu đa định dạng (PDF, DOCX, PPTX, TXT), hỏi gia sư Emin AI có trích dẫn tài liệu (RAG), luyện tập Quiz và kết nối cộng đồng học tập.',
+      'An AI-powered learning workspace for university students: manage courses, process multi-format documents (PDF, DOCX, PPTX, TXT), query the citation-backed Emin AI Tutor (RAG), practice with quizzes, and collaborate through an academic social feed. (Currently in active development).',
     role: 'Full-Stack & AI Engineering',
     year: '2026',
+    statusBadge: 'IN DEVELOPMENT',
     focus: [
       'Full-stack development (React 18 + FastAPI)',
       'Document-grounded RAG & Emin AI Tutor',
@@ -375,122 +377,122 @@ export const PROJECTS: ProjectItem[] = [
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
     visualType: 'nexamin',
     caseStudy: {
-      slogan: 'Không gian học tập tiếng Việt ứng dụng AI có trích dẫn tài liệu.',
+      slogan: 'AI-powered academic workspace with document-grounded citations.',
       repoBadge: 'dmins06/nexamin',
       verifiedSummary:
-        'Toàn bộ thông số và kiến trúc dưới đây được đối chiếu trực tiếp từ repository dmins06/nexamin (FastAPI async backend, PostgreSQL/pgvector, Celery/Redis, MinIO/S3, React 18 + CodeMirror/WASI, Vitest & Pytest).',
+        'All technical specifications and architecture details below are verified directly against the dmins06/nexamin repository (FastAPI async backend, PostgreSQL/pgvector, Celery/Redis, MinIO/S3, React 18 + CodeMirror/WASI, Vitest & Pytest). Project status: In Development.',
       overview: [
-        'Nexamin là nền tảng học tập full-stack tiếng Việt dành cho sinh viên đại học, tích hợp quản lý môn học, lưu trữ và phân tích tài liệu, gia sư AI có trích dẫn nguồn (Emin AI), tạo bài kiểm tra (Quiz), lập kế hoạch học tập và mạng xã hội học thuật.',
-        'Hệ thống kết hợp cơ sở dữ liệu giáo dục đại học Việt Nam (426 cơ sở tuyển sinh và 6.783 chương trình đào tạo) với quy trình xử lý tài liệu và truy xuất ngữ nghĩa (RAG).',
+        'Nexamin is a full-stack AI learning platform designed for university students, combining course and document management, a citation-backed AI tutor (Emin AI), quiz generation, study planning, and an academic social network in a responsive interface.',
+        'Currently in active development, the platform integrates a structured dataset of 426 Vietnamese higher-education institutions and 6,783 admission programs with multi-format document ingestion and Retrieval-Augmented Generation (RAG).',
       ],
       problem: {
-        title: 'Hạn chế khi tự học với tài liệu dài và công cụ AI chung chung',
+        title: 'Limitations of Studying Long Documents with Generic AI Chatbots',
         summary:
-          'Khi ôn tập giáo trình và tài liệu chuyên ngành, sinh viên thường gặp các rào cản:',
+          'When reviewing academic syllabi and technical textbooks, university students often encounter several challenges:',
         points: [
-          'Tài liệu học tập nằm rải rác ở nhiều định dạng (PDF, DOCX, PPTX, TXT) khó tra cứu chéo.',
-          'Các công cụ chatbot AI phổ thông trả lời thiếu căn cứ vào giáo trình thực tế của môn học và không có trích dẫn trang/đoạn nguồn.',
-          'Thiếu công cụ tự lượng giá mức độ hiểu bài (Quiz, chấm bài tự động, theo dõi độ thành thạo) gắn liền với từng học phần.',
-          'Thiếu dữ liệu chuẩn hóa về trường, ngành và khung chương trình đại học tại Việt Nam.',
+          'Study materials are fragmented across multiple file formats (PDF, DOCX, PPTX, TXT), making cross-referencing difficult.',
+          'General-purpose AI chatbots generate answers without grounding in specific course documents or providing verifiable source citations.',
+          'Lack of integrated self-assessment tools (quizzes, automated grading, mastery tracking) tied directly to uploaded course materials.',
+          'Absence of standardized university, major, and curriculum structures tailored to Vietnamese higher education.',
         ],
         conclusion:
-          'Sinh viên cần một không gian học tập tích hợp vừa quản lý được tài liệu môn học, vừa hỗ trợ hỏi đáp AI bám sát tài liệu gốc kèm theo lộ trình ôn tập có kiểm chứng.',
+          'Students need a unified learning workspace that manages course documents, delivers citation-grounded AI answers from uploaded files, and tracks study progress systematically.',
       },
       solution: {
-        title: 'Không gian học tập hợp nhất với Document-Grounded RAG (Emin AI)',
+        title: 'Unified Learning Workspace with Document-Grounded RAG (Emin AI)',
         paragraphs: [
-          'Nexamin giải quyết bài toán bằng cách kết hợp hệ thống nạp tài liệu đa định dạng (PDF, DOCX, PPTX, TXT), tìm kiếm vector/ngữ nghĩa với PostgreSQL & pgvector, và gia sư Emin AI (hỗ trợ Gemini API / OpenAI-compatible / local mode) ưu tiên trả lời kèm trích dẫn trực tiếp từ tài liệu người dùng đã tải lên.',
+          'Nexamin addresses this by combining a multi-format document ingestion pipeline (PDF, DOCX, PPTX, TXT), semantic vector retrieval with PostgreSQL and pgvector, and the Emin AI Tutor (supporting Gemini API, OpenAI-compatible endpoints, or local mode) to prioritize answers cited directly from user-uploaded study materials.',
         ],
       },
       keyFeatures: [
         {
           category: 'Emin AI Tutor & Document-Grounded RAG',
           items: [
-            'Nạp, kiểm tra và bóc tách nội dung từ tệp PDF (`pypdf`), DOCX (`python-docx`), PPTX (`python-pptx`) và TXT, lưu trữ qua Local Storage hoặc S3/MinIO.',
-            'Hỏi đáp học thuật với Emin AI sử dụng Gemini API hoặc OpenAI-compatible endpoint, ưu tiên ngữ cảnh từ tài liệu môn học đã tải lên kèm trích dẫn.',
-            'Quản lý hạn mức sử dụng AI (`ai_quota.py`) và giới hạn tần suất yêu cầu (`slowapi`).',
+            'Ingest, validate, and parse content from PDF (`pypdf`), DOCX (`python-docx`), PPTX (`python-pptx`), and TXT files stored via Local Storage or S3/MinIO.',
+            'Context-grounded academic Q&A with Emin AI powered by Gemini API or OpenAI-compatible models, prioritizing uploaded course documents with citations.',
+            'Built-in AI usage quota management (`ai_quota.py`) and endpoint rate limiting (`slowapi`).',
           ],
         },
         {
-          category: 'Luyện tập Quiz, Chấm bài & Lập kế hoạch học tập',
+          category: 'Quizzes, Mastery Tracking & Interactive Code Workspace',
           items: [
-            'Tạo bài tập trắc nghiệm (Quiz), tự động chấm điểm và đánh giá mức độ thành thạo theo từng chủ đề/môn học.',
-            'Lịch học theo ngày cho phép thêm, hoàn thành, xóa buổi học và tính toán tiến độ thực tế.',
-            'Môi trường thực hành mã nguồn trên trình duyệt tích hợp CodeMirror 6 (C++, Java, JS, Python) và `@runno/wasi` / `sql.js`.',
+            'Generate practice quizzes, automate grading, track topic mastery levels, and receive study plan recommendations.',
+            'Daily study schedule tracker allowing students to add, complete, and remove study sessions with real-time progress calculation.',
+            'In-browser coding and practice environment integrating CodeMirror 6 (C++, Java, JS, Python), `@runno/wasi`, and `sql.js`.',
           ],
         },
         {
-          category: 'Dữ liệu học thuật của 426 trường Đại học Việt Nam',
+          category: 'Structured Academic Dataset of 426 Universities',
           items: [
-            'Tích hợp danh mục chuẩn hóa gồm 426 cơ sở tuyển sinh và snapshot 6.783 chương trình đào tạo từ 303 trường có dữ liệu công khai.',
-            'Hỗ trợ tìm kiếm tiếng Việt không dấu và tự động ánh xạ học phần theo ngành học khi đăng ký.',
-            '426/426 trường có tài nguyên nhận diện cục bộ (logo chính thức hoặc con dấu mã trường riêng).',
+            'Standardized catalog of 426 higher-education institutions and a snapshot of 6,783 admission programs across 303 universities with public data.',
+            'Accent-insensitive Vietnamese search and structured major selection during onboarding.',
+            '426/426 institutions equipped with local visual assets (official emblems or deterministic school-code badges).',
           ],
         },
         {
-          category: 'Mạng xã hội học tập & Tương tác thời gian thực',
+          category: 'Academic Social Feed & Real-Time Messaging',
           items: [
-            'Bảng tin học thuật hỗ trợ đăng bài, chia sẻ hình ảnh, phân quyền hiển thị (công khai / bạn bè / riêng tư), thích, bình luận và đăng lại.',
-            'Kết bạn, theo dõi trạng thái hoạt động, nhắn tin trực tiếp kèm đính kèm ảnh/tệp và thông báo tin nhắn chưa đọc.',
+            'Academic feed supporting status/image posts, visibility controls (public, friends, private), likes, comments, reposts, and user profiles.',
+            'Friend connections, online/last-active indicators, direct messaging with file/image attachments, and unread notification badges.',
           ],
         },
       ],
       architecture: {
         badge: 'ASYNC FASTAPI · PGVECTOR · CELERY · REACT 18',
         summary:
-          'Nexamin sử dụng kiến trúc bất đồng bộ hoàn toàn ở tầng Backend với FastAPI + SQLAlchemy Async + asyncpg, kết hợp PostgreSQL/pgvector để lưu trữ quan hệ và vector, Celery + Redis cho tác vụ nền và MinIO/S3 cho lưu trữ đối tượng.',
+          'Nexamin employs a fully asynchronous backend architecture using FastAPI, SQLAlchemy Async, and asyncpg, paired with PostgreSQL/pgvector for relational and vector storage, Celery + Redis for background task queues, and MinIO/S3 for object storage.',
         layers: [
           {
             name: 'React 18 + TypeScript + Vite Frontend',
-            role: 'Ứng dụng SPA tích hợp React Router v7, CodeMirror 6, Three.js / React Three Fiber và bộ kiểm thử Vitest + Testing Library.',
+            role: 'Responsive SPA integrating React Router v7, CodeMirror 6, Three.js / React Three Fiber, and Vitest + Testing Library.',
           },
           {
             name: 'FastAPI Async Backend (/api/v1)',
-            role: 'Tầng API bất đồng bộ phân chia theo domain (`users`, `universities`, `topics`, `quizzes`, `practice`, `social`) kèm kiểm soát rate-limit và upload limits.',
+            role: 'Asynchronous API layer organized by domain (`users`, `universities`, `topics`, `quizzes`, `practice`, `social`) with rate and upload limits.',
           },
           {
             name: 'Document Ingestion & RAG Pipeline',
-            role: 'Xử lý tài liệu PDF/DOCX/PPTX/TXT, phân đoạn văn bản, lập chỉ mục và truy xuất ngữ cảnh phục vụ Emin AI.',
+            role: 'Parses PDF/DOCX/PPTX/TXT files, chunks text, indexes vectors, and retrieves grounded context for Emin AI.',
           },
           {
             name: 'PostgreSQL + pgvector & Alembic',
-            role: 'Cơ sở dữ liệu chính quản lý thực thể người dùng, trường/ngành, tài liệu, bài quiz, mạng xã hội và vector embeddings.',
+            role: 'Primary database managing users, universities/programs, documents, quizzes, social entities, and vector embeddings.',
           },
           {
             name: 'Redis & Celery Worker',
-            role: 'Hàng đợi xử lý tác vụ bất đồng bộ, caching và kiểm soát phiên/hạn mức.',
+            role: 'Asynchronous task queue processing, caching, and session/quota coordination.',
           },
           {
             name: 'MinIO / S3 Object Storage',
-            role: 'Lưu trữ bền vững cho tài liệu học tập tải lên và ảnh đại diện/tệp đính kèm (`boto3`).',
+            role: 'Persistent object storage for uploaded study documents, avatars, and media attachments (`boto3`).',
           },
         ],
       },
       engineeringHighlights: [
         {
-          title: 'Kiến trúc Backend Bất đồng bộ (Async SQLAlchemy 2.0)',
+          title: 'Asynchronous Backend Architecture (Async SQLAlchemy 2.0)',
           detail:
-            'Sử dụng `sqlalchemy[asyncio]` kết hợp driver `asyncpg` (và `aiosqlite` cho môi trường dev độc lập), quản lý schema nhất quán bằng Alembic migrations.',
+            'Built on `sqlalchemy[asyncio]` with `asyncpg` (and `aiosqlite` for standalone local development), with schema evolution managed strictly through Alembic migrations.',
         },
         {
-          title: 'Quy trình nạp tài liệu đa định dạng & Kiểm soát an toàn',
+          title: 'Multi-Format Document Ingestion & Storage Abstraction',
           detail:
-            'Xây dựng pipeline đọc và chuẩn hóa PDF, DOCX, PPTX, TXT với kiểm tra giới hạn dung lượng (`upload_limits.py`) và trừu tượng hóa tầng lưu trữ (`storage.py` hỗ trợ cả Local và S3/MinIO).',
+            'End-to-end parsing pipeline for PDF, DOCX, PPTX, and TXT enforcing upload size/type validation (`upload_limits.py`) and abstracting storage providers (`storage.py` supporting Local and S3/MinIO).',
         },
         {
-          title: 'Chuẩn hóa dữ liệu giáo dục Việt Nam quy mô lớn',
+          title: 'Large-Scale Higher-Education Dataset Integration',
           detail:
-            'Tự động nạp danh mục 426 trường đại học/cao đẳng và 6.783 ngành tuyển sinh qua Alembic migration, hỗ trợ tìm kiếm tiếng Việt bỏ dấu nhanh ngay cả khi ngoại tuyến.',
+            'Automated seeding of 426 institutions and 6,783 admission programs via Alembic migrations, supporting fast accent-insensitive search even when offline.',
         },
         {
-          title: 'Bảo mật, Xác thực Argon2 & Quan sát hệ thống',
+          title: 'Security, Argon2 Authentication & Observability',
           detail:
-            'Xác thực JWT (`pyjwt`) kết hợp băm mật khẩu Argon2 (`pwdlib[argon2]`), ghi log có cấu trúc bằng `structlog`, giới hạn tốc độ bằng `slowapi` và kịch bản quét rò rỉ secret (`security-secret-scan.mjs`).',
+            'JWT session authentication (`pyjwt`), Argon2 password hashing (`pwdlib[argon2]`), structured logging (`structlog`), rate limiting (`slowapi`), and automated secret scanning (`security-secret-scan.mjs`).',
         },
         {
-          title: 'Kiểm thử tự động & Cổng chất lượng (Quality Gates)',
+          title: 'Automated Testing & CI Quality Gates',
           detail:
-            'Thiết lập kiểm thử toàn diện trên cả Backend (`pytest`, `pytest-asyncio`, `pytest-cov`, `ruff`, `mypy --strict`) và Frontend (`vitest`, `@testing-library/react`, `playwright`, `eslint`, `tsc -b`).',
+            'Comprehensive test and quality suites across Backend (`pytest`, `pytest-asyncio`, `pytest-cov`, `ruff`, `mypy --strict`) and Frontend (`vitest`, `@testing-library/react`, `playwright`, `eslint`, `tsc -b`).',
         },
       ],
       techStackTable: [
@@ -553,10 +555,10 @@ export const PROJECTS: ProjectItem[] = [
     title: 'PetroTwin',
     subtitle: 'Vietnamese Fuel Price Forecasting System',
     description:
-      'Hệ thống pipeline dữ liệu và dự báo giá xăng dầu bán lẻ tại Việt Nam kết hợp dữ liệu giá dầu Brent quốc tế, tỷ giá USD/VND và chu kỳ điều hành giá trong nước. (Dự án hiện đang trong quá trình hoàn thiện xây dựng).',
+      'An end-to-end data pipeline and forecasting system engineered to collect, clean, validate, and model domestic Vietnamese retail fuel price adjustments alongside international Brent crude oil prices and USD/VND exchange rates. (Project currently under active construction).',
     role: 'Data Science & Data Engineering',
     year: '2026',
-    statusBadge: 'IN PROGRESS // ĐANG HOÀN THIỆN',
+    statusBadge: 'IN PROGRESS',
     focus: [
       'Data collection (Brent, USD/VND, Domestic Fuel)',
       'Data cleaning & temporal alignment',
@@ -644,12 +646,12 @@ export const EDUCATION_ENTRY: TimelineEntry = {
 export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
     id: 'otter-assistant-engineering',
-    period: '2026',
-    title: 'AI-Powered Personal Academic Assistant',
+    period: '2026 — IN DEVELOPMENT',
+    title: 'AI-Powered Personal Academic Assistant (In Development)',
     institution: 'Otter Assistant',
     location: 'Ho Chi Minh City, Vietnam',
     description:
-      'Developed a centralized academic assistant combining a tool-based Google Gemini AI agent, schedule and assignment management, automated reminders, and Telegram Bot integration.',
+      'Developing a centralized academic assistant combining a tool-based Google Gemini AI agent, schedule and assignment management, automated reminders, and Telegram Bot integration.',
     highlights: [
       'Modular FastAPI backend with SQLAlchemy 2.0, MySQL, Redis, and APScheduler',
       'Tool-based AI Agent orchestration with conversation memory and pluggable LLM provider',
@@ -658,12 +660,12 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
   },
   {
     id: 'ai-platform-engineering',
-    period: '2026',
-    title: 'Full-Stack AI & RAG System Development',
+    period: '2026 — IN DEVELOPMENT',
+    title: 'Full-Stack AI & RAG System Development (In Development)',
     institution: 'Nexamin',
     location: 'Ho Chi Minh City, Vietnam',
     description:
-      'Engineered end-to-end AI learning tools integrating typed React interfaces, FastAPI async services, PostgreSQL/pgvector databases, and document-grounded LLM retrieval.',
+      'Developing end-to-end AI learning tools integrating typed React interfaces, FastAPI async services, PostgreSQL/pgvector databases, and document-grounded LLM retrieval.',
     highlights: [
       'Multi-format document ingestion (PDF, DOCX, PPTX, TXT) and RAG with Emin AI Tutor',
       'Integrated academic dataset covering 426 Vietnamese institutions and 6,783 admission programs',
@@ -673,7 +675,7 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
   {
     id: 'data-pipelines-research',
     period: '2026 — IN PROGRESS',
-    title: 'Data Pipelines & Time-Series Forecasting Systems (Đang hoàn thiện)',
+    title: 'Data Pipelines & Time-Series Forecasting Systems (In Progress)',
     institution: 'PetroTwin',
     location: 'Ho Chi Minh City, Vietnam',
     description:
