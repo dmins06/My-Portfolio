@@ -9,29 +9,148 @@ import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 gsap.registerPlugin(ScrollTrigger);
 
 const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  if (project.visualType === 'otter-assistant' && project.bannerImage) {
+  if (project.visualType === 'otter-assistant') {
     return (
-      <div className="w-full bg-paper">
-        <div className="border-b border-ink bg-ink text-paper px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-technical">
-          <span>OTTER ASSISTANT — AI ACADEMIC ASSISTANT</span>
-          <span className="text-paper/80 hidden sm:inline">GEMINI AGENT + FASTAPI + REACT</span>
-        </div>
-        <div className="relative w-full aspect-[16/9] bg-[#A3F0E0] overflow-hidden flex items-center justify-center">
-          <img
-            src={project.bannerImage}
-            alt={
-              project.bannerAlt ||
-              'Otter Assistant — Your Personal Academic Assistant banner'
-            }
-            className="w-full h-full object-contain block select-none"
-            loading="lazy"
-          />
-        </div>
-        <div className="border-t border-ink bg-paper px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[10px] uppercase tracking-technical text-muted">
-          <span>YOUR SCHEDULE. YOUR TASKS. YOUR OTTER.</span>
-          <span className="text-ink font-semibold">AI ENGINEERING · FULL-STACK</span>
-        </div>
-      </div>
+      <svg
+        viewBox="0 0 680 440"
+        className="w-full h-auto block"
+        role="img"
+        aria-label="Otter Assistant AI academic assistant system diagram"
+      >
+        <defs>
+          <pattern id="otterGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
+          </pattern>
+        </defs>
+        <rect width="680" height="440" fill="#FAFAF8" />
+        <rect width="680" height="440" fill="url(#otterGrid)" />
+
+        {/* Outer Technical Border */}
+        <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
+
+        {/* Header Bar */}
+        <rect x="16" y="16" width="648" height="36" fill="#111111" />
+        <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
+          OTTER ASSISTANT — AI ACADEMIC ASSISTANT
+        </text>
+        <text
+          x="648"
+          y="38"
+          textAnchor="end"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fill="#E5E5E5"
+        >
+          GEMINI + FASTAPI + TELEGRAM
+        </text>
+
+        {/* Tier 1: Clients & Channels */}
+        <g transform="translate(32, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            CLIENTS &amp; CHANNELS
+          </text>
+
+          <rect x="16" y="48" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="74" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            REACT 19 + VITE
+          </text>
+          <text x="26" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Web Dashboard UI
+          </text>
+
+          <rect x="16" y="140" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="166" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            TELEGRAM BOT
+          </text>
+          <text x="26" y="186" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Webhook &amp; OTP Link
+          </text>
+
+          <rect x="16" y="232" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            PORTAL &amp; LMS SYNC
+          </text>
+          <text x="26" y="278" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Schedules &amp; Deadlines
+          </text>
+        </g>
+
+        {/* Tier 2: FastAPI + AI Agent */}
+        <g transform="translate(248, 76)">
+          <rect x="0" y="0" width="184" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="184" height="28" fill="#111111" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            FASTAPI + AI AGENT
+          </text>
+
+          <rect x="16" y="48" width="152" height="124" fill="#111111" />
+          <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FAFAF8">
+            GEMINI AI AGENT
+          </text>
+          <text x="28" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Tool Execution
+          </text>
+          <text x="28" y="116" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Session Memory
+          </text>
+          <text x="28" y="134" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Academic Queries
+          </text>
+          <text x="28" y="152" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • FastAPI /api/v1
+          </text>
+
+          <rect x="16" y="190" width="152" height="114" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="28" y="218" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            APSCHEDULER
+          </text>
+          <text x="28" y="240" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Class Reminders
+          </text>
+          <text x="28" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Deadline Alerts
+          </text>
+          <text x="28" y="276" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Daily Summaries
+          </text>
+        </g>
+
+        {/* Tier 3: Data & Infra */}
+        <g transform="translate(468, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            DATA &amp; INFRA
+          </text>
+
+          {[
+            { label: 'MYSQL 8.4', sub: 'SQLAlchemy + Alembic' },
+            { label: 'REDIS 7', sub: 'Cache & Job Locks' },
+            { label: 'GOOGLE GEMINI', sub: 'LLM & Tool Calling' },
+          ].map((item, idx) => (
+            <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
+              <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+              <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+                0{idx + 1}
+              </text>
+              <text x="12" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+                {item.label}
+              </text>
+              <text x="12" y="54" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+                {item.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+
+        {/* Connectors */}
+        <line x1="212" y1="160" x2="248" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="260" x2="248" y2="260" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="160" x2="468" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="260" x2="468" y2="260" stroke="#111111" strokeWidth="1.5" />
+      </svg>
     );
   }
 

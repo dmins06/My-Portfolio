@@ -145,9 +145,6 @@ export const PROJECTS: ProjectItem[] = [
     href: 'https://github.com/dmins06/OtterAssistant',
     repoUrl: 'https://github.com/dmins06/OtterAssistant',
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
-    bannerImage: '/assets/otter-assistant-banner.png',
-    bannerAlt:
-      'Otter Assistant official project banner featuring the Otter mascot holding a pen with notebook and laptop illustrations',
     visualType: 'otter-assistant',
     caseStudy: {
       slogan: 'Your schedule. Your tasks. Your Otter.',
