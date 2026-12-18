@@ -98,7 +98,7 @@ export interface CertificateItem {
   index: string;
   title: string;
   issuer: string;
-  issuerLogoType: 'claude' | 'ibm' | 'google';
+  issuerLogoType: 'openai' | 'claude' | 'ibm' | 'google';
   platform: string;
   issuedDate: string;
   recipient: string;
@@ -912,8 +912,19 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
 
 export const CERTIFICATES: CertificateItem[] = [
   {
-    id: 'claude-ai-fluency',
+    id: 'openai-ai-foundations',
     index: '01',
+    title: 'AI Foundations',
+    issuer: 'OpenAI Academy',
+    issuerLogoType: 'openai',
+    platform: 'Accredible',
+    issuedDate: 'December 16, 2026',
+    recipient: 'Le Hoang Duy Minh',
+    href: 'https://oaiacademy.credential.net/0d82a191-4414-482b-9a77-380034a0415b',
+  },
+  {
+    id: 'claude-ai-fluency',
+    index: '02',
     title: 'AI Fluency for students',
     issuer: 'Claude Academy',
     issuerLogoType: 'claude',
@@ -924,7 +935,7 @@ export const CERTIFICATES: CertificateItem[] = [
   },
   {
     id: 'ibm-data-literacy',
-    index: '02',
+    index: '03',
     title: 'Data Literacy',
     issuer: 'IBM SkillsBuild',
     issuerLogoType: 'ibm',
@@ -935,7 +946,7 @@ export const CERTIFICATES: CertificateItem[] = [
   },
   {
     id: 'ibm-generative-ai',
-    index: '03',
+    index: '04',
     title: 'Generative AI in Action',
     issuer: 'IBM SkillsBuild',
     issuerLogoType: 'ibm',
@@ -946,7 +957,7 @@ export const CERTIFICATES: CertificateItem[] = [
   },
   {
     id: 'google-gemini-student',
-    index: '04',
+    index: '05',
     title: 'Gemini Certified University Student',
     issuer: 'Google for Education',
     issuerLogoType: 'google',

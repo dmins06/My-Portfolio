@@ -8,6 +8,24 @@ import { CERTIFICATES, CertificateItem } from '../data/portfolioData';
 gsap.registerPlugin(ScrollTrigger);
 
 const IssuerMark: React.FC<{ type: CertificateItem['issuerLogoType'] }> = ({ type }) => {
+  if (type === 'openai') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className="w-4 h-4 shrink-0 text-ink group-hover:text-paper transition-colors"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <polygon points="12 2.5 20.2 7.25 20.2 16.75 12 21.5 3.8 16.75 3.8 7.25" />
+        <polygon points="12 7.5 15.9 9.75 15.9 14.25 12 16.5 8.1 14.25 8.1 9.75" />
+      </svg>
+    );
+  }
+
   if (type === 'claude') {
     return (
       <svg
@@ -140,21 +158,27 @@ export const CertificatesSection: React.FC = () => {
 
       {/* Balanced 2-Column Editorial Certificates Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2">
-        {CERTIFICATES.map((cert, idx) => (
-          <motion.a
-            key={cert.id}
-            href={cert.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="VERIFY"
-            whileHover={{ y: -3 }}
-            transition={{ duration: 0.25, ease: 'easeOut' }}
-            className={`cert-card-reveal group flex flex-col justify-between p-6 sm:p-10 bg-paper hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ink border-rule ${
-              idx % 2 === 0 ? 'md:border-r' : ''
-            } ${idx < CERTIFICATES.length - 1 ? 'border-b' : ''} ${
-              idx === CERTIFICATES.length - 2 ? 'md:border-b-0' : ''
-            }`}
-          >
+        {CERTIFICATES.map((cert, idx) => {
+          const isOddLast =
+            CERTIFICATES.length % 2 !== 0 && idx === CERTIFICATES.length - 1;
+          const isSecondToLastEven =
+            CERTIFICATES.length % 2 === 0 && idx === CERTIFICATES.length - 2;
+
+          return (
+            <motion.a
+              key={cert.id}
+              href={cert.href}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="VERIFY"
+              whileHover={{ y: -3 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
+              className={`cert-card-reveal group flex flex-col justify-between p-6 sm:p-10 bg-paper hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ink border-rule ${
+                isOddLast ? 'md:col-span-2' : idx % 2 === 0 ? 'md:border-r' : ''
+              } ${idx < CERTIFICATES.length - 1 ? 'border-b' : ''} ${
+                isSecondToLastEven ? 'md:border-b-0' : ''
+              }`}
+            >
             <div className="space-y-6">
               {/* Top Row: Index, Issuer Mark & Platform Badge */}
               <div className="flex items-center justify-between font-mono text-xs uppercase tracking-technical">
@@ -213,8 +237,9 @@ export const CertificatesSection: React.FC = () => {
               </span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>
-          </motion.a>
-        ))}
+            </motion.a>
+          );
+        })}
       </div>
     </section>
   );
