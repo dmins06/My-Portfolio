@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Download, FolderGit2, GraduationCap, MapPin } from 'lucide-react';
+import { Download, FolderGit2, GraduationCap, MapPin, User } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -17,7 +17,6 @@ export const ExperienceSection: React.FC = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Header reveal
       gsap.fromTo(
         '.exp-header-reveal',
         { y: 34, opacity: 0 },
@@ -36,7 +35,6 @@ export const ExperienceSection: React.FC = () => {
         }
       );
 
-      // Left Education card reveal
       gsap.fromTo(
         '.exp-left-reveal',
         { x: -30, opacity: 0 },
@@ -54,7 +52,6 @@ export const ExperienceSection: React.FC = () => {
         }
       );
 
-      // Progressive vertical timeline line draw on scroll
       if (timelineLineRef.current) {
         gsap.fromTo(
           timelineLineRef.current,
@@ -72,7 +69,6 @@ export const ExperienceSection: React.FC = () => {
         );
       }
 
-      // Timeline items slide in (both scroll down & scroll up)
       gsap.fromTo(
         '.timeline-entry-reveal',
         { y: 36, opacity: 0 },
@@ -104,12 +100,12 @@ export const ExperienceSection: React.FC = () => {
       {/* Top Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="exp-header-reveal tech-label">EDUCATION &amp; EXPERIENCE</span>
+          <span className="exp-header-reveal tech-label">ABOUT &amp; EXPERIENCE</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="exp-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            Education &amp; Projects.
+            About Me &amp; Leadership.
           </h2>
 
           <motion.a
@@ -126,7 +122,56 @@ export const ExperienceSection: React.FC = () => {
         </div>
       </div>
 
-      {/* Main Split: Left Education / Right Project Experience */}
+      {/* Dedicated About Me Band */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-rule">
+        <div className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-rule p-6 sm:p-10 flex flex-col justify-between bg-paper">
+          <div className="exp-header-reveal space-y-4">
+            <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
+              <User className="w-3.5 h-3.5 text-ink" />
+              <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
+                ABOUT ME
+              </span>
+            </div>
+
+            <div className="space-y-1">
+              <h3 className="font-mono text-2xl font-bold tracking-tight text-ink">
+                {PERSONAL_INFO.fullName}
+              </h3>
+              <p className="font-mono text-xs uppercase tracking-technical text-muted">
+                {PERSONAL_INFO.name} · {PERSONAL_INFO.primaryTitle}
+              </p>
+            </div>
+          </div>
+
+          <div className="exp-header-reveal mt-8 border-t border-rule divide-y divide-rule font-mono text-xs">
+            <div className="py-2.5 flex items-center justify-between gap-2">
+              <span className="text-muted uppercase tracking-technical">CAREER PRIORITY</span>
+              <span className="text-ink font-semibold text-right">Data Engineer</span>
+            </div>
+            <div className="py-2.5 flex items-center justify-between gap-2">
+              <span className="text-muted uppercase tracking-technical">SECONDARY</span>
+              <span className="text-ink font-medium text-right">Data Science &amp; AI</span>
+            </div>
+            <div className="py-2.5 flex items-center justify-between gap-2">
+              <span className="text-muted uppercase tracking-technical">ACADEMIC LEVEL</span>
+              <span className="text-ink font-medium text-right">{PERSONAL_INFO.academicLevel}</span>
+            </div>
+          </div>
+        </div>
+
+        <div className="lg:col-span-8 p-6 sm:p-10 md:p-12 bg-paper space-y-4 flex flex-col justify-center">
+          {PERSONAL_INFO.aboutParagraphs.map((paragraph, idx) => (
+            <p
+              key={idx}
+              className="exp-header-reveal font-sans text-sm sm:text-base md:text-lg text-muted leading-relaxed max-w-4xl"
+            >
+              {paragraph}
+            </p>
+          ))}
+        </div>
+      </div>
+
+      {/* Main Split: Left Education / Right Project Leadership Timeline */}
       <div className="grid grid-cols-1 lg:grid-cols-12">
         {/* Left Column: Education (UTH) */}
         <div className="lg:col-span-5 border-b lg:border-b-0 lg:border-r border-rule p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-paper">
@@ -178,13 +223,17 @@ export const ExperienceSection: React.FC = () => {
 
             {/* Structured Info Table */}
             <div className="border-t border-rule divide-y divide-rule font-mono text-xs pt-2">
-              <div className="py-3 flex items-center justify-between">
+              <div className="py-3 flex items-center justify-between gap-2">
                 <span className="text-muted uppercase tracking-technical">STUDENT</span>
-                <span className="text-ink font-semibold">{PERSONAL_INFO.fullName}</span>
+                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.fullName}</span>
               </div>
-              <div className="py-3 flex items-center justify-between">
+              <div className="py-3 flex items-center justify-between gap-2">
                 <span className="text-muted uppercase tracking-technical">MAJOR</span>
-                <span className="text-ink font-semibold">{PERSONAL_INFO.major}</span>
+                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.major}</span>
+              </div>
+              <div className="py-3 flex items-center justify-between gap-2">
+                <span className="text-muted uppercase tracking-technical">STANDING</span>
+                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.academicLevel}</span>
               </div>
             </div>
 
@@ -204,13 +253,13 @@ export const ExperienceSection: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Column: Project Experience Timeline (Separate from Education) */}
+        {/* Right Column: Project Leadership & Technical Experience Timeline */}
         <div className="lg:col-span-7 p-6 sm:p-10 md:p-12">
           <div className="timeline-entry-reveal mb-8 flex items-center justify-between">
             <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
               <FolderGit2 className="w-3.5 h-3.5 text-ink" />
               <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                PROJECT EXPERIENCE
+                LEADERSHIP &amp; PROJECT EXPERIENCE
               </span>
             </div>
             <span className="font-mono text-xs uppercase tracking-technical text-muted">

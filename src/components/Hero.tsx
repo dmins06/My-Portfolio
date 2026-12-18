@@ -1,6 +1,6 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { PERSONAL_INFO } from '../data/portfolioData';
@@ -15,6 +15,19 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
   const sectionRef = useRef<HTMLElement | null>(null);
   const visualClipRef = useRef<HTMLDivElement | null>(null);
   const avatarImgRef = useRef<HTMLImageElement | null>(null);
+  const [titleIndex, setTitleIndex] = useState(0);
+
+  useEffect(() => {
+    if (!isReady) return;
+    const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (prefersReduced) return;
+
+    const timer = window.setInterval(() => {
+      setTitleIndex((prev) => (prev + 1) % PERSONAL_INFO.rotatingTitles.length);
+    }, 3200);
+
+    return () => window.clearInterval(timer);
+  }, [isReady]);
 
   useEffect(() => {
     if (!isReady || !sectionRef.current) return;
@@ -23,7 +36,6 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Staggered headline & text line-by-line entrance (re-triggers on scroll up & down)
       gsap.fromTo(
         '.hero-reveal-line',
         { yPercent: 105, opacity: 0, rotateX: -15 },
@@ -43,7 +55,6 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
         }
       );
 
-      // Animated horizontal border draw
       gsap.fromTo(
         '.hero-rule-draw',
         { scaleX: 0 },
@@ -60,7 +71,6 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
         }
       );
 
-      // Clip-path curtain reveal on the portrait frame
       if (visualClipRef.current) {
         gsap.fromTo(
           visualClipRef.current,
@@ -80,7 +90,6 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
         );
       }
 
-      // Subtle scroll parallax on the avatar inside the square frame
       if (avatarImgRef.current && sectionRef.current) {
         gsap.fromTo(
           avatarImgRef.current,
@@ -111,6 +120,8 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
     }
   };
 
+  const activeRotatingTitle = PERSONAL_INFO.rotatingTitles[titleIndex];
+
   return (
     <section
       id="hero"
@@ -134,7 +145,9 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
               </div>
             </div>
             <div className="overflow-hidden">
-              <div className="hero-reveal-line">{PERSONAL_INFO.university}</div>
+              <div className="hero-reveal-line">
+                {PERSONAL_INFO.university} · {PERSONAL_INFO.academicLevel}
+              </div>
             </div>
           </div>
         </div>
@@ -149,24 +162,50 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
               initial={{ opacity: 0, x: -16 }}
               animate={isReady ? { opacity: 1, x: 0 } : {}}
               transition={{ duration: 0.6, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-              className="inline-flex items-center gap-3 border border-ink px-3 py-1 bg-paper"
+              className="flex flex-wrap items-center gap-3"
             >
-              <span className="h-1.5 w-1.5 bg-ink animate-pulse" />
-              <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                {PERSONAL_INFO.role}
-              </span>
+              <div className="inline-flex items-center gap-2.5 border border-ink px-3 py-1 bg-ink text-paper">
+                <span className="h-1.5 w-1.5 bg-paper animate-pulse" />
+                <span className="font-mono text-[11px] font-semibold uppercase tracking-technical">
+                  {PERSONAL_INFO.primaryTitle}
+                </span>
+              </div>
+
+              <div
+                aria-label={`Focus role: ${activeRotatingTitle}`}
+                className="inline-flex items-center gap-2 border border-ink px-3 py-1 bg-paper font-mono text-[11px] uppercase tracking-technical text-ink min-w-[168px]"
+              >
+                <span className="text-muted">TRACK //</span>
+                <AnimatePresence mode="wait">
+                  <motion.span
+                    key={activeRotatingTitle}
+                    initial={{ opacity: 0, y: 6 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={{ duration: 0.24, ease: 'easeOut' }}
+                    className="font-semibold"
+                  >
+                    {activeRotatingTitle}
+                  </motion.span>
+                </AnimatePresence>
+              </div>
             </motion.div>
 
-            <div className="space-y-2">
+            <div className="space-y-3">
               <div className="overflow-hidden">
-                <h2 className="hero-reveal-line font-mono text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
-                  Turning Data into
-                </h2>
+                <div className="hero-reveal-line font-mono text-xs sm:text-sm uppercase tracking-technical text-muted">
+                  {PERSONAL_INFO.role}
+                </div>
               </div>
               <div className="overflow-hidden">
                 <h2 className="hero-reveal-line font-mono text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
-                  Meaningful Insights.
+                  Aspiring Data Engineer.
                 </h2>
+              </div>
+              <div className="overflow-hidden">
+                <h3 className="hero-reveal-line font-mono text-2xl sm:text-4xl font-semibold tracking-tight text-ink/85 leading-[1.15]">
+                  Reliable Pipelines &amp; Applied AI.
+                </h3>
               </div>
             </div>
 
@@ -230,21 +269,19 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
             transition={{ duration: 0.35, ease: 'easeOut' }}
             className="w-full border border-ink bg-paper overflow-hidden group"
           >
-            {/* Square 1:1 Frame showing full body cutout fitted cleanly */}
             <div className="relative w-full aspect-square swiss-dot-bg overflow-hidden flex items-end justify-center pt-3 px-3">
               <img
                 ref={avatarImgRef}
                 src={PERSONAL_INFO.avatarUrl}
-                alt="Minh (DIMINN.) portrait"
+                alt="Le Hoang Duy Minh (Diminn) portrait"
                 className="w-full h-full object-contain object-bottom select-none pointer-events-none transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
 
-            {/* Clean Nameplate Bar */}
             <div className="border-t border-ink bg-paper px-4 py-3 flex items-center justify-between font-mono text-xs group-hover:bg-ink group-hover:text-paper transition-colors duration-300">
-              <span className="font-semibold">{PERSONAL_INFO.name}</span>
+              <span className="font-semibold">{PERSONAL_INFO.fullName}</span>
               <span className="text-muted group-hover:text-paper/75 text-[11px] uppercase tracking-technical transition-colors duration-300">
-                {PERSONAL_INFO.major}
+                {PERSONAL_INFO.primaryTitle}
               </span>
             </div>
           </motion.div>

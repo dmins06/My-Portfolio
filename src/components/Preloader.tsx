@@ -55,7 +55,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           <div className="flex items-center justify-between border-b border-paper/15 pb-4 font-mono text-[11px] tracking-technical uppercase">
             <div className="flex items-center gap-3">
               <span className="inline-block h-1.5 w-1.5 bg-paper" />
-              <span>MINH</span>
+              <span>DIMINN</span>
             </div>
             <span className="text-paper/60">HO CHI MINH CITY, VN</span>
           </div>
@@ -69,7 +69,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="font-mono text-xs uppercase tracking-technical text-paper/60 mb-3"
               >
-                DATA SCIENCE / DATA ENGINEERING / AI
+                DATA ENGINEERING / DATA SCIENCE / AI
               </motion.div>
             </div>
 

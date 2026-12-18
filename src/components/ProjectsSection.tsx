@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { ArrowUpRight, BookOpen, Github } from 'lucide-react';
+import { ArrowUpRight, BookOpen, ExternalLink, Github } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -9,21 +9,21 @@ import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 gsap.registerPlugin(ScrollTrigger);
 
 const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  if (project.visualType === 'otter-assistant') {
+  if (project.visualType === 'petrotwin') {
     return (
       <svg
         viewBox="0 0 680 440"
         className="w-full h-auto block"
         role="img"
-        aria-label="Otter Assistant AI academic assistant system diagram"
+        aria-label="PetroTwin automated fuel market data engineering and forecasting system diagram"
       >
         <defs>
-          <pattern id="otterGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+          <pattern id="petroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
             <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
           </pattern>
         </defs>
         <rect width="680" height="440" fill="#FAFAF8" />
-        <rect width="680" height="440" fill="url(#otterGrid)" />
+        <rect width="680" height="440" fill="url(#petroGrid)" />
 
         {/* Outer Technical Border */}
         <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
@@ -31,7 +31,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         {/* Header Bar */}
         <rect x="16" y="16" width="648" height="36" fill="#111111" />
         <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
-          OTTER ASSISTANT — AI ACADEMIC ASSISTANT
+          PETROTWIN (P01) — AUTOMATED DATA PIPELINE &amp; FORECASTING
         </text>
         <text
           x="648"
@@ -41,94 +41,265 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
           fontSize="10"
           fill="#E5E5E5"
         >
-          GEMINI + FASTAPI + TELEGRAM
+          TIDB · FASTAPI · NEXT.JS
         </text>
 
-        {/* Tier 1: Clients & Channels */}
+        {/* Left Panel: Event-Driven Data Pipeline */}
+        <g transform="translate(32, 72)">
+          <rect x="0" y="0" width="204" height="332" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            EVENT-DRIVEN ETL
+          </text>
+          <line x1="0" y1="34" x2="204" y2="34" stroke="#E5E5E5" strokeWidth="1" />
+
+          {[
+            { step: '01', name: 'CHANGE DETECTOR', sub: '30m Cron Fingerprint' },
+            { step: '02', name: 'MARKET COLLECTORS', sub: 'COMECO · Brent · FX' },
+            { step: '03', name: 'CLEAN & QUARANTINE', sub: 'quality_report + CSV' },
+            { step: '04', name: 'TIDB CLOUD / MYSQL', sub: '7 SQL Migrations' },
+            { step: '05', name: 'MLOPS & TERMINAL', sub: 'SARIMAX · XGBoost · XAI' },
+          ].map((st, idx) => (
+            <g key={st.step} transform={`translate(14, ${50 + idx * 54})`}>
+              <rect
+                x="0"
+                y="0"
+                width="176"
+                height="42"
+                fill={idx === 4 ? '#111111' : '#FAFAF8'}
+                stroke="#111111"
+                strokeWidth="1"
+              />
+              <text
+                x="10"
+                y="16"
+                fontFamily="IBM Plex Mono, monospace"
+                fontSize="8.5"
+                fontWeight="600"
+                fill={idx === 4 ? '#FAFAF8' : '#111111'}
+              >
+                {st.step} / {st.name}
+              </text>
+              <text
+                x="10"
+                y="31"
+                fontFamily="IBM Plex Mono, monospace"
+                fontSize="8"
+                fill={idx === 4 ? '#E5E5E5' : '#777777'}
+              >
+                {st.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+
+        {/* Right Top Panel: Time-Series Forecasting & Reconciliation Plot */}
+        <g transform="translate(252, 72)">
+          <rect x="0" y="0" width="396" height="224" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="16" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            FUEL MARKET SERIES &amp; BOG SCENARIOS
+          </text>
+          <line x1="0" y1="34" x2="396" y2="34" stroke="#E5E5E5" strokeWidth="1" />
+
+          <line x1="272" y1="34" x2="272" y2="200" stroke="#111111" strokeWidth="1" strokeDasharray="4 4" />
+          <text x="280" y="52" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#111111">
+            FORECAST →
+          </text>
+
+          <polygon
+            points="272,98 306,82 342,88 378,70 378,118 342,126 306,120 272,98"
+            fill="#E5E5E5"
+          />
+
+          <polyline
+            fill="none"
+            stroke="#111111"
+            strokeWidth="2"
+            points="24,166 60,152 96,158 132,130 168,138 202,112 238,120 272,98"
+          />
+
+          <polyline
+            fill="none"
+            stroke="#111111"
+            strokeWidth="2"
+            strokeDasharray="5 3"
+            points="272,98 306,100 342,107 378,94"
+          />
+
+          {[
+            [24, 166],
+            [60, 152],
+            [96, 158],
+            [132, 130],
+            [168, 138],
+            [202, 112],
+            [238, 120],
+            [272, 98],
+            [306, 100],
+            [342, 107],
+            [378, 94],
+          ].map(([x, y], i) => (
+            <circle
+              key={i}
+              cx={x}
+              cy={y}
+              r="3"
+              fill={i >= 8 ? '#111111' : '#FAFAF8'}
+              stroke="#111111"
+              strokeWidth="1.5"
+            />
+          ))}
+
+          <line x1="16" y1="200" x2="380" y2="200" stroke="#111111" strokeWidth="1" />
+        </g>
+
+        {/* Bottom Right Panel: Infrastructure Summary */}
+        <g transform="translate(252, 312)">
+          <rect x="0" y="0" width="191" height="92" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
+            AUTOMATION &amp; DB
+          </text>
+          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            GitHub Actions Dispatch
+          </text>
+          <text x="14" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            MySQL / TiDB Cloud
+          </text>
+
+          <rect x="205" y="0" width="191" height="92" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="219" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
+            MODEL PACKAGE M4
+          </text>
+          <text x="219" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            SARIMAX + XGBoost
+          </text>
+          <text x="219" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            BOG + TreeSHAP XAI
+          </text>
+        </g>
+      </svg>
+    );
+  }
+
+  if (project.visualType === 'drone-analytics') {
+    return (
+      <svg
+        viewBox="0 0 680 440"
+        className="w-full h-auto block"
+        role="img"
+        aria-label="Drone Analytics three-dataset provenance-first Python ETL architecture diagram"
+      >
+        <defs>
+          <pattern id="droneGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
+          </pattern>
+        </defs>
+        <rect width="680" height="440" fill="#FAFAF8" />
+        <rect width="680" height="440" fill="url(#droneGrid)" />
+
+        {/* Outer Technical Border */}
+        <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
+
+        {/* Header Bar */}
+        <rect x="16" y="16" width="648" height="36" fill="#111111" />
+        <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
+          DRONE ANALYTICS (P05) — PROVENANCE-FIRST ETL ARCHITECTURE
+        </text>
+        <text
+          x="648"
+          y="38"
+          textAnchor="end"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10"
+          fill="#E5E5E5"
+        >
+          PYTHON · PANDAS · PANDERA
+        </text>
+
+        {/* Tier 1: Three Independent Datasets */}
         <g transform="translate(32, 76)">
           <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
           <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-            CLIENTS &amp; CHANNELS
+            3 SOURCE BRANCHES
           </text>
 
           <rect x="16" y="48" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <text x="26" y="74" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            REACT 19 + VITE
+            APPLICATIONS
           </text>
           <text x="26" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            Web Dashboard UI
+            Cargo · Traffic · Rescue
           </text>
 
           <rect x="16" y="140" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <text x="26" y="166" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            TELEGRAM BOT
+            PERFORMANCE
           </text>
           <text x="26" y="186" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            Webhook &amp; OTP Link
+            Payload · Range · Flight
           </text>
 
           <rect x="16" y="232" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="26" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-            PORTAL &amp; LMS SYNC
+          <text x="26" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            MARKET SERIES
           </text>
           <text x="26" y="278" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            Schedules &amp; Deadlines
+            History vs. is_forecast
           </text>
         </g>
 
-        {/* Tier 2: FastAPI + AI Agent */}
+        {/* Tier 2: ETL & Pandera Pipeline */}
         <g transform="translate(248, 76)">
           <rect x="0" y="0" width="184" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <rect x="0" y="0" width="184" height="28" fill="#111111" />
           <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
-            FASTAPI + AI AGENT
+            MODULAR ETL ENGINE
           </text>
 
           <rect x="16" y="48" width="152" height="124" fill="#111111" />
           <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FAFAF8">
-            GEMINI AI AGENT
+            CLEAN &amp; NORMALIZE
           </text>
           <text x="28" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-            • Tool Execution
+            • Units: kg / km / min
           </text>
           <text x="28" y="116" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-            • Session Memory
+            • Nullable Int64/float64
           </text>
           <text x="28" y="134" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-            • Academic Queries
+            • Row Provenance Tags
           </text>
           <text x="28" y="152" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-            • FastAPI /api/v1
+            • Sample Output Guard
           </text>
 
           <rect x="16" y="190" width="152" height="114" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
           <text x="28" y="218" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            APSCHEDULER
+            PANDERA GATES
           </text>
           <text x="28" y="240" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Class Reminders
+            Schema Contracts
           </text>
           <text x="28" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Deadline Alerts
+            Quarantine Rejected CSV
           </text>
           <text x="28" y="276" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Daily Summaries
+            Python 3.11/3.12 CI
           </text>
         </g>
 
-        {/* Tier 3: Data & Infra */}
+        {/* Tier 3: Outputs & Research Status */}
         <g transform="translate(468, 76)">
           <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
           <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-            DATA &amp; INFRA
+            OUTPUTS &amp; RESEARCH
           </text>
 
           {[
-            { label: 'MYSQL 8.4', sub: 'SQLAlchemy + Alembic' },
-            { label: 'REDIS 7', sub: 'Cache & Job Locks' },
-            { label: 'GOOGLE GEMINI', sub: 'LLM & Tool Calling' },
+            { label: 'CSV + PARQUET', sub: 'data/processed/' },
+            { label: 'QA DIAGNOSTICS', sub: 'JSON & Markdown Reports' },
+            { label: 'EDA & STREAMLIT', sub: 'In Progress (M2–M5)' },
           ].map((item, idx) => (
             <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
               <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
@@ -154,181 +325,20 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
     );
   }
 
-  if (project.visualType === 'petrotwin') {
-    return (
-      <svg
-        viewBox="0 0 680 440"
-        className="w-full h-auto block"
-        role="img"
-        aria-label="PetroTwin Vietnamese fuel price forecasting system diagram"
-      >
-        <defs>
-          <pattern id="petroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
-          </pattern>
-        </defs>
-        <rect width="680" height="440" fill="#FAFAF8" />
-        <rect width="680" height="440" fill="url(#petroGrid)" />
-
-        {/* Outer Technical Border */}
-        <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
-
-        {/* Header Bar */}
-        <rect x="16" y="16" width="648" height="36" fill="#111111" />
-        <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
-          PETROTWIN — VIETNAMESE FUEL PRICE FORECASTING
-        </text>
-        <text x="530" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#E5E5E5">
-          SARIMAX + XGBOOST
-        </text>
-
-        {/* Left Panel: Pipeline Stages */}
-        <g transform="translate(32, 72)">
-          <rect x="0" y="0" width="184" height="332" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            DATA PIPELINE
-          </text>
-          <line x1="0" y1="34" x2="184" y2="34" stroke="#E5E5E5" strokeWidth="1" />
-
-          {[
-            { step: '01', name: 'DATA COLLECTION', sub: 'Fuel Price Series' },
-            { step: '02', name: 'DATA CLEANING', sub: 'Missing & Outlier Check' },
-            { step: '03', name: 'DATA VALIDATION', sub: 'Schema & SQL Checks' },
-            { step: '04', name: 'FEATURE ENGINEERING', sub: 'Lags & Rolling Windows' },
-            { step: '05', name: 'FORECASTING', sub: 'SARIMAX / XGBoost' },
-          ].map((st, idx) => (
-            <g key={st.step} transform={`translate(14, ${50 + idx * 54})`}>
-              <rect x="0" y="0" width="156" height="42" fill={idx === 4 ? '#111111' : '#FAFAF8'} stroke="#111111" strokeWidth="1" />
-              <text
-                x="10"
-                y="16"
-                fontFamily="IBM Plex Mono, monospace"
-                fontSize="8.5"
-                fontWeight="600"
-                fill={idx === 4 ? '#FAFAF8' : '#111111'}
-              >
-                {st.step} / {st.name}
-              </text>
-              <text
-                x="10"
-                y="31"
-                fontFamily="IBM Plex Mono, monospace"
-                fontSize="8"
-                fill={idx === 4 ? '#E5E5E5' : '#777777'}
-              >
-                {st.sub}
-              </text>
-            </g>
-          ))}
-        </g>
-
-        {/* Right Panel: Time-Series Forecasting Plot */}
-        <g transform="translate(234, 72)">
-          <rect x="0" y="0" width="414" height="224" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="16" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            TIME SERIES FORECASTING
-          </text>
-          <line x1="0" y1="34" x2="414" y2="34" stroke="#E5E5E5" strokeWidth="1" />
-
-          {/* Vertical Split for Forecast Horizon */}
-          <line x1="286" y1="34" x2="286" y2="200" stroke="#111111" strokeWidth="1" strokeDasharray="4 4" />
-          <text x="294" y="52" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#111111">
-            FORECAST →
-          </text>
-
-          {/* Confidence Interval Shade */}
-          <polygon
-            points="286,98 320,82 355,88 392,70 392,118 355,126 320,120 286,98"
-            fill="#E5E5E5"
-          />
-
-          {/* Historical Curve */}
-          <polyline
-            fill="none"
-            stroke="#111111"
-            strokeWidth="2"
-            points="24,166 62,152 100,158 138,130 175,138 212,112 248,120 286,98"
-          />
-
-          {/* Forecasted Curve */}
-          <polyline
-            fill="none"
-            stroke="#111111"
-            strokeWidth="2"
-            strokeDasharray="5 3"
-            points="286,98 320,100 355,107 392,94"
-          />
-
-          {/* Plot Points */}
-          {[
-            [24, 166],
-            [62, 152],
-            [100, 158],
-            [138, 130],
-            [175, 138],
-            [212, 112],
-            [248, 120],
-            [286, 98],
-            [320, 100],
-            [355, 107],
-            [392, 94],
-          ].map(([x, y], i) => (
-            <circle
-              key={i}
-              cx={x}
-              cy={y}
-              r="3"
-              fill={i >= 8 ? '#111111' : '#FAFAF8'}
-              stroke="#111111"
-              strokeWidth="1.5"
-            />
-          ))}
-
-          <line x1="16" y1="200" x2="398" y2="200" stroke="#111111" strokeWidth="1" />
-        </g>
-
-        {/* Bottom Right Panel: Stack Summary */}
-        <g transform="translate(234, 312)">
-          <rect x="0" y="0" width="200" height="92" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
-            DATA &amp; STORAGE
-          </text>
-          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Python / Pandas
-          </text>
-          <text x="14" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            SQL / MySQL
-          </text>
-
-          <rect x="214" y="0" width="200" height="92" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="228" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
-            MODELS
-          </text>
-          <text x="228" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            SARIMAX
-          </text>
-          <text x="228" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            XGBoost
-          </text>
-        </g>
-      </svg>
-    );
-  }
-
   return (
     <svg
       viewBox="0 0 680 440"
       className="w-full h-auto block"
       role="img"
-      aria-label="Nexamin AI-powered learning platform diagram"
+      aria-label="Resuvo AI-powered ATS resume evaluation and optimization platform diagram"
     >
       <defs>
-        <pattern id="nexaminGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+        <pattern id="resuvoGrid" width="24" height="24" patternUnits="userSpaceOnUse">
           <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
         </pattern>
       </defs>
       <rect width="680" height="440" fill="#FAFAF8" />
-      <rect width="680" height="440" fill="url(#nexaminGrid)" />
+      <rect width="680" height="440" fill="url(#resuvoGrid)" />
 
       {/* Outer Technical Border */}
       <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
@@ -336,99 +346,115 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
       {/* Header Bar */}
       <rect x="16" y="16" width="648" height="36" fill="#111111" />
       <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
-        NEXAMIN — AI-POWERED LEARNING PLATFORM
+        RESUVO (P04) — AI ATS RESUME EVALUATION PLATFORM
       </text>
-      <text x="515" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#E5E5E5">
-        FASTAPI + REACT + RAG
+      <text
+        x="648"
+        y="38"
+        textAnchor="end"
+        fontFamily="IBM Plex Mono, monospace"
+        fontSize="10"
+        fill="#E5E5E5"
+      >
+        REACT 19 · FASTAPI · GEMINI
       </text>
 
-      {/* Tier 1: Frontend */}
+      {/* Tier 1: Frontend & Input */}
       <g transform="translate(32, 76)">
         <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
         <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-          FRONTEND
+          FRONTEND WORKSPACE
         </text>
 
         <rect x="16" y="48" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <text x="26" y="74" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-          REACT + TYPESCRIPT
+          REACT 19 + VITE
         </text>
         <text x="26" y="94" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-          Web Application UI
+          Candidate &amp; Admin UI
         </text>
 
         <rect x="16" y="140" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <text x="26" y="166" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-          DOCUMENT VIEWER
+          PDF / DOCX PARSER
         </text>
         <text x="26" y="186" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-          Study Materials
+          PyMuPDF + Injection Check
         </text>
 
         <rect x="16" y="232" width="148" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <text x="26" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-          LEARNING WORKFLOW
+          QUICK &amp; DEEP SCAN
         </text>
         <text x="26" y="278" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-          Interactive Q&amp;A
+          Intern → Senior Scoring
         </text>
       </g>
 
-      {/* Tier 2: Backend */}
+      {/* Tier 2: FastAPI Modular Monolith */}
       <g transform="translate(248, 76)">
         <rect x="0" y="0" width="184" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <rect x="0" y="0" width="184" height="28" fill="#111111" />
         <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
-          BACKEND &amp; DATA
+          FASTAPI /API/V1
         </text>
 
-        <rect x="16" y="48" width="152" height="114" fill="#111111" />
-        <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#FAFAF8">
-          FASTAPI
+        <rect x="16" y="48" width="152" height="124" fill="#111111" />
+        <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FAFAF8">
+          ADAPTIVE SCORING
         </text>
         <text x="28" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-          • API Services
+          • 5 Career-Level Profiles
         </text>
         <text x="28" y="116" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-          • Backend Engineering
+          • TF-IDF Cosine Match
         </text>
         <text x="28" y="134" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-          • Data Management
+          • AnalysisStateMachine
+        </text>
+        <text x="28" y="152" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+          • ESCO Skill Normalization
         </text>
 
-        <rect x="16" y="184" width="152" height="120" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
-        <text x="28" y="212" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-          MYSQL DATABASE
+        <rect x="16" y="190" width="152" height="114" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="28" y="218" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+          GEMINI PROVIDER
         </text>
-        <text x="28" y="234" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-          Relational Storage
+        <text x="28" y="240" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          PII Redaction Layer
         </text>
-        <text x="28" y="252" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-          Structured Data
+        <text x="28" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          Strict JSON Parsing
+        </text>
+        <text x="28" y="276" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          Rule-Based Fallback
         </text>
       </g>
 
-      {/* Tier 3: AI & RAG */}
+      {/* Tier 3: Data, Open Data & CI */}
       <g transform="translate(468, 76)">
         <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
         <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
         <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-          AI INTEGRATION
+          STORAGE &amp; CI
         </text>
 
         {[
-          { label: 'DOCUMENT PARSING' },
-          { label: 'RAG RETRIEVAL' },
-          { label: 'LLM GENERATION' },
+          { label: 'POSTGRESQL + RLS', sub: '13 Tables · SQLAlchemy' },
+          { label: 'ESCO OPEN DATA', sub: 'Live API + DB Cache' },
+          { label: '5-GATE CI SUITE', sub: 'Pytest · ERD · OpenAPI' },
         ].map((item, idx) => (
           <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
             <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-            <text x="12" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
               0{idx + 1}
             </text>
-            <text x="12" y="44" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
+            <text x="12" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
               {item.label}
+            </text>
+            <text x="12" y="54" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+              {item.sub}
             </text>
           </g>
         ))}
@@ -465,7 +491,6 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Modern scroll-triggered clip-path + scale entrance (both scroll down and scroll up)
       if (visualWrapRef.current) {
         gsap.fromTo(
           visualWrapRef.current,
@@ -547,20 +572,41 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const hasCaseStudy = Boolean(project.caseStudy);
+  const isCompleted = project.status === 'completed';
+  const statusPillClass = isCompleted
+    ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
+    : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
+  const statusDotClass = isCompleted ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
 
   return (
     <article
       ref={rowRef}
-      className="grid grid-cols-1 lg:grid-cols-12 border-b border-rule last:border-b-0"
+      className={`border-b border-rule last:border-b-0 ${
+        project.featured ? 'swiss-grid-bg' : 'bg-paper'
+      }`}
     >
-      {/* Visual Column */}
-      <div
-        className={`lg:col-span-7 p-6 sm:p-10 md:p-12 flex flex-col justify-center bg-paper border-b lg:border-b-0 ${
-          reversed ? 'lg:order-2 lg:border-l border-rule' : 'lg:order-1 lg:border-r border-rule'
-        }`}
-      >
-        {hasCaseStudy ? (
+      {/* Flagship Banner Strip for PetroTwin (P01) */}
+      {project.featured && (
+        <div className="border-b border-rule bg-ink text-paper px-6 sm:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-technical">
+          <div className="flex items-center gap-2.5 font-semibold">
+            <span className="h-2 w-2 bg-emerald-400" />
+            <span>PRIMARY FLAGSHIP // DATA ENGINEERING · {project.projectCode}</span>
+          </div>
+          <span className="text-paper/75">{project.category}</span>
+        </div>
+      )}
+
+      <div className="grid grid-cols-1 lg:grid-cols-12">
+        {/* Visual Column */}
+        <div
+          className={`${
+            project.featured ? 'lg:col-span-7 p-6 sm:p-10 md:p-14' : 'lg:col-span-7 p-6 sm:p-10 md:p-12'
+          } flex flex-col justify-center ${
+            project.featured ? 'bg-paper/85' : 'bg-paper'
+          } border-b lg:border-b-0 ${
+            reversed ? 'lg:order-2 lg:border-l border-rule' : 'lg:order-1 lg:border-r border-rule'
+          }`}
+        >
           <button
             type="button"
             onClick={() => onOpenCaseStudy(project)}
@@ -576,122 +622,105 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
                 transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
                 transition: 'transform 0.25s ease-out',
               }}
-              className="overflow-hidden border border-ink bg-paper transition-transform duration-300"
+              className={`overflow-hidden bg-paper transition-transform duration-300 ${
+                project.featured ? 'border-2 border-ink' : 'border border-ink'
+              }`}
             >
               <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
                 <ProjectVisual project={project} />
               </div>
             </div>
           </button>
-        ) : (
-          <a
-            href={project.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="VIEW"
-            aria-label={`View ${project.title} project on GitHub`}
-            className="group block focus:outline-none focus:ring-2 focus:ring-ink"
-          >
-            <div
-              ref={visualWrapRef}
-              onMouseMove={handlePointerMove}
-              onMouseLeave={handlePointerLeave}
-              style={{
-                transform: `perspective(1100px) rotateX(${tilt.rotateX}deg) rotateY(${tilt.rotateY}deg)`,
-                transition: 'transform 0.25s ease-out',
-              }}
-              className="overflow-hidden border border-ink bg-paper transition-transform duration-300"
-            >
-              <div className="transition-transform duration-700 ease-out group-hover:scale-[1.02]">
-                <ProjectVisual project={project} />
-              </div>
-            </div>
-          </a>
-        )}
-      </div>
-
-      {/* Editorial Metadata & Description Column */}
-      <div
-        className={`lg:col-span-5 p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-paper ${
-          reversed ? 'lg:order-1' : 'lg:order-2'
-        }`}
-      >
-        <div className="space-y-8">
-          {/* Project Index & Year Header */}
-          <div className="flex items-baseline justify-between border-b border-rule pb-6">
-            <div className="overflow-hidden">
-              <span
-                ref={numberRef}
-                className="inline-block font-mono text-5xl sm:text-6xl font-bold tracking-tighter text-ink"
-              >
-                {project.number}
-              </span>
-            </div>
-            <div className="text-right font-mono text-xs uppercase tracking-technical space-y-1.5">
-              <div className="text-muted">{project.year}</div>
-              {project.statusBadge && (
-                <div className="inline-flex items-center gap-1.5 border border-ink px-2.5 py-0.5 text-[10px] font-semibold text-ink bg-paper">
-                  <span className="h-1.5 w-1.5 rounded-full bg-ink animate-pulse" />
-                  <span>{project.statusBadge}</span>
-                </div>
-              )}
-            </div>
-          </div>
-
-          {/* Title & Subtitle */}
-          <div className="project-stagger-item space-y-2">
-            <div className="font-mono text-xs uppercase tracking-technical text-muted">
-              {project.role}
-            </div>
-            <h3 className="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-ink">
-              {project.title}
-            </h3>
-            <p className="font-mono text-sm text-ink/80 font-medium">
-              {project.subtitle}
-            </p>
-          </div>
-
-          {/* Description */}
-          <p className="project-stagger-item font-sans text-base text-muted leading-relaxed">
-            {project.description}
-          </p>
-
-          {/* Focus List */}
-          <div className="project-stagger-item space-y-3 pt-2">
-            <div className="tech-label">FOCUS</div>
-            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-rule pt-3">
-              {project.focus.map((item) => (
-                <li
-                  key={item}
-                  className="font-mono text-xs text-ink flex items-center gap-2"
-                >
-                  <span className="h-1 w-1 bg-ink shrink-0" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Technology Tags */}
-          <div className="project-stagger-item space-y-3">
-            <div className="tech-label">TECHNOLOGIES</div>
-            <div className="flex flex-wrap gap-2 pt-1">
-              {project.technologies.map((tech) => (
-                <motion.span
-                  key={tech}
-                  whileHover={{ y: -2 }}
-                  className="border border-ink bg-paper px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical text-ink hover:bg-ink hover:text-paper transition-colors"
-                >
-                  {tech}
-                </motion.span>
-              ))}
-            </div>
-          </div>
         </div>
 
-        {/* Bottom Action Links */}
-        <div className="project-stagger-item pt-10 mt-10 border-t border-rule flex flex-wrap items-center gap-3">
-          {hasCaseStudy && (
+        {/* Editorial Metadata & Description Column */}
+        <div
+          className={`lg:col-span-5 p-6 sm:p-10 md:p-12 flex flex-col justify-between bg-paper ${
+            reversed ? 'lg:order-1' : 'lg:order-2'
+          }`}
+        >
+          <div className="space-y-7">
+            {/* Project Index, ID & Status Header */}
+            <div className="flex items-baseline justify-between border-b border-rule pb-6 gap-4">
+              <div className="flex items-baseline gap-3 overflow-hidden">
+                <span
+                  ref={numberRef}
+                  className="inline-block font-mono text-5xl sm:text-6xl font-bold tracking-tighter text-ink"
+                >
+                  {project.number}
+                </span>
+                <span className="font-mono text-xs font-semibold uppercase tracking-technical text-muted border border-rule px-2 py-0.5">
+                  {project.projectCode}
+                </span>
+              </div>
+
+              <div className="text-right font-mono text-xs uppercase tracking-technical space-y-1.5">
+                <div className="text-muted">{project.year}</div>
+                <div
+                  className={`inline-flex items-center gap-1.5 border px-2.5 py-0.5 text-[10px] font-semibold bg-paper ${statusPillClass}`}
+                >
+                  <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass}`} />
+                  <span>{project.statusBadge}</span>
+                </div>
+              </div>
+            </div>
+
+            {/* Category, Role, Title & Subtitle */}
+            <div className="project-stagger-item space-y-2">
+              <div className="font-mono text-[11px] uppercase tracking-technical text-muted">
+                {project.category}
+              </div>
+              <div className="font-mono text-xs font-semibold uppercase tracking-technical text-ink">
+                {project.role}
+              </div>
+              <h3 className="font-mono text-3xl sm:text-4xl font-bold tracking-tight text-ink pt-1">
+                {project.title}
+              </h3>
+              <p className="font-mono text-sm text-ink/80 font-medium">
+                {project.subtitle}
+              </p>
+            </div>
+
+            {/* Description */}
+            <p className="project-stagger-item font-sans text-base text-muted leading-relaxed">
+              {project.description}
+            </p>
+
+            {/* Focus List */}
+            <div className="project-stagger-item space-y-3 pt-1">
+              <div className="tech-label">KEY CAPABILITIES</div>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-rule pt-3">
+                {project.focus.map((item) => (
+                  <li
+                    key={item}
+                    className="font-mono text-xs text-ink flex items-start gap-2"
+                  >
+                    <span className="h-1 w-1 bg-ink shrink-0 mt-1.5" />
+                    <span>{item}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            {/* Technology Tags */}
+            <div className="project-stagger-item space-y-3">
+              <div className="tech-label">TECHNOLOGIES</div>
+              <div className="flex flex-wrap gap-2 pt-1">
+                {project.technologies.map((tech) => (
+                  <motion.span
+                    key={tech}
+                    whileHover={{ y: -2 }}
+                    className="border border-ink bg-paper px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical text-ink hover:bg-ink hover:text-paper transition-colors"
+                  >
+                    {tech}
+                  </motion.span>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Bottom Action Links */}
+          <div className="project-stagger-item pt-8 mt-8 border-t border-rule flex flex-wrap items-center gap-3">
             <motion.button
               type="button"
               whileHover={{ y: -2 }}
@@ -701,28 +730,40 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
               className="group inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ink"
             >
               <BookOpen className="w-4 h-4" />
-              <span>Case Study</span>
+              <span>Project Details</span>
             </motion.button>
-          )}
 
-          <motion.a
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.98 }}
-            href={project.repoUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            data-cursor="GITHUB"
-            aria-label={`View ${project.title} source code on GitHub`}
-            className={`group inline-flex items-center gap-2.5 px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink transition-colors duration-200 ${
-              hasCaseStudy
-                ? 'bg-paper text-ink hover:bg-ink hover:text-paper'
-                : 'bg-ink text-paper hover:bg-paper hover:text-ink'
-            }`}
-          >
-            <Github className="w-4 h-4" />
-            <span>{hasCaseStudy ? 'GitHub' : 'View Project'}</span>
-            <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-          </motion.a>
+            <motion.a
+              whileHover={{ y: -2 }}
+              whileTap={{ scale: 0.98 }}
+              href={project.repoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cursor="GITHUB"
+              aria-label={`View ${project.title} source code on GitHub`}
+              className="group inline-flex items-center gap-2.5 px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-200"
+            >
+              <Github className="w-4 h-4" />
+              <span>GitHub</span>
+              <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </motion.a>
+
+            {project.liveUrl && (
+              <motion.a
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                href={project.liveUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-cursor="DEMO"
+                aria-label={`Open ${project.title} live application`}
+                className="group inline-flex items-center gap-2 px-4 py-3.5 font-mono text-xs uppercase tracking-technical border border-rule text-ink hover:border-ink hover:bg-ink hover:text-paper transition-colors duration-200"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>Live Demo</span>
+              </motion.a>
+            )}
+          </div>
         </div>
       </div>
     </article>
@@ -761,11 +802,10 @@ export const ProjectsSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  // Support URL hash #case-study-<id> for direct sharing
   useEffect(() => {
     const checkHash = () => {
       const hash = window.location.hash.replace('#case-study-', '').replace('#', '');
-      const matched = PROJECTS.find((p) => p.id === hash && p.caseStudy);
+      const matched = PROJECTS.find((p) => p.id === hash);
       if (matched) {
         setSelectedCaseStudy(matched);
       }
@@ -793,13 +833,16 @@ export const ProjectsSection: React.FC = () => {
       {/* Section Header */}
       <div ref={headerRef} className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="projects-header-reveal tech-label">SELECTED PROJECTS</span>
+          <span className="projects-header-reveal tech-label">FEATURED PROJECTS</span>
         </div>
 
-        <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden">
+        <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="projects-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
             Selected Projects.
           </h2>
+          <span className="projects-header-reveal font-mono text-xs uppercase tracking-technical text-muted">
+            P01 PETROTWIN · P05 DRONE ANALYTICS · P04 RESUVO
+          </span>
         </div>
       </div>
 

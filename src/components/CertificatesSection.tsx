@@ -3,9 +3,52 @@ import { ArrowUpRight, Award, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CERTIFICATES } from '../data/portfolioData';
+import { CERTIFICATES, CertificateItem } from '../data/portfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
+
+const IssuerMark: React.FC<{ type: CertificateItem['issuerLogoType'] }> = ({ type }) => {
+  if (type === 'claude') {
+    return (
+      <svg
+        viewBox="0 0 24 24"
+        className="w-4 h-4 shrink-0 text-ink group-hover:text-paper transition-colors"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        aria-hidden="true"
+      >
+        <line x1="12" y1="3" x2="12" y2="21" />
+        <line x1="3" y1="12" x2="21" y2="12" />
+        <line x1="5.6" y1="5.6" x2="18.4" y2="18.4" />
+        <line x1="18.4" y1="5.6" x2="5.6" y2="18.4" />
+      </svg>
+    );
+  }
+
+  if (type === 'ibm') {
+    return (
+      <span
+        aria-hidden="true"
+        className="inline-flex items-center justify-center border border-current px-1.5 py-0.5 font-mono text-[9px] font-bold tracking-widest leading-none"
+      >
+        IBM
+      </span>
+    );
+  }
+
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className="w-4 h-4 shrink-0 text-ink group-hover:text-paper transition-colors"
+      fill="currentColor"
+      aria-hidden="true"
+    >
+      <path d="M12 3l2.2 6.8L21 12l-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2L12 3z" />
+    </svg>
+  );
+};
 
 export const CertificatesSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -16,7 +59,6 @@ export const CertificatesSection: React.FC = () => {
     if (prefersReduced) return;
 
     const ctx = gsap.context(() => {
-      // Section header reveal (both scroll down & scroll up)
       gsap.fromTo(
         '.cert-header-reveal',
         { y: 34, opacity: 0 },
@@ -35,7 +77,6 @@ export const CertificatesSection: React.FC = () => {
         }
       );
 
-      // Certificate cards staggered entrance
       gsap.fromTo(
         '.cert-card-reveal',
         { y: 42, opacity: 0 },
@@ -43,7 +84,7 @@ export const CertificatesSection: React.FC = () => {
           y: 0,
           opacity: 1,
           duration: 0.8,
-          stagger: 0.14,
+          stagger: 0.12,
           ease: 'power4.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -54,14 +95,13 @@ export const CertificatesSection: React.FC = () => {
         }
       );
 
-      // Divider line draw
       gsap.fromTo(
         '.cert-divider-line',
         { scaleX: 0 },
         {
           scaleX: 1,
           duration: 0.9,
-          stagger: 0.14,
+          stagger: 0.12,
           ease: 'expo.out',
           scrollTrigger: {
             trigger: sectionRef.current,
@@ -88,16 +128,19 @@ export const CertificatesSection: React.FC = () => {
           <span className="cert-header-reveal tech-label">CERTIFICATIONS</span>
         </div>
 
-        <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden">
+        <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="cert-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
             Verified Certifications.
           </h2>
+          <span className="cert-header-reveal font-mono text-xs uppercase tracking-technical text-muted">
+            SORTED NEWEST FIRST
+          </span>
         </div>
       </div>
 
-      {/* 3-Column Editorial Certificates Grid */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-rule">
-        {CERTIFICATES.map((cert) => (
+      {/* Balanced 2-Column Editorial Certificates Grid */}
+      <div className="grid grid-cols-1 md:grid-cols-2">
+        {CERTIFICATES.map((cert, idx) => (
           <motion.a
             key={cert.id}
             href={cert.href}
@@ -106,14 +149,22 @@ export const CertificatesSection: React.FC = () => {
             data-cursor="VERIFY"
             whileHover={{ y: -3 }}
             transition={{ duration: 0.25, ease: 'easeOut' }}
-            className="cert-card-reveal group flex flex-col justify-between p-6 sm:p-10 bg-paper hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none"
+            className={`cert-card-reveal group flex flex-col justify-between p-6 sm:p-10 bg-paper hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ink border-rule ${
+              idx % 2 === 0 ? 'md:border-r' : ''
+            } ${idx < CERTIFICATES.length - 1 ? 'border-b' : ''} ${
+              idx === CERTIFICATES.length - 2 ? 'md:border-b-0' : ''
+            }`}
           >
             <div className="space-y-6">
-              {/* Top Row: Index & Platform Badge */}
+              {/* Top Row: Index, Issuer Mark & Platform Badge */}
               <div className="flex items-center justify-between font-mono text-xs uppercase tracking-technical">
-                <span className="text-muted group-hover:text-paper/60 transition-colors">
-                  {cert.index}
-                </span>
+                <div className="flex items-center gap-3">
+                  <span className="text-muted group-hover:text-paper/60 transition-colors">
+                    {cert.index}
+                  </span>
+                  <IssuerMark type={cert.issuerLogoType} />
+                </div>
+
                 <span className="inline-flex items-center gap-1.5 border border-ink group-hover:border-paper/40 px-2.5 py-0.5 text-[10px] font-semibold text-ink group-hover:text-paper transition-colors">
                   <ShieldCheck className="w-3 h-3" />
                   <span>{cert.platform}</span>
@@ -158,7 +209,7 @@ export const CertificatesSection: React.FC = () => {
             <div className="mt-10 pt-6 border-t border-rule group-hover:border-paper/20 flex items-center justify-between font-mono text-xs uppercase tracking-technical transition-colors">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <Award className="w-4 h-4" />
-                <span>View Credential</span>
+                <span>Verify Credential</span>
               </span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>

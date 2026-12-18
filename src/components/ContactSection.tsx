@@ -90,7 +90,7 @@ export const ContactSection: React.FC = () => {
       <div className="p-6 sm:p-12 md:p-16 lg:p-20 border-b border-rule swiss-grid-bg">
         <div className="max-w-4xl space-y-8">
           <h2 className="contact-reveal-item font-mono text-4xl sm:text-6xl md:text-7xl font-bold tracking-tighter text-ink leading-[1.04]">
-            Have a project in mind? Let&apos;s connect.
+            Hiring a Data Engineering Intern? Let&apos;s connect.
           </h2>
 
           <div className="contact-reveal-item pt-2 flex flex-wrap items-center gap-4">

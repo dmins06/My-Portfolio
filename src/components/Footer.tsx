@@ -13,7 +13,7 @@ export const Footer: React.FC = () => {
         {/* Left Signature Statement */}
         <div className="md:col-span-8 border-b md:border-b-0 md:border-r border-rule px-6 sm:px-10 py-6">
           <p className="font-mono text-xs sm:text-sm font-semibold tracking-tight text-ink">
-            {PERSONAL_INFO.brand} — Build. Analyze. Engineer.
+            {PERSONAL_INFO.brand} — Engineer. Automate. Analyze.
           </p>
         </div>
 

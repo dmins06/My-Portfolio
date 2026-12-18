@@ -1,5 +1,16 @@
 import React, { useEffect } from 'react';
-import { ArrowUpRight, CheckCircle2, Cpu, Globe, Github, Layers, Shield, Terminal, X } from 'lucide-react';
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  Cpu,
+  Globe,
+  Github,
+  Layers,
+  Shield,
+  Terminal,
+  UserCheck,
+  X,
+} from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ProjectItem } from '../data/portfolioData';
 
@@ -9,24 +20,16 @@ interface ProjectCaseStudyModalProps {
 }
 
 const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ project }) => {
-  if (project.id === 'nexamin') {
+  if (project.id === 'petrotwin') {
     return (
       <svg
         viewBox="0 0 880 310"
         className="w-full min-w-[680px] h-auto block"
         role="img"
-        aria-label="Technical architecture diagram of Nexamin including React 18 Frontend, FastAPI Async Backend, Emin AI RAG Pipeline, PostgreSQL pgvector, Redis Celery, and MinIO S3"
+        aria-label="System topology of PetroTwin from cron detection and market collectors through quarantine ETL, TiDB/MySQL, model package petrotwin-m4-v1, FastAPI, and Next.js Market Terminal"
       >
         <rect width="880" height="310" fill="#FAFAF8" />
-        <rect
-          x="12"
-          y="12"
-          width="856"
-          height="286"
-          fill="none"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
+        <rect x="12" y="12" width="856" height="286" fill="none" stroke="#111111" strokeWidth="1.2" />
 
         {/* Top Bar */}
         <rect x="12" y="12" width="856" height="32" fill="#111111" />
@@ -38,355 +41,256 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
           fontWeight="700"
           fill="#FAFAF8"
         >
-          NEXAMIN // SYSTEM TOPOLOGY (REACT 18 · ASYNC FASTAPI · EMIN AI RAG · PGVECTOR · CELERY · MINIO)
+          PETROTWIN (P01) // EVENT-DRIVEN DATA ENGINEERING &amp; MLOPS TOPOLOGY
         </text>
 
-        {/* Column 1: Client Layer */}
+        {/* Column 1: Triggers & Sources */}
         <g transform="translate(32, 66)">
-          <rect
-            x="0"
-            y="0"
-            width="175"
-            height="96"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.2"
-          />
-          <text
-            x="14"
-            y="24"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            fill="#777777"
-          >
-            CLIENT 01 // WEB SPA
+          <rect x="0" y="0" width="180" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+            01 // CHANGE DETECTOR
           </text>
-          <text
-            x="14"
-            y="46"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="11"
-            fontWeight="700"
-            fill="#111111"
-          >
-            React 18 + Vite
+          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+            petrotwin-detect.yml
           </text>
-          <text
-            x="14"
-            y="66"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.5"
-            fill="#777777"
-          >
-            TypeScript · React Router 7
+          <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            30m Cron · Hash Fingerprints
           </text>
 
-          <rect
-            x="0"
-            y="116"
-            width="175"
-            height="96"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.2"
-          />
-          <text
-            x="14"
-            y="140"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9"
-            fill="#777777"
-          >
-            CLIENT 02 // WORKSPACE
+          <rect x="0" y="116" width="180" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="140" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+            02 // UPSTREAM FEEDS
           </text>
-          <text
-            x="14"
-            y="162"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="11"
-            fontWeight="700"
-            fill="#111111"
-          >
-            CodeMirror 6 &amp; WASI
+          <text x="14" y="162" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+            COMECO · Brent · FX
           </text>
-          <text
-            x="14"
-            y="182"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.5"
-            fill="#777777"
-          >
-            In-Browser Code · SQL.js · 3D
+          <text x="14" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Collectors &amp; Lock Guard
           </text>
         </g>
 
-        {/* Column 2: Async FastAPI Core */}
-        <g transform="translate(255, 66)">
-          <rect
-            x="0"
-            y="0"
-            width="350"
-            height="212"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.5"
-          />
-          <rect x="0" y="0" width="350" height="28" fill="#111111" />
-          <text
-            x="14"
-            y="18"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="10"
-            fontWeight="700"
-            fill="#FAFAF8"
-          >
-            FASTAPI ASYNC BACKEND (/api/v1)
+        {/* Column 2: Pipeline & Storage Core */}
+        <g transform="translate(260, 66)">
+          <rect x="0" y="0" width="345" height="212" fill="#FAFAF8" stroke="#111111" strokeWidth="1.5" />
+          <rect x="0" y="0" width="345" height="28" fill="#111111" />
+          <text x="14" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+            PETROTWIN-UPDATE PIPELINE &amp; DATA LAYER
           </text>
 
-          <rect
-            x="16"
-            y="44"
-            width="152"
-            height="72"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1"
-          />
-          <text
-            x="26"
-            y="66"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9.5"
-            fontWeight="700"
-            fill="#111111"
-          >
-            Academic &amp; Social
+          <rect x="16" y="44" width="150" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            ETL &amp; Quarantine
           </text>
-          <text
-            x="26"
-            y="84"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            426 Universities · 6,783
+          <text x="26" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            fuel_market_panel.csv
           </text>
-          <text
-            x="26"
-            y="98"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            Programs · Quizzes · Feed
+          <text x="26" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            quarantine + quality_report
           </text>
 
-          <rect
-            x="182"
-            y="44"
-            width="152"
-            height="72"
-            fill="#111111"
-          />
-          <text
-            x="192"
-            y="66"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9.5"
-            fontWeight="700"
-            fill="#FAFAF8"
-          >
-            Emin AI &amp; RAG Engine
+          <rect x="180" y="44" width="149" height="72" fill="#111111" />
+          <text x="190" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            TiDB Cloud / MySQL
           </text>
-          <text
-            x="192"
-            y="84"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#E5E5E5"
-          >
-            PDF/DOCX/PPTX/TXT Parse
+          <text x="190" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            001–007 SQL Migrations
           </text>
-          <text
-            x="192"
-            y="98"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#E5E5E5"
-          >
-            Cited Context Retrieval
+          <text x="190" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Registry &amp; Monitoring
           </text>
 
-          <rect
-            x="16"
-            y="128"
-            width="152"
-            height="68"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1"
-          />
-          <text
-            x="26"
-            y="150"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9.5"
-            fontWeight="700"
-            fill="#111111"
-          >
-            Security &amp; Quota
+          <rect x="16" y="128" width="150" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Model Package M4
           </text>
-          <text
-            x="26"
-            y="168"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            JWT · Argon2 · SlowAPI
+          <text x="26" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            SARIMAX · XGBoost · Optuna
           </text>
-          <text
-            x="26"
-            y="182"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            AI Quota &amp; Upload Limits
+          <text x="26" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            BOG Scenarios · TreeSHAP
           </text>
 
-          <rect
-            x="182"
-            y="128"
-            width="152"
-            height="68"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1"
-          />
-          <text
-            x="192"
-            y="150"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="9.5"
-            fontWeight="700"
-            fill="#111111"
-          >
-            Celery &amp; Storage
+          <rect x="180" y="128" width="149" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="190" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Reconciliation
           </text>
-          <text
-            x="192"
-            y="168"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            Async Document Tasks
+          <text x="190" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Actuals vs. Forecast Log
           </text>
-          <text
-            x="192"
-            y="182"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8"
-            fill="#777777"
-          >
-            Local / S3 / MinIO Adapter
+          <text x="190" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            MAE / RMSE Tracking
           </text>
         </g>
 
-        {/* Column 3: Data, Vector & Storage */}
+        {/* Column 3: Serving & UI */}
         <g transform="translate(652, 66)">
-          <rect
-            x="0"
-            y="0"
-            width="196"
-            height="62"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.2"
-          />
-          <text
-            x="14"
-            y="24"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="10"
-            fontWeight="700"
-            fill="#111111"
-          >
-            PostgreSQL + pgvector
+          <rect x="0" y="0" width="196" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+            API LAYER // RENDER
           </text>
-          <text
-            x="14"
-            y="44"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.5"
-            fill="#777777"
-          >
-            AsyncAlchemy 2.0 · Alembic
+          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+            FastAPI Service
+          </text>
+          <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Forecast &amp; Monitoring API
           </text>
 
-          <rect
-            x="0"
-            y="75"
-            width="196"
-            height="62"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.2"
-          />
-          <text
-            x="14"
-            y="99"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="10"
-            fontWeight="700"
-            fill="#111111"
-          >
-            Redis + Celery Broker
+          <rect x="0" y="116" width="196" height="96" fill="#111111" />
+          <text x="14" y="140" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#E5E5E5">
+            WEB TERMINAL // VERCEL
           </text>
-          <text
-            x="14"
-            y="119"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.5"
-            fill="#777777"
-          >
-            Task Queue &amp; Rate Cache
+          <text x="14" y="162" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#FAFAF8">
+            Next.js 15 + React 19
           </text>
-
-          <rect
-            x="0"
-            y="150"
-            width="196"
-            height="62"
-            fill="#FAFAF8"
-            stroke="#111111"
-            strokeWidth="1.2"
-          />
-          <text
-            x="14"
-            y="174"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="10"
-            fontWeight="700"
-            fill="#111111"
-          >
-            Gemini API &amp; MinIO/S3
-          </text>
-          <text
-            x="14"
-            y="194"
-            fontFamily="IBM Plex Mono, monospace"
-            fontSize="8.5"
-            fill="#777777"
-          >
-            LLM Provider · Object Store
+          <text x="14" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            Pan/Zoom Charts · XAI View
           </text>
         </g>
 
         {/* Connectors */}
-        <line x1="207" y1="114" x2="255" y2="114" stroke="#111111" strokeWidth="1.5" />
-        <line x1="207" y1="226" x2="255" y2="226" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="114" x2="260" y2="114" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="226" x2="260" y2="226" stroke="#111111" strokeWidth="1.5" />
+        <line x1="605" y1="114" x2="652" y2="114" stroke="#111111" strokeWidth="1.5" />
+        <line x1="605" y1="226" x2="652" y2="226" stroke="#111111" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (project.id === 'drone-analytics') {
+    return (
+      <svg
+        viewBox="0 0 880 310"
+        className="w-full min-w-[680px] h-auto block"
+        role="img"
+        aria-label="System topology of Drone Analytics covering 3 provenance-first source branches, modular Python ETL cleaning and Pandera validation, quarantine outputs, and analytics readiness"
+      >
+        <rect width="880" height="310" fill="#FAFAF8" />
+        <rect x="12" y="12" width="856" height="286" fill="none" stroke="#111111" strokeWidth="1.2" />
+
+        {/* Top Bar */}
+        <rect x="12" y="12" width="856" height="32" fill="#111111" />
+        <text
+          x="26"
+          y="32"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10.5"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          DRONE ANALYTICS (P05) // 3-DATASET PROVENANCE-FIRST ETL TOPOLOGY
+        </text>
+
+        {/* Column 1: Data Sources */}
+        <g transform="translate(32, 66)">
+          <rect x="0" y="0" width="180" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            applications.csv
+          </text>
+          <text x="14" y="44" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Cargo · Traffic · Survey · Rescue
+          </text>
+
+          <rect x="0" y="75" width="180" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="99" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            performance.csv
+          </text>
+          <text x="14" y="119" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Spec vs. Field · Units (kg/km/min)
+          </text>
+
+          <rect x="0" y="150" width="180" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="174" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            market.csv
+          </text>
+          <text x="14" y="194" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Observed vs. is_forecast Split
+          </text>
+        </g>
+
+        {/* Column 2: Modular Python ETL */}
+        <g transform="translate(260, 66)">
+          <rect x="0" y="0" width="345" height="212" fill="#FAFAF8" stroke="#111111" strokeWidth="1.5" />
+          <rect x="0" y="0" width="345" height="28" fill="#111111" />
+          <text x="14" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+            PYTHON ETL CLI (src/pipeline.py)
+          </text>
+
+          <rect x="16" y="44" width="150" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Extract &amp; Clean
+          </text>
+          <text x="26" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            ingestion.py + cleaning.py
+          </text>
+          <text x="26" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Nullable Int64 · No Zero-Fill
+          </text>
+
+          <rect x="180" y="44" width="149" height="72" fill="#111111" />
+          <text x="190" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            Pandera Validation
+          </text>
+          <text x="190" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            schemas.py + validation.py
+          </text>
+          <text x="190" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Synthetic Output Guard
+          </text>
+
+          <rect x="16" y="128" width="150" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Transformation
+          </text>
+          <text x="26" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Unit Suffix Normalization
+          </text>
+          <text x="26" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Row Provenance Columns
+          </text>
+
+          <rect x="180" y="128" width="149" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="190" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Python CI Matrix
+          </text>
+          <text x="190" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Python 3.11 &amp; 3.12 · Ruff
+          </text>
+          <text x="190" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Pytest + --sample Smoke
+          </text>
+        </g>
+
+        {/* Column 3: Outputs & Next Stages */}
+        <g transform="translate(652, 66)">
+          <rect x="0" y="0" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            Clean CSV + Parquet
+          </text>
+          <text x="14" y="44" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            data/processed/ &amp; Rejected CSV
+          </text>
+
+          <rect x="0" y="75" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="99" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            QA Quality Reports
+          </text>
+          <text x="14" y="119" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            reports/quality/*.json &amp; .md
+          </text>
+
+          <rect x="0" y="150" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" strokeDasharray="4 3" />
+          <text x="14" y="174" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            EDA &amp; Streamlit (WIP)
+          </text>
+          <text x="14" y="194" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Pending Real Raw Datasets
+          </text>
+        </g>
+
+        {/* Connectors */}
+        <line x1="212" y1="97" x2="260" y2="97" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="172" x2="260" y2="172" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="247" x2="260" y2="247" stroke="#111111" strokeWidth="1.5" />
         <line x1="605" y1="97" x2="652" y2="97" stroke="#111111" strokeWidth="1.5" />
         <line x1="605" y1="172" x2="652" y2="172" stroke="#111111" strokeWidth="1.5" />
         <line x1="605" y1="247" x2="652" y2="247" stroke="#111111" strokeWidth="1.5" />
@@ -399,18 +303,10 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
       viewBox="0 0 880 310"
       className="w-full min-w-[680px] h-auto block"
       role="img"
-      aria-label="Technical architecture diagram of Otter Assistant including React Frontend, Telegram Bot, FastAPI Backend, Gemini AI Agent, APScheduler, MySQL, and Redis"
+      aria-label="System topology of Resuvo including React 19 UI, FastAPI Modular Monolith, Parsing & Adaptive Scoring Engine, ESCO Open Data, Gemini AI Provider, and PostgreSQL"
     >
       <rect width="880" height="310" fill="#FAFAF8" />
-      <rect
-        x="12"
-        y="12"
-        width="856"
-        height="286"
-        fill="none"
-        stroke="#111111"
-        strokeWidth="1.2"
-      />
+      <rect x="12" y="12" width="856" height="286" fill="none" stroke="#111111" strokeWidth="1.2" />
 
       {/* Top Bar */}
       <rect x="12" y="12" width="856" height="32" fill="#111111" />
@@ -422,349 +318,111 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
         fontWeight="700"
         fill="#FAFAF8"
       >
-        OTTER ASSISTANT // SYSTEM TOPOLOGY (REACT 19 · FASTAPI · GEMINI AGENT · MYSQL · REDIS · TELEGRAM)
+        RESUVO (P04) // MODULAR MONOLITH SYSTEM TOPOLOGY (REACT 19 · FASTAPI · POSTGRESQL · ESCO · GEMINI)
       </text>
 
-      {/* Column 1: Clients */}
+      {/* Column 1: Frontend & Ingestion */}
       <g transform="translate(32, 66)">
-        <rect
-          x="0"
-          y="0"
-          width="175"
-          height="96"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
-        <text
-          x="14"
-          y="24"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9"
-          fill="#777777"
-        >
-          CLIENT 01 // WEB
+        <rect x="0" y="0" width="175" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+          CLIENT // WEB APP
         </text>
-        <text
-          x="14"
-          y="46"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="11"
-          fontWeight="700"
-          fill="#111111"
-        >
+        <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
           React 19 + Vite
         </text>
-        <text
-          x="14"
-          y="66"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8.5"
-          fill="#777777"
-        >
-          TypeScript UI (Nginx)
+        <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          TypeScript · OpenAPI Sync
         </text>
 
-        <rect
-          x="0"
-          y="116"
-          width="175"
-          height="96"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
-        <text
-          x="14"
-          y="140"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9"
-          fill="#777777"
-        >
-          CLIENT 02 // MESSAGING
+        <rect x="0" y="116" width="175" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="14" y="140" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+          DOCUMENT INTAKE
         </text>
-        <text
-          x="14"
-          y="162"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="11"
-          fontWeight="700"
-          fill="#111111"
-        >
-          Telegram Bot
+        <text x="14" y="162" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+          PDF / DOCX Parser
         </text>
-        <text
-          x="14"
-          y="182"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8.5"
-          fill="#777777"
-        >
-          HTTPS Webhook + OTP Link
+        <text x="14" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          PyMuPDF · Scanned Guard
         </text>
       </g>
 
-      {/* Column 2: FastAPI Core */}
+      {/* Column 2: FastAPI Modular Monolith */}
       <g transform="translate(255, 66)">
-        <rect
-          x="0"
-          y="0"
-          width="350"
-          height="212"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.5"
-        />
+        <rect x="0" y="0" width="350" height="212" fill="#FAFAF8" stroke="#111111" strokeWidth="1.5" />
         <rect x="0" y="0" width="350" height="28" fill="#111111" />
-        <text
-          x="14"
-          y="18"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="10"
-          fontWeight="700"
-          fill="#FAFAF8"
-        >
-          FASTAPI BACKEND CORE (/api/v1)
+        <text x="14" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+          FASTAPI MODULAR MONOLITH (/api/v1)
         </text>
 
-        <rect
-          x="16"
-          y="44"
-          width="152"
-          height="72"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1"
-        />
-        <text
-          x="26"
-          y="66"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9.5"
-          fontWeight="700"
-          fill="#111111"
-        >
-          Academic Services
+        <rect x="16" y="44" width="152" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+        <text x="26" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+          Adaptive Scoring
         </text>
-        <text
-          x="26"
-          y="84"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          Schedules, Subjects,
+        <text x="26" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          Quick Scan (7 Criteria)
         </text>
-        <text
-          x="26"
-          y="98"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          Assignments, Portal/LMS
+        <text x="26" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          Deep Scan (TF-IDF + JD)
         </text>
 
-        <rect
-          x="182"
-          y="44"
-          width="152"
-          height="72"
-          fill="#111111"
-        />
-        <text
-          x="192"
-          y="66"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9.5"
-          fontWeight="700"
-          fill="#FAFAF8"
-        >
-          AI Agent &amp; Tools
+        <rect x="182" y="44" width="152" height="72" fill="#111111" />
+        <text x="192" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+          Gemini + Rule Fallback
         </text>
-        <text
-          x="192"
-          y="84"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#E5E5E5"
-        >
-          LLM Provider Interface
+        <text x="192" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+          PII Redaction &amp; Strict JSON
         </text>
-        <text
-          x="192"
-          y="98"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#E5E5E5"
-        >
-          Memory &amp; Tool Executor
+        <text x="192" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+          Career Tiers (Intern→Senior)
         </text>
 
-        <rect
-          x="16"
-          y="128"
-          width="152"
-          height="68"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1"
-        />
-        <text
-          x="26"
-          y="150"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9.5"
-          fontWeight="700"
-          fill="#111111"
-        >
-          Auth &amp; Security
+        <rect x="16" y="128" width="152" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+        <text x="26" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+          State &amp; History
         </text>
-        <text
-          x="26"
-          y="168"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          JWT, Fernet Encryption
+        <text x="26" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          AnalysisStateMachine
         </text>
-        <text
-          x="26"
-          y="182"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          Rate Limit &amp; Isolation
+        <text x="26" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          Resume Version Tracking
         </text>
 
-        <rect
-          x="182"
-          y="128"
-          width="152"
-          height="68"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1"
-        />
-        <text
-          x="192"
-          y="150"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="9.5"
-          fontWeight="700"
-          fill="#111111"
-        >
-          APScheduler Worker
+        <rect x="182" y="128" width="152" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+        <text x="192" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+          Auth &amp; Admin Config
         </text>
-        <text
-          x="192"
-          y="168"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          Reminders, Summaries
+        <text x="192" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          PyJWT · RBAC · Profiles
         </text>
-        <text
-          x="192"
-          y="182"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8"
-          fill="#777777"
-        >
-          Idempotent Job Locks
+        <text x="192" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          Immutable Weight Seeds
         </text>
       </g>
 
-      {/* Column 3: Data & External AI */}
+      {/* Column 3: Data, Open Data & CI */}
       <g transform="translate(652, 66)">
-        <rect
-          x="0"
-          y="0"
-          width="196"
-          height="62"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
-        <text
-          x="14"
-          y="24"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="10"
-          fontWeight="700"
-          fill="#111111"
-        >
-          Google Gemini API
+        <rect x="0" y="0" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+          PostgreSQL (13 Tables)
         </text>
-        <text
-          x="14"
-          y="44"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8.5"
-          fill="#777777"
-        >
-          google-genai SDK
+        <text x="14" y="44" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          SQLAlchemy 2.0 · RLS Policies
         </text>
 
-        <rect
-          x="0"
-          y="75"
-          width="196"
-          height="62"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
-        <text
-          x="14"
-          y="99"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="10"
-          fontWeight="700"
-          fill="#111111"
-        >
-          MySQL 8.4 Database
+        <rect x="0" y="75" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="14" y="99" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+          ESCO Taxonomy API
         </text>
-        <text
-          x="14"
-          y="119"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8.5"
-          fill="#777777"
-        >
-          SQLAlchemy 2.0 + Alembic
+        <text x="14" y="119" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          Live Skills + DB Cache
         </text>
 
-        <rect
-          x="0"
-          y="150"
-          width="196"
-          height="62"
-          fill="#FAFAF8"
-          stroke="#111111"
-          strokeWidth="1.2"
-        />
-        <text
-          x="14"
-          y="174"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="10"
-          fontWeight="700"
-          fill="#111111"
-        >
-          Redis 7 Alpine
+        <rect x="0" y="150" width="196" height="62" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="14" y="174" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+          Docker &amp; 5-Gate CI
         </text>
-        <text
-          x="14"
-          y="194"
-          fontFamily="IBM Plex Mono, monospace"
-          fontSize="8.5"
-          fill="#777777"
-        >
-          Cache &amp; Distributed Locks
+        <text x="14" y="194" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+          Ruff · Pytest · ERD · OpenAPI
         </text>
       </g>
 
@@ -802,6 +460,11 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   }, [project, onClose]);
 
   const caseStudy = project?.caseStudy;
+  const isCompleted = project?.status === 'completed';
+  const statusPillClass = isCompleted
+    ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
+    : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
+  const statusDotClass = isCompleted ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
 
   return (
     <AnimatePresence>
@@ -831,9 +494,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             <div className="sticky top-0 z-20 flex items-center justify-between border-b border-ink bg-paper/95 backdrop-blur-xs px-4 sm:px-8 py-4">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-technical">
                 <span className="border border-ink px-2 py-0.5 font-bold">
-                  {project.number}
+                  {project.projectCode}
                 </span>
-                <span className="text-muted hidden sm:inline">CASE STUDY //</span>
+                <span className="text-muted hidden sm:inline">PROJECT DETAILS //</span>
                 <span className="font-semibold text-ink truncate">
                   {project.title}
                 </span>
@@ -854,7 +517,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <button
                   type="button"
                   onClick={onClose}
-                  aria-label="Close case study"
+                  aria-label="Close project details"
                   className="inline-flex items-center gap-1.5 border border-ink bg-ink text-paper px-3 py-1.5 font-mono text-[11px] uppercase tracking-technical hover:bg-paper hover:text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-ink"
                 >
                   <span>Close</span>
@@ -863,112 +526,86 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             </div>
 
-            {/* Hero Header & Visual Banner */}
-            <div className="grid grid-cols-1 lg:grid-cols-12 border-b border-rule">
-              <div
-                className={`${
-                  project.bannerImage
-                    ? 'lg:col-span-6 border-b lg:border-b-0 lg:border-r border-rule'
-                    : 'lg:col-span-12'
-                } p-6 sm:p-10 flex flex-col justify-between`}
-              >
-                <div className="space-y-4">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <div className="inline-flex items-center gap-2 border border-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical">
-                      <span>{project.role}</span>
-                    </div>
-                    {project.statusBadge && (
-                      <div className="inline-flex items-center gap-1.5 border border-ink px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-technical bg-paper text-ink">
-                        <span className="h-1.5 w-1.5 rounded-full bg-ink animate-pulse" />
-                        <span>{project.statusBadge}</span>
-                      </div>
-                    )}
+            {/* Hero Header */}
+            <div className="p-6 sm:p-10 border-b border-rule flex flex-col justify-between">
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2">
+                  <div className="inline-flex items-center gap-2 border border-ink px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical">
+                    <span>{project.category}</span>
                   </div>
-
-                  <h2
-                    id="case-study-title"
-                    className="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink"
+                  <div className="inline-flex items-center gap-2 border border-rule px-2.5 py-1 font-mono text-[11px] uppercase tracking-technical text-ink">
+                    <span>{project.role}</span>
+                  </div>
+                  <div
+                    className={`inline-flex items-center gap-1.5 border px-2.5 py-1 font-mono text-[11px] font-semibold uppercase tracking-technical bg-paper ${statusPillClass}`}
                   >
-                    {project.title}
-                  </h2>
-
-                  <p className="font-mono text-sm sm:text-base font-medium text-ink/90">
-                    “{caseStudy.slogan}”
-                  </p>
-
-                  <div className="space-y-3 pt-2 max-w-3xl">
-                    {caseStudy.overview.map((paragraph, idx) => (
-                      <p
-                        key={idx}
-                        className="font-sans text-sm sm:text-base text-muted leading-relaxed"
-                      >
-                        {paragraph}
-                      </p>
-                    ))}
+                    <span className={`h-1.5 w-1.5 rounded-full ${statusDotClass}`} />
+                    <span>{project.statusBadge}</span>
                   </div>
                 </div>
 
-                {/* Links & Technology Pills */}
-                <div className="pt-8 mt-8 border-t border-rule space-y-4">
-                  <div className="flex flex-wrap gap-1.5">
-                    {project.technologies.map((tech) => (
-                      <span
-                        key={tech}
-                        className="border border-ink px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-technical text-ink"
-                      >
-                        {tech}
-                      </span>
-                    ))}
-                  </div>
+                <h2
+                  id="case-study-title"
+                  className="font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink"
+                >
+                  {project.title}
+                </h2>
 
-                  <div className="flex flex-wrap items-center gap-3 pt-2">
-                    <a
-                      href={project.repoUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors"
+                <p className="font-mono text-sm sm:text-base font-medium text-ink/90">
+                  “{caseStudy.slogan}”
+                </p>
+
+                <div className="space-y-3 pt-2 max-w-4xl">
+                  {caseStudy.overview.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="font-sans text-sm sm:text-base text-muted leading-relaxed"
                     >
-                      <Github className="w-3.5 h-3.5" />
-                      <span>Source Code (GitHub)</span>
-                      <ArrowUpRight className="w-3.5 h-3.5" />
-                    </a>
-
-                    {project.liveUrl && (
-                      <a
-                        href={project.liveUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 bg-paper text-ink px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors"
-                      >
-                        <Globe className="w-3.5 h-3.5" />
-                        <span>Live Deployment</span>
-                        <ArrowUpRight className="w-3.5 h-3.5" />
-                      </a>
-                    )}
-                  </div>
+                      {paragraph}
+                    </p>
+                  ))}
                 </div>
               </div>
 
-              {/* Right Column: Official Banner Image (if project has one) */}
-              {project.bannerImage && (
-                <div className="lg:col-span-6 p-6 sm:p-10 flex flex-col justify-center bg-paper swiss-grid-bg">
-                  <div className="border border-ink bg-paper overflow-hidden">
-                    <img
-                      src={project.bannerImage}
-                      alt={
-                        project.bannerAlt ||
-                        `${project.title} project banner`
-                      }
-                      className="w-full h-auto object-contain block"
-                      loading="eager"
-                    />
-                    <div className="border-t border-ink px-4 py-2.5 flex items-center justify-between font-mono text-[11px] uppercase tracking-technical text-muted bg-paper">
-                      <span>OFFICIAL PROJECT BANNER</span>
-                      <span>YEAR // {project.year}</span>
-                    </div>
-                  </div>
+              {/* Links & Technology Pills */}
+              <div className="pt-8 mt-8 border-t border-rule space-y-4">
+                <div className="flex flex-wrap gap-1.5">
+                  {project.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="border border-ink px-2.5 py-0.5 font-mono text-[11px] uppercase tracking-technical text-ink"
+                    >
+                      {tech}
+                    </span>
+                  ))}
                 </div>
-              )}
+
+                <div className="flex flex-wrap items-center gap-3 pt-2">
+                  <a
+                    href={project.repoUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors"
+                  >
+                    <Github className="w-3.5 h-3.5" />
+                    <span>Source Code (GitHub)</span>
+                    <ArrowUpRight className="w-3.5 h-3.5" />
+                  </a>
+
+                  {project.liveUrl && (
+                    <a
+                      href={project.liveUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 bg-paper text-ink px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors"
+                    >
+                      <Globe className="w-3.5 h-3.5" />
+                      <span>Live Application</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                    </a>
+                  )}
+                </div>
+              </div>
             </div>
 
             {/* Problem & Solution Grid */}
@@ -999,7 +636,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
 
               <div className="md:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="tech-label">02 // THE SOLUTION</div>
+                  <div className="tech-label">02 // ENGINEERING SOLUTION</div>
                   <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
                     {caseStudy.solution.title}
                   </h3>
@@ -1013,25 +650,28 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   ))}
                 </div>
 
-                {/* Verified Scope Summary Box */}
+                {/* Verified Scope & Operational Status Box */}
                 <div className="border border-ink p-5 bg-paper space-y-3">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-technical text-ink">
                     <Shield className="w-4 h-4" />
-                    <span>SOURCE CODE VERIFICATION ({caseStudy.repoBadge})</span>
+                    <span>REPOSITORY VERIFICATION ({caseStudy.repoBadge})</span>
                   </div>
                   <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed">
                     {caseStudy.verifiedSummary}
+                  </p>
+                  <p className="font-mono text-[11px] text-ink/85 pt-2 border-t border-rule leading-relaxed">
+                    {caseStudy.statusNote}
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Key Features Section */}
+            {/* Key Implemented & Planned Features */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">03 // VERIFIED KEY FEATURES</span>
+                <span className="tech-label">03 // VERIFIED FEATURES &amp; MODULES</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
-                  {caseStudy.keyFeatures.length} CORE FUNCTIONAL MODULES
+                  {caseStudy.keyFeatures.length} FUNCTIONAL TRACKS
                 </span>
               </div>
 
@@ -1068,10 +708,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             </div>
 
-            {/* Technical Architecture & Visual Schematic */}
+            {/* System Architecture & Blueprint */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">04 // SYSTEM ARCHITECTURE</span>
+                <span className="tech-label">04 // SYSTEM ARCHITECTURE &amp; DATA FLOW</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
                   {caseStudy.architecture.badge}
                 </span>
@@ -1082,12 +722,10 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   {caseStudy.architecture.summary}
                 </p>
 
-                {/* Monochrome SVG Architecture Blueprint */}
                 <div className="border border-ink bg-paper p-4 sm:p-6 overflow-x-auto">
                   <CaseStudyArchitectureDiagram project={project} />
                 </div>
 
-                {/* Layer breakdown list */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {caseStudy.architecture.layers.map((layer) => (
                     <div
@@ -1107,10 +745,54 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
               </div>
             </div>
 
+            {/* My Responsibilities & Technical Contributions */}
+            <div className="border-b border-rule">
+              <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
+                <span className="tech-label">05 // MY RESPONSIBILITIES &amp; CONTRIBUTIONS</span>
+                <UserCheck className="w-4 h-4 text-ink" />
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule">
+                <div className="p-6 sm:p-8 space-y-4">
+                  <h4 className="font-mono text-base font-bold text-ink uppercase tracking-technical">
+                    Role &amp; Leadership Responsibilities
+                  </h4>
+                  <ul className="space-y-2.5 border-t border-rule pt-3">
+                    {caseStudy.responsibilities.map((item) => (
+                      <li
+                        key={item}
+                        className="font-sans text-xs sm:text-sm text-muted flex items-start gap-2.5 leading-relaxed"
+                      >
+                        <span className="text-ink font-mono select-none">—</span>
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                <div className="p-6 sm:p-8 space-y-4">
+                  <h4 className="font-mono text-base font-bold text-ink uppercase tracking-technical">
+                    Verified Technical Contributions
+                  </h4>
+                  <ul className="space-y-2.5 border-t border-rule pt-3">
+                    {caseStudy.contributions.map((item) => (
+                      <li
+                        key={item}
+                        className="font-sans text-xs sm:text-sm text-muted flex items-start gap-2.5 leading-relaxed"
+                      >
+                        <CheckCircle2 className="w-3.5 h-3.5 text-ink shrink-0 mt-0.5" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
             {/* Engineering Highlights */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">05 // ENGINEERING HIGHLIGHTS</span>
+                <span className="tech-label">06 // ENGINEERING HIGHLIGHTS</span>
                 <Cpu className="w-4 h-4 text-ink" />
               </div>
 
@@ -1139,7 +821,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Verified Technology Stack Table */}
             <div>
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">06 // VERIFIED TECHNOLOGY STACK</span>
+                <span className="tech-label">07 // VERIFIED TECHNOLOGY STACK</span>
                 <Terminal className="w-4 h-4 text-ink" />
               </div>
 
@@ -1201,7 +883,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   onClick={onClose}
                   className="inline-flex items-center gap-2 border border-ink bg-paper text-ink px-5 py-2.5 font-mono text-xs uppercase tracking-technical hover:bg-ink hover:text-paper transition-colors"
                 >
-                  <span>Close Case Study</span>
+                  <span>Close</span>
                 </button>
               </div>
             </div>
