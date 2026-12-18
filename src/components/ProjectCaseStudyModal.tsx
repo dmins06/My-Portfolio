@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ProjectItem } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 interface ProjectCaseStudyModalProps {
   project: ProjectItem | null;
@@ -440,6 +441,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   project,
   onClose,
 }) => {
+  const { t } = usePortfolioData();
   useEffect(() => {
     if (!project) return;
 
@@ -496,7 +498,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <span className="border border-ink px-2 py-0.5 font-bold">
                   {project.projectCode}
                 </span>
-                <span className="text-muted hidden sm:inline">PROJECT DETAILS //</span>
+                <span className="text-muted hidden sm:inline">{t.modal.projectDetailsPrefix}</span>
                 <span className="font-semibold text-ink truncate">
                   {project.title}
                 </span>
@@ -510,7 +512,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   className="hidden sm:inline-flex items-center gap-1.5 border border-ink bg-paper text-ink px-3 py-1.5 font-mono text-[11px] uppercase tracking-technical hover:bg-ink hover:text-paper transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>GitHub Repository</span>
+                  <span>{t.modal.githubRepo}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
 
@@ -520,7 +522,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   aria-label="Close project details"
                   className="inline-flex items-center gap-1.5 border border-ink bg-ink text-paper px-3 py-1.5 font-mono text-[11px] uppercase tracking-technical hover:bg-paper hover:text-ink transition-colors focus:outline-none focus:ring-2 focus:ring-ink"
                 >
-                  <span>Close</span>
+                  <span>{t.modal.close}</span>
                   <X className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -588,7 +590,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                     className="inline-flex items-center gap-2 bg-ink text-paper px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors"
                   >
                     <Github className="w-3.5 h-3.5" />
-                    <span>Source Code (GitHub)</span>
+                    <span>{t.modal.sourceCodeGithub}</span>
                     <ArrowUpRight className="w-3.5 h-3.5" />
                   </a>
 
@@ -600,7 +602,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                       className="inline-flex items-center gap-2 bg-paper text-ink px-4 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors"
                     >
                       <Globe className="w-3.5 h-3.5" />
-                      <span>Live Application</span>
+                      <span>{t.modal.liveApplication}</span>
                       <ArrowUpRight className="w-3.5 h-3.5" />
                     </a>
                   )}
@@ -611,7 +613,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Problem & Solution Grid */}
             <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
               <div className="md:col-span-6 p-6 sm:p-10 border-b md:border-b-0 md:border-r border-rule space-y-4">
-                <div className="tech-label">01 // THE PROBLEM</div>
+                <div className="tech-label">{t.modal.problemLabel}</div>
                 <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
                   {caseStudy.problem.title}
                 </h3>
@@ -636,7 +638,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
 
               <div className="md:col-span-6 p-6 sm:p-10 flex flex-col justify-between space-y-6">
                 <div className="space-y-4">
-                  <div className="tech-label">02 // ENGINEERING SOLUTION</div>
+                  <div className="tech-label">{t.modal.solutionLabel}</div>
                   <h3 className="font-mono text-xl sm:text-2xl font-bold text-ink">
                     {caseStudy.solution.title}
                   </h3>
@@ -654,7 +656,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 <div className="border border-ink p-5 bg-paper space-y-3">
                   <div className="flex items-center gap-2 font-mono text-xs font-bold uppercase tracking-technical text-ink">
                     <Shield className="w-4 h-4" />
-                    <span>REPOSITORY VERIFICATION ({caseStudy.repoBadge})</span>
+                    <span>{t.modal.repoVerification} ({caseStudy.repoBadge})</span>
                   </div>
                   <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed">
                     {caseStudy.verifiedSummary}
@@ -669,9 +671,9 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Key Implemented & Planned Features */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">03 // VERIFIED FEATURES &amp; MODULES</span>
+                <span className="tech-label">{t.modal.featuresLabel}</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
-                  {caseStudy.keyFeatures.length} FUNCTIONAL TRACKS
+                  {caseStudy.keyFeatures.length} {t.modal.functionalTracks}
                 </span>
               </div>
 
@@ -711,7 +713,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* System Architecture & Blueprint */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                <span className="tech-label">04 // SYSTEM ARCHITECTURE &amp; DATA FLOW</span>
+                <span className="tech-label">{t.modal.architectureLabel}</span>
                 <span className="font-mono text-xs text-muted uppercase tracking-technical">
                   {caseStudy.architecture.badge}
                 </span>
@@ -748,14 +750,14 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* My Responsibilities & Technical Contributions */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">05 // MY RESPONSIBILITIES &amp; CONTRIBUTIONS</span>
+                <span className="tech-label">{t.modal.responsibilitiesLabel}</span>
                 <UserCheck className="w-4 h-4 text-ink" />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-rule">
                 <div className="p-6 sm:p-8 space-y-4">
                   <h4 className="font-mono text-base font-bold text-ink uppercase tracking-technical">
-                    Role &amp; Leadership Responsibilities
+                    {t.modal.roleResponsibilitiesTitle}
                   </h4>
                   <ul className="space-y-2.5 border-t border-rule pt-3">
                     {caseStudy.responsibilities.map((item) => (
@@ -772,7 +774,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
 
                 <div className="p-6 sm:p-8 space-y-4">
                   <h4 className="font-mono text-base font-bold text-ink uppercase tracking-technical">
-                    Verified Technical Contributions
+                    {t.modal.verifiedContributionsTitle}
                   </h4>
                   <ul className="space-y-2.5 border-t border-rule pt-3">
                     {caseStudy.contributions.map((item) => (
@@ -792,7 +794,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Engineering Highlights */}
             <div className="border-b border-rule">
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">06 // ENGINEERING HIGHLIGHTS</span>
+                <span className="tech-label">{t.modal.highlightsLabel}</span>
                 <Cpu className="w-4 h-4 text-ink" />
               </div>
 
@@ -805,7 +807,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                     }`}
                   >
                     <div className="font-mono text-xs text-muted">
-                      HIGHLIGHT // 0{index + 1}
+                      {t.modal.highlightPrefix} 0{index + 1}
                     </div>
                     <h4 className="font-mono text-base font-bold text-ink">
                       {item.title}
@@ -821,7 +823,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Verified Technology Stack Table */}
             <div>
               <div className="px-6 sm:px-10 py-6 border-b border-rule flex items-center justify-between">
-                <span className="tech-label">07 // VERIFIED TECHNOLOGY STACK</span>
+                <span className="tech-label">{t.modal.techStackLabel}</span>
                 <Terminal className="w-4 h-4 text-ink" />
               </div>
 
@@ -830,13 +832,13 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   <thead>
                     <tr className="border-b border-ink bg-paper">
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold border-r border-rule">
-                        Category
+                        {t.modal.tableCategory}
                       </th>
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold border-r border-rule">
-                        Technologies
+                        {t.modal.tableTechnologies}
                       </th>
                       <th className="py-3.5 px-6 uppercase tracking-technical text-muted font-semibold">
-                        Verified Version / Specification
+                        {t.modal.tableSpec}
                       </th>
                     </tr>
                   </thead>
@@ -865,7 +867,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             {/* Modal Footer */}
             <div className="border-t border-ink px-6 sm:px-10 py-5 bg-paper flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <div className="font-mono text-xs text-muted">
-                REPOSITORY: github.com/{caseStudy.repoBadge}
+                {t.modal.repositoryLabel} github.com/{caseStudy.repoBadge}
               </div>
               <div className="flex flex-wrap items-center gap-3">
                 <a
@@ -875,7 +877,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   className="inline-flex items-center gap-2 bg-ink text-paper px-5 py-2.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors"
                 >
                   <Github className="w-3.5 h-3.5" />
-                  <span>Open on GitHub</span>
+                  <span>{t.modal.openOnGithub}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </a>
                 <button
@@ -883,7 +885,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                   onClick={onClose}
                   className="inline-flex items-center gap-2 border border-ink bg-paper text-ink px-5 py-2.5 font-mono text-xs uppercase tracking-technical hover:bg-ink hover:text-paper transition-colors"
                 >
-                  <span>Close</span>
+                  <span>{t.modal.close}</span>
                 </button>
               </div>
             </div>

@@ -1,11 +1,13 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 interface PreloaderProps {
   onComplete: () => void;
 }
 
 export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
+  const { t } = usePortfolioData();
   const [progress, setProgress] = useState(0);
   const [isExiting, setIsExiting] = useState(false);
 
@@ -69,7 +71,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
                 className="font-mono text-xs uppercase tracking-technical text-paper/60 mb-3"
               >
-                DATA ENGINEERING / DATA SCIENCE / AI
+                {t.preloader.subtitle}
               </motion.div>
             </div>
 
@@ -89,7 +91,7 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
           <div className="space-y-4">
             <div className="flex items-end justify-between font-mono">
               <div className="text-[11px] uppercase tracking-technical text-paper/60">
-                PORTFOLIO
+                {t.preloader.portfolio}
               </div>
               <div className="text-4xl sm:text-6xl font-bold tabular-nums leading-none">
                 {String(progress).padStart(3, '0')}

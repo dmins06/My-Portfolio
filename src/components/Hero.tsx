@@ -3,7 +3,7 @@ import { ArrowDownRight, ArrowUpRight, Download } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -12,6 +12,7 @@ interface HeroProps {
 }
 
 export const Hero: React.FC<HeroProps> = ({ isReady }) => {
+  const { personalInfo, t } = usePortfolioData();
   const sectionRef = useRef<HTMLElement | null>(null);
   const visualClipRef = useRef<HTMLDivElement | null>(null);
   const avatarImgRef = useRef<HTMLImageElement | null>(null);
@@ -23,11 +24,11 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
     if (prefersReduced) return;
 
     const timer = window.setInterval(() => {
-      setTitleIndex((prev) => (prev + 1) % PERSONAL_INFO.rotatingTitles.length);
+      setTitleIndex((prev) => (prev + 1) % personalInfo.rotatingTitles.length);
     }, 3200);
 
     return () => window.clearInterval(timer);
-  }, [isReady]);
+  }, [isReady, personalInfo.rotatingTitles.length]);
 
   useEffect(() => {
     if (!isReady || !sectionRef.current) return;
@@ -120,7 +121,7 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
     }
   };
 
-  const activeRotatingTitle = PERSONAL_INFO.rotatingTitles[titleIndex];
+  const activeRotatingTitle = personalInfo.rotatingTitles[titleIndex];
 
   return (
     <section
@@ -134,19 +135,19 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="overflow-hidden py-1">
             <h1 className="hero-reveal-line font-mono text-[16vw] sm:text-[13vw] lg:text-[148px] font-bold leading-[0.88] tracking-tighter text-ink select-none">
-              {PERSONAL_INFO.brand}
+              {personalInfo.brand}
             </h1>
           </div>
 
           <div className="flex flex-col items-start md:items-end justify-end pb-1 space-y-1 font-mono text-xs uppercase tracking-technical text-muted">
             <div className="overflow-hidden">
               <div className="hero-reveal-line text-ink font-semibold">
-                {PERSONAL_INFO.name} — {PERSONAL_INFO.fullName}
+                {personalInfo.name} — {personalInfo.fullName}
               </div>
             </div>
             <div className="overflow-hidden">
               <div className="hero-reveal-line">
-                {PERSONAL_INFO.university} · {PERSONAL_INFO.academicLevel}
+                {personalInfo.university} · {personalInfo.academicLevel}
               </div>
             </div>
           </div>
@@ -167,7 +168,7 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
               <div className="inline-flex items-center gap-2.5 border border-ink px-3 py-1 bg-ink text-paper">
                 <span className="h-1.5 w-1.5 bg-paper animate-pulse" />
                 <span className="font-mono text-[11px] font-semibold uppercase tracking-technical">
-                  {PERSONAL_INFO.primaryTitle}
+                  {personalInfo.primaryTitle}
                 </span>
               </div>
 
@@ -175,7 +176,7 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
                 aria-label={`Focus role: ${activeRotatingTitle}`}
                 className="inline-flex items-center gap-2 border border-ink px-3 py-1 bg-paper font-mono text-[11px] uppercase tracking-technical text-ink min-w-[168px]"
               >
-                <span className="text-muted">TRACK //</span>
+                <span className="text-muted">{t.hero.trackPrefix}</span>
                 <AnimatePresence mode="wait">
                   <motion.span
                     key={activeRotatingTitle}
@@ -194,24 +195,24 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
             <div className="space-y-3">
               <div className="overflow-hidden">
                 <div className="hero-reveal-line font-mono text-xs sm:text-sm uppercase tracking-technical text-muted">
-                  {PERSONAL_INFO.role}
+                  {personalInfo.role}
                 </div>
               </div>
               <div className="overflow-hidden">
                 <h2 className="hero-reveal-line font-mono text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight text-ink leading-[1.08]">
-                  Aspiring Data Engineer.
+                  {t.hero.headlineLine1}
                 </h2>
               </div>
               <div className="overflow-hidden">
                 <h3 className="hero-reveal-line font-mono text-2xl sm:text-4xl font-semibold tracking-tight text-ink/85 leading-[1.15]">
-                  Reliable Pipelines &amp; Applied AI.
+                  {t.hero.headlineLine2}
                 </h3>
               </div>
             </div>
 
             <div className="overflow-hidden max-w-2xl">
               <p className="hero-reveal-line font-sans text-base sm:text-lg md:text-xl text-muted leading-relaxed">
-                {PERSONAL_INFO.introduction}
+                {personalInfo.introduction}
               </p>
             </div>
           </div>
@@ -231,7 +232,7 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
               data-cursor="EXPLORE"
               className="group inline-flex items-center gap-3 bg-ink text-paper px-6 py-4 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors duration-200"
             >
-              <span>Explore Projects</span>
+              <span>{t.hero.exploreProjects}</span>
               <ArrowDownRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
             </motion.a>
 
@@ -243,20 +244,20 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
               data-cursor="ABOUT"
               className="group inline-flex items-center gap-3 bg-paper text-ink px-6 py-4 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors duration-200"
             >
-              <span>About Me</span>
+              <span>{t.hero.aboutMe}</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </motion.a>
 
             <motion.a
               whileHover={{ y: -2 }}
               whileTap={{ scale: 0.98 }}
-              href={PERSONAL_INFO.cvUrl}
-              download={PERSONAL_INFO.cvFileName}
+              href={personalInfo.cvUrl}
+              download={personalInfo.cvFileName}
               data-cursor="DOWNLOAD"
               className="group inline-flex items-center gap-3 bg-paper text-ink px-6 py-4 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-ink hover:text-paper transition-colors duration-200"
             >
               <Download className="w-4 h-4 transition-transform duration-200 group-hover:translate-y-0.5" />
-              <span>Download CV</span>
+              <span>{t.hero.downloadCv}</span>
             </motion.a>
           </motion.div>
         </div>
@@ -272,16 +273,16 @@ export const Hero: React.FC<HeroProps> = ({ isReady }) => {
             <div className="relative w-full aspect-square swiss-dot-bg overflow-hidden flex items-end justify-center pt-3 px-3">
               <img
                 ref={avatarImgRef}
-                src={PERSONAL_INFO.avatarUrl}
+                src={personalInfo.avatarUrl}
                 alt="Le Hoang Duy Minh (Diminn) portrait"
                 className="w-full h-full object-contain object-bottom select-none pointer-events-none transition-transform duration-500 group-hover:scale-[1.03]"
               />
             </div>
 
             <div className="border-t border-ink bg-paper px-4 py-3 flex items-center justify-between font-mono text-xs group-hover:bg-ink group-hover:text-paper transition-colors duration-300">
-              <span className="font-semibold">{PERSONAL_INFO.fullName}</span>
+              <span className="font-semibold">{personalInfo.fullName}</span>
               <span className="text-muted group-hover:text-paper/75 text-[11px] uppercase tracking-technical transition-colors duration-300">
-                {PERSONAL_INFO.primaryTitle}
+                {personalInfo.primaryTitle}
               </span>
             </div>
           </motion.div>

@@ -3,7 +3,8 @@ import { ArrowUpRight, BookOpen, ExternalLink, Github } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PROJECTS, ProjectItem } from '../data/portfolioData';
+import { ProjectItem } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 import { ProjectCaseStudyModal } from './ProjectCaseStudyModal';
 
 gsap.registerPlugin(ScrollTrigger);
@@ -480,6 +481,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
   reversed,
   onOpenCaseStudy,
 }) => {
+  const { t } = usePortfolioData();
   const rowRef = useRef<HTMLElement | null>(null);
   const visualWrapRef = useRef<HTMLDivElement | null>(null);
   const numberRef = useRef<HTMLSpanElement | null>(null);
@@ -590,7 +592,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
         <div className="border-b border-rule bg-ink text-paper px-6 sm:px-10 py-2.5 flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] uppercase tracking-technical">
           <div className="flex items-center gap-2.5 font-semibold">
             <span className="h-2 w-2 bg-emerald-400" />
-            <span>PRIMARY FLAGSHIP // DATA ENGINEERING · {project.projectCode}</span>
+            <span>{t.projects.flagshipPrefix} · {project.projectCode}</span>
           </div>
           <span className="text-paper/75">{project.category}</span>
         </div>
@@ -688,7 +690,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
 
             {/* Focus List */}
             <div className="project-stagger-item space-y-3 pt-1">
-              <div className="tech-label">KEY CAPABILITIES</div>
+              <div className="tech-label">{t.projects.keyCapabilities}</div>
               <ul className="grid grid-cols-1 sm:grid-cols-2 gap-x-4 gap-y-2 border-t border-rule pt-3">
                 {project.focus.map((item) => (
                   <li
@@ -704,7 +706,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
 
             {/* Technology Tags */}
             <div className="project-stagger-item space-y-3">
-              <div className="tech-label">TECHNOLOGIES</div>
+              <div className="tech-label">{t.projects.technologies}</div>
               <div className="flex flex-wrap gap-2 pt-1">
                 {project.technologies.map((tech) => (
                   <motion.span
@@ -730,7 +732,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
               className="group inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ink"
             >
               <BookOpen className="w-4 h-4" />
-              <span>Project Details</span>
+              <span>{t.projects.projectDetails}</span>
             </motion.button>
 
             <motion.a
@@ -744,7 +746,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
               className="group inline-flex items-center gap-2.5 px-5 py-3.5 font-mono text-xs uppercase tracking-technical border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-200"
             >
               <Github className="w-4 h-4" />
-              <span>GitHub</span>
+              <span>{t.projects.github}</span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
             </motion.a>
 
@@ -760,7 +762,7 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
                 className="group inline-flex items-center gap-2 px-4 py-3.5 font-mono text-xs uppercase tracking-technical border border-rule text-ink hover:border-ink hover:bg-ink hover:text-paper transition-colors duration-200"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>Live Demo</span>
+                <span>{t.projects.liveDemo}</span>
               </motion.a>
             )}
           </div>
@@ -771,8 +773,12 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
 };
 
 export const ProjectsSection: React.FC = () => {
+  const { projects, t } = usePortfolioData();
   const headerRef = useRef<HTMLDivElement | null>(null);
-  const [selectedCaseStudy, setSelectedCaseStudy] = useState<ProjectItem | null>(null);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(null);
+
+  const selectedCaseStudy =
+    selectedProjectId ? projects.find((p) => p.id === selectedProjectId) ?? null : null;
 
   useEffect(() => {
     if (!headerRef.current) return;
@@ -805,23 +811,23 @@ export const ProjectsSection: React.FC = () => {
   useEffect(() => {
     const checkHash = () => {
       const hash = window.location.hash.replace('#case-study-', '').replace('#', '');
-      const matched = PROJECTS.find((p) => p.id === hash);
+      const matched = projects.find((p) => p.id === hash);
       if (matched) {
-        setSelectedCaseStudy(matched);
+        setSelectedProjectId(matched.id);
       }
     };
     checkHash();
     window.addEventListener('hashchange', checkHash);
     return () => window.removeEventListener('hashchange', checkHash);
-  }, []);
+  }, [projects]);
 
   const handleOpenCaseStudy = (project: ProjectItem) => {
-    setSelectedCaseStudy(project);
+    setSelectedProjectId(project.id);
     window.history.replaceState(null, '', `#case-study-${project.id}`);
   };
 
   const handleCloseCaseStudy = () => {
-    setSelectedCaseStudy(null);
+    setSelectedProjectId(null);
     window.history.replaceState(null, '', '#work');
   };
 
@@ -833,12 +839,12 @@ export const ProjectsSection: React.FC = () => {
       {/* Section Header */}
       <div ref={headerRef} className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="projects-header-reveal tech-label">FEATURED PROJECTS</span>
+          <span className="projects-header-reveal tech-label">{t.projects.sectionLabel}</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="projects-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            Selected Projects.
+            {t.projects.sectionHeading}
           </h2>
           <span className="projects-header-reveal font-mono text-xs uppercase tracking-technical text-muted">
             P01 PETROTWIN · P05 DRONE ANALYTICS · P04 RESUVO
@@ -848,7 +854,7 @@ export const ProjectsSection: React.FC = () => {
 
       {/* Project Rows */}
       <div>
-        {PROJECTS.map((project, idx) => (
+        {projects.map((project, idx) => (
           <ProjectRow
             key={project.id}
             project={project}

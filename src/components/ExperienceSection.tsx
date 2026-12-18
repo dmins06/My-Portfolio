@@ -3,11 +3,12 @@ import { Download, FolderGit2, GraduationCap, MapPin, User } from 'lucide-react'
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { EDUCATION_ENTRY, PERSONAL_INFO, TIMELINE_ENTRIES } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const ExperienceSection: React.FC = () => {
+  const { educationEntry, personalInfo, timelineEntries, t } = usePortfolioData();
   const sectionRef = useRef<HTMLElement | null>(null);
   const timelineLineRef = useRef<HTMLDivElement | null>(null);
 
@@ -100,24 +101,24 @@ export const ExperienceSection: React.FC = () => {
       {/* Top Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="exp-header-reveal tech-label">ABOUT &amp; EXPERIENCE</span>
+          <span className="exp-header-reveal tech-label">{t.experience.sectionLabel}</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="exp-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            About Me &amp; Leadership.
+            {t.experience.sectionHeading}
           </h2>
 
           <motion.a
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.98 }}
-            href={PERSONAL_INFO.cvUrl}
-            download={PERSONAL_INFO.cvFileName}
+            href={personalInfo.cvUrl}
+            download={personalInfo.cvFileName}
             data-cursor="DOWNLOAD"
             className="exp-header-reveal inline-flex items-center gap-2.5 bg-ink text-paper px-5 py-3 font-mono text-xs uppercase tracking-technical border border-ink hover:bg-paper hover:text-ink transition-colors self-start sm:self-end"
           >
             <Download className="w-3.5 h-3.5" />
-            <span>Download CV (PDF)</span>
+            <span>{t.experience.downloadCvPdf}</span>
           </motion.a>
         </div>
       </div>
@@ -129,38 +130,38 @@ export const ExperienceSection: React.FC = () => {
             <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
               <User className="w-3.5 h-3.5 text-ink" />
               <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                ABOUT ME
+                {t.experience.aboutMeBadge}
               </span>
             </div>
 
             <div className="space-y-1">
               <h3 className="font-mono text-2xl font-bold tracking-tight text-ink">
-                {PERSONAL_INFO.fullName}
+                {personalInfo.fullName}
               </h3>
               <p className="font-mono text-xs uppercase tracking-technical text-muted">
-                {PERSONAL_INFO.name} · {PERSONAL_INFO.primaryTitle}
+                {personalInfo.name} · {personalInfo.primaryTitle}
               </p>
             </div>
           </div>
 
           <div className="exp-header-reveal mt-8 border-t border-rule divide-y divide-rule font-mono text-xs">
             <div className="py-2.5 flex items-center justify-between gap-2">
-              <span className="text-muted uppercase tracking-technical">CAREER PRIORITY</span>
-              <span className="text-ink font-semibold text-right">Data Engineer</span>
+              <span className="text-muted uppercase tracking-technical">{t.experience.careerPriority}</span>
+              <span className="text-ink font-semibold text-right">{t.experience.careerPriorityValue}</span>
             </div>
             <div className="py-2.5 flex items-center justify-between gap-2">
-              <span className="text-muted uppercase tracking-technical">SECONDARY</span>
-              <span className="text-ink font-medium text-right">Data Science &amp; AI</span>
+              <span className="text-muted uppercase tracking-technical">{t.experience.secondary}</span>
+              <span className="text-ink font-medium text-right">{t.experience.secondaryValue}</span>
             </div>
             <div className="py-2.5 flex items-center justify-between gap-2">
-              <span className="text-muted uppercase tracking-technical">ACADEMIC LEVEL</span>
-              <span className="text-ink font-medium text-right">{PERSONAL_INFO.academicLevel}</span>
+              <span className="text-muted uppercase tracking-technical">{t.experience.academicLevel}</span>
+              <span className="text-ink font-medium text-right">{personalInfo.academicLevel}</span>
             </div>
           </div>
         </div>
 
         <div className="lg:col-span-8 p-6 sm:p-10 md:p-12 bg-paper space-y-4 flex flex-col justify-center">
-          {PERSONAL_INFO.aboutParagraphs.map((paragraph, idx) => (
+          {personalInfo.aboutParagraphs.map((paragraph, idx) => (
             <p
               key={idx}
               className="exp-header-reveal font-sans text-sm sm:text-base md:text-lg text-muted leading-relaxed max-w-4xl"
@@ -180,36 +181,36 @@ export const ExperienceSection: React.FC = () => {
               <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
                 <GraduationCap className="w-3.5 h-3.5 text-ink" />
                 <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                  EDUCATION
+                  {t.experience.educationBadge}
                 </span>
               </div>
               <span className="font-mono text-xs uppercase tracking-technical text-muted">
-                {EDUCATION_ENTRY.period}
+                {educationEntry.period}
               </span>
             </div>
 
             <div className="space-y-2">
               <h3 className="font-mono text-2xl sm:text-3xl font-bold tracking-tight text-ink leading-snug">
-                {EDUCATION_ENTRY.institution}
+                {educationEntry.institution}
               </h3>
               <div className="font-mono text-sm font-semibold text-ink">
-                {EDUCATION_ENTRY.title}
+                {educationEntry.title}
               </div>
               <div className="flex items-center gap-2 font-mono text-xs text-muted pt-1">
                 <MapPin className="w-3.5 h-3.5 text-ink" />
-                <span>{EDUCATION_ENTRY.location}</span>
+                <span>{educationEntry.location}</span>
               </div>
             </div>
 
             <p className="font-sans text-sm sm:text-base text-muted leading-relaxed pt-2 border-t border-rule">
-              {EDUCATION_ENTRY.description}
+              {educationEntry.description}
             </p>
 
             {/* Core Coursework / Highlights */}
             <div className="space-y-2.5 pt-2">
-              <div className="tech-label">KEY COURSEWORK</div>
+              <div className="tech-label">{t.experience.keyCoursework}</div>
               <ul className="space-y-2 border-t border-rule pt-3">
-                {EDUCATION_ENTRY.highlights.map((item) => (
+                {educationEntry.highlights.map((item) => (
                   <li
                     key={item}
                     className="font-mono text-xs text-ink flex items-start gap-2.5"
@@ -224,16 +225,16 @@ export const ExperienceSection: React.FC = () => {
             {/* Structured Info Table */}
             <div className="border-t border-rule divide-y divide-rule font-mono text-xs pt-2">
               <div className="py-3 flex items-center justify-between gap-2">
-                <span className="text-muted uppercase tracking-technical">STUDENT</span>
-                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.fullName}</span>
+                <span className="text-muted uppercase tracking-technical">{t.experience.studentLabel}</span>
+                <span className="text-ink font-semibold text-right">{personalInfo.fullName}</span>
               </div>
               <div className="py-3 flex items-center justify-between gap-2">
-                <span className="text-muted uppercase tracking-technical">MAJOR</span>
-                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.major}</span>
+                <span className="text-muted uppercase tracking-technical">{t.experience.majorLabel}</span>
+                <span className="text-ink font-semibold text-right">{personalInfo.major}</span>
               </div>
               <div className="py-3 flex items-center justify-between gap-2">
-                <span className="text-muted uppercase tracking-technical">STANDING</span>
-                <span className="text-ink font-semibold text-right">{PERSONAL_INFO.academicLevel}</span>
+                <span className="text-muted uppercase tracking-technical">{t.experience.standingLabel}</span>
+                <span className="text-ink font-semibold text-right">{personalInfo.academicLevel}</span>
               </div>
             </div>
 
@@ -241,13 +242,13 @@ export const ExperienceSection: React.FC = () => {
               <motion.a
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
-                href={PERSONAL_INFO.cvUrl}
-                download={PERSONAL_INFO.cvFileName}
+                href={personalInfo.cvUrl}
+                download={personalInfo.cvFileName}
                 data-cursor="DOWNLOAD"
                 className="w-full inline-flex items-center justify-center gap-2.5 border border-ink bg-paper text-ink px-5 py-3.5 font-mono text-xs uppercase tracking-technical hover:bg-ink hover:text-paper transition-colors"
               >
                 <Download className="w-4 h-4" />
-                <span>Download Full CV</span>
+                <span>{t.experience.downloadFullCv}</span>
               </motion.a>
             </div>
           </div>
@@ -259,7 +260,7 @@ export const ExperienceSection: React.FC = () => {
             <div className="inline-flex items-center gap-2 border border-ink px-3 py-1">
               <FolderGit2 className="w-3.5 h-3.5 text-ink" />
               <span className="font-mono text-[11px] uppercase tracking-technical text-ink">
-                LEADERSHIP &amp; PROJECT EXPERIENCE
+                {t.experience.leadershipBadge}
               </span>
             </div>
             <span className="font-mono text-xs uppercase tracking-technical text-muted">
@@ -276,7 +277,7 @@ export const ExperienceSection: React.FC = () => {
               className="absolute left-0 top-0 bottom-0 w-[1.5px] bg-ink origin-top"
             />
 
-            {TIMELINE_ENTRIES.map((entry, idx) => (
+            {timelineEntries.map((entry, idx) => (
               <div key={entry.id} className="timeline-entry-reveal relative group">
                 <span
                   className={`absolute -left-[28px] sm:-left-[44px] top-1.5 h-2.5 w-2.5 border border-ink transition-transform duration-300 group-hover:scale-125 ${

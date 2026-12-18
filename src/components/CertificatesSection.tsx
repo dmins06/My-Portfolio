@@ -3,7 +3,8 @@ import { ArrowUpRight, Award, ShieldCheck } from 'lucide-react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { CERTIFICATES, CertificateItem } from '../data/portfolioData';
+import { CertificateItem } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -69,6 +70,7 @@ const IssuerMark: React.FC<{ type: CertificateItem['issuerLogoType'] }> = ({ typ
 };
 
 export const CertificatesSection: React.FC = () => {
+  const { certificates, t } = usePortfolioData();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -143,26 +145,26 @@ export const CertificatesSection: React.FC = () => {
       {/* Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="cert-header-reveal tech-label">CERTIFICATIONS</span>
+          <span className="cert-header-reveal tech-label">{t.certificates.sectionLabel}</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="cert-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            Verified Certifications.
+            {t.certificates.sectionHeading}
           </h2>
           <span className="cert-header-reveal font-mono text-xs uppercase tracking-technical text-muted">
-            SORTED NEWEST FIRST
+            {t.certificates.sortedLabel}
           </span>
         </div>
       </div>
 
       {/* Balanced 2-Column Editorial Certificates Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2">
-        {CERTIFICATES.map((cert, idx) => {
+        {certificates.map((cert, idx) => {
           const isOddLast =
-            CERTIFICATES.length % 2 !== 0 && idx === CERTIFICATES.length - 1;
+            certificates.length % 2 !== 0 && idx === certificates.length - 1;
           const isSecondToLastEven =
-            CERTIFICATES.length % 2 === 0 && idx === CERTIFICATES.length - 2;
+            certificates.length % 2 === 0 && idx === certificates.length - 2;
 
           return (
             <motion.a
@@ -175,7 +177,7 @@ export const CertificatesSection: React.FC = () => {
               transition={{ duration: 0.25, ease: 'easeOut' }}
               className={`cert-card-reveal group flex flex-col justify-between p-6 sm:p-10 bg-paper hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-ink border-rule ${
                 isOddLast ? 'md:col-span-2' : idx % 2 === 0 ? 'md:border-r' : ''
-              } ${idx < CERTIFICATES.length - 1 ? 'border-b' : ''} ${
+              } ${idx < certificates.length - 1 ? 'border-b' : ''} ${
                 isSecondToLastEven ? 'md:border-b-0' : ''
               }`}
             >
@@ -212,7 +214,7 @@ export const CertificatesSection: React.FC = () => {
               <div className="space-y-2.5 font-mono text-xs pt-1">
                 <div className="flex items-center justify-between">
                   <span className="text-muted group-hover:text-paper/60 uppercase tracking-technical">
-                    ISSUED TO
+                    {t.certificates.issuedTo}
                   </span>
                   <span className="font-medium text-ink group-hover:text-paper">
                     {cert.recipient}
@@ -220,7 +222,7 @@ export const CertificatesSection: React.FC = () => {
                 </div>
                 <div className="flex items-center justify-between">
                   <span className="text-muted group-hover:text-paper/60 uppercase tracking-technical">
-                    DATE
+                    {t.certificates.date}
                   </span>
                   <span className="font-medium text-ink group-hover:text-paper">
                     {cert.issuedDate}
@@ -233,7 +235,7 @@ export const CertificatesSection: React.FC = () => {
             <div className="mt-10 pt-6 border-t border-rule group-hover:border-paper/20 flex items-center justify-between font-mono text-xs uppercase tracking-technical transition-colors">
               <span className="inline-flex items-center gap-2 font-semibold">
                 <Award className="w-4 h-4" />
-                <span>Verify Credential</span>
+                <span>{t.certificates.verifyCredential}</span>
               </span>
               <ArrowUpRight className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1 group-hover:-translate-y-1" />
             </div>

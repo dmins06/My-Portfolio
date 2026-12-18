@@ -2,7 +2,7 @@ import React, { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, GitCommit, RefreshCw } from 'lucide-react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -50,6 +50,7 @@ function buildEmptyCalendarGrid(): ContributionDay[][] {
 }
 
 export const GithubSection: React.FC = () => {
+  const { personalInfo, t } = usePortfolioData();
   const sectionRef = useRef<HTMLElement | null>(null);
   const [weeks, setWeeks] = useState<ContributionDay[][]>(() => buildEmptyCalendarGrid());
   const [totalContributions, setTotalContributions] = useState<number | null>(null);
@@ -64,7 +65,7 @@ export const GithubSection: React.FC = () => {
       setStatus('loading');
       try {
         const res = await fetch(
-          `https://github-contributions-api.jogruber.de/v4/${PERSONAL_INFO.githubUsername}?y=last`,
+          `https://github-contributions-api.jogruber.de/v4/${personalInfo.githubUsername}?y=last`,
           { signal: controller.signal }
         );
         if (!res.ok) throw new Error('API request failed');
@@ -102,7 +103,7 @@ export const GithubSection: React.FC = () => {
       isMounted = false;
       controller.abort();
     };
-  }, []);
+  }, [personalInfo.githubUsername]);
 
   useEffect(() => {
     if (!sectionRef.current) return;
@@ -158,22 +159,22 @@ export const GithubSection: React.FC = () => {
       {/* Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="gh-reveal-item tech-label">GITHUB ACTIVITY</span>
+          <span className="gh-reveal-item tech-label">{t.github.sectionLabel}</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="gh-reveal-item font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            GitHub Activity.
+            {t.github.sectionHeading}
           </h2>
 
           <a
-            href={PERSONAL_INFO.githubUrl}
+            href={personalInfo.githubUrl}
             target="_blank"
             rel="noopener noreferrer"
             data-cursor="GITHUB"
             className="gh-reveal-item inline-flex items-center gap-2 border border-ink bg-paper px-4 py-2.5 font-mono text-xs uppercase tracking-technical text-ink hover:bg-ink hover:text-paper transition-colors self-start sm:self-end"
           >
-            <span>github.com/{PERSONAL_INFO.githubUsername}</span>
+            <span>github.com/{personalInfo.githubUsername}</span>
             <ArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </div>
@@ -187,24 +188,24 @@ export const GithubSection: React.FC = () => {
             {status === 'loading' && (
               <span className="uppercase tracking-technical text-muted flex items-center gap-2">
                 <RefreshCw className="w-3.5 h-3.5 animate-spin" />
-                Loading GitHub contributions...
+                {t.github.loading}
               </span>
             )}
             {status === 'live' && totalContributions !== null && (
               <span className="uppercase tracking-technical text-ink font-semibold">
-                {totalContributions} contributions in the last year
+                {totalContributions} {t.github.contributionsLastYear}
               </span>
             )}
             {status === 'unverified' && (
               <span className="uppercase tracking-technical text-muted">
-                @{PERSONAL_INFO.githubUsername}
+                @{personalInfo.githubUsername}
               </span>
             )}
           </div>
 
           {hoveredDay && (
             <div className="font-mono text-[11px] uppercase tracking-technical text-ink">
-              {hoveredDay.date} — {hoveredDay.count} contributions
+              {hoveredDay.date} — {hoveredDay.count} {t.github.contributionsSuffix}
             </div>
           )}
         </div>
@@ -238,14 +239,14 @@ export const GithubSection: React.FC = () => {
 
         {/* Matrix Legend */}
         <div className="gh-reveal-item flex items-center justify-end gap-2 pt-2 font-mono text-[11px] uppercase tracking-technical text-muted">
-          <span>Less</span>
+          <span>{t.github.less}</span>
           {([0, 1, 2, 3, 4] as const).map((lvl) => (
             <span
               key={lvl}
               className={`inline-block w-3 h-3 ${LEVEL_CLASSES[lvl]}`}
             />
           ))}
-          <span>More</span>
+          <span>{t.github.more}</span>
         </div>
       </div>
     </section>

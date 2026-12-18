@@ -1,8 +1,9 @@
 import React from 'react';
 import { ArrowUp } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 export const Footer: React.FC = () => {
+  const { personalInfo, t } = usePortfolioData();
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
@@ -13,7 +14,7 @@ export const Footer: React.FC = () => {
         {/* Left Signature Statement */}
         <div className="md:col-span-8 border-b md:border-b-0 md:border-r border-rule px-6 sm:px-10 py-6">
           <p className="font-mono text-xs sm:text-sm font-semibold tracking-tight text-ink">
-            {PERSONAL_INFO.brand} — Engineer. Automate. Analyze.
+            {personalInfo.brand} — {t.footer.tagline}
           </p>
         </div>
 
@@ -25,7 +26,7 @@ export const Footer: React.FC = () => {
             data-cursor="TOP"
             className="group inline-flex items-center gap-2 font-mono text-xs uppercase tracking-technical text-ink hover:opacity-70 transition-opacity"
           >
-            <span>Top</span>
+            <span>{t.footer.top}</span>
             <span className="inline-flex items-center justify-center w-6 h-6 border border-ink group-hover:bg-ink group-hover:text-paper transition-colors">
               <ArrowUp className="w-3.5 h-3.5" />
             </span>

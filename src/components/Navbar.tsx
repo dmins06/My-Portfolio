@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { ArrowUpRight, Download, Menu, Moon, Sun, X } from 'lucide-react';
-import { PERSONAL_INFO } from '../data/portfolioData';
+import { CountryFlag } from '../i18n/LanguageContext';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 interface NavbarProps {
   activeSection: string;
@@ -9,14 +10,6 @@ interface NavbarProps {
   onToggleTheme: () => void;
 }
 
-const NAV_LINKS = [
-  { id: 'work', label: 'Work' },
-  { id: 'stack', label: 'Stack' },
-  { id: 'experience', label: 'Experience' },
-  { id: 'certificates', label: 'Certificates' },
-  { id: 'contact', label: 'Contact' },
-];
-
 export const Navbar: React.FC<NavbarProps> = ({
   activeSection,
   scrollProgress,
@@ -24,6 +17,15 @@ export const Navbar: React.FC<NavbarProps> = ({
   onToggleTheme,
 }) => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { locale, setLocale, toggleLocale, t, personalInfo } = usePortfolioData();
+
+  const navLinks = [
+    { id: 'work', label: t.nav.work },
+    { id: 'stack', label: t.nav.stack },
+    { id: 'experience', label: t.nav.experience },
+    { id: 'certificates', label: t.nav.certificates },
+    { id: 'contact', label: t.nav.contact },
+  ];
 
   useEffect(() => {
     const handleResize = () => {
@@ -57,23 +59,23 @@ export const Navbar: React.FC<NavbarProps> = ({
       <div className="mx-auto max-w-[1440px] border-x border-rule">
         <div className="grid grid-cols-12 items-center">
           {/* Brand Logo */}
-          <div className="col-span-6 md:col-span-2 border-r border-rule px-4 sm:px-6 py-4 flex items-center">
+          <div className="col-span-5 md:col-span-2 border-r border-rule px-4 sm:px-6 py-4 flex items-center">
             <a
               href="#hero"
               onClick={(e) => scrollToSection(e, 'hero')}
               data-cursor="HOME"
               className="font-mono text-lg sm:text-xl font-bold tracking-tight text-ink hover:opacity-70 transition-opacity"
             >
-              {PERSONAL_INFO.brand}
+              {personalInfo.brand}
             </a>
           </div>
 
           {/* Primary Navigation Links */}
           <nav
             aria-label="Primary Navigation"
-            className="hidden md:flex md:col-span-5 border-r border-rule px-6 py-4 items-center justify-around"
+            className="hidden md:flex md:col-span-5 border-r border-rule px-4 lg:px-6 py-4 items-center justify-around"
           >
-            {NAV_LINKS.map((item) => {
+            {navLinks.map((item) => {
               const isActive = activeSection === item.id;
               return (
                 <a
@@ -96,52 +98,65 @@ export const Navbar: React.FC<NavbarProps> = ({
           </nav>
 
           {/* Availability Indicator */}
-          <div className="hidden md:flex md:col-span-2 border-r border-rule px-4 py-4 items-center justify-center gap-2">
-            <span className="relative flex h-2 w-2">
+          <div className="hidden lg:flex lg:col-span-1 border-r border-rule px-3 py-4 items-center justify-center gap-1.5">
+            <span className="relative flex h-2 w-2 shrink-0">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-ink opacity-50" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-ink" />
             </span>
             <span className="font-mono text-[10px] uppercase tracking-technical text-ink truncate">
-              Available
+              {t.nav.available}
             </span>
           </div>
 
-          {/* Theme Toggle, Download CV & Get in Touch CTAs */}
-          <div className="col-span-6 md:col-span-3 px-4 sm:px-5 py-3 flex items-center justify-end md:justify-center gap-2">
+          {/* Language Switcher (VN/EN), Theme Toggle, Download CV & Get in Touch CTAs */}
+          <div className="col-span-7 md:col-span-5 lg:col-span-4 px-3 sm:px-5 py-3 flex items-center justify-end gap-2">
+            {/* VN / EN Flag Toggle */}
+            <button
+              type="button"
+              onClick={toggleLocale}
+              data-cursor="LANG"
+              title={t.nav.switchLanguage}
+              aria-label={t.nav.switchLanguage}
+              className="inline-flex items-center gap-1.5 px-2.5 py-2 border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-200 font-mono text-[11px] font-semibold uppercase tracking-technical focus:outline-none focus:ring-2 focus:ring-ink"
+            >
+              <CountryFlag locale={locale} className="w-[18px] h-[12px]" />
+              <span>{locale === 'vi' ? 'VN' : 'EN'}</span>
+            </button>
+
             <button
               type="button"
               onClick={onToggleTheme}
               data-cursor="THEME"
-              aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+              aria-label={theme === 'dark' ? t.nav.switchToLight : t.nav.switchToDark}
               className="inline-flex items-center justify-center p-2 border border-ink bg-paper text-ink hover:bg-ink hover:text-paper transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-ink"
             >
               {theme === 'dark' ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
             </button>
 
             <a
-              href={PERSONAL_INFO.cvUrl}
-              download={PERSONAL_INFO.cvFileName}
+              href={personalInfo.cvUrl}
+              download={personalInfo.cvFileName}
               data-cursor="CV"
               className="hidden md:inline-flex items-center gap-1.5 bg-paper text-ink px-3 py-2 font-mono text-[11px] uppercase tracking-technical hover:bg-ink hover:text-paper border border-ink transition-colors duration-200"
             >
               <Download className="w-3.5 h-3.5" />
-              <span>CV</span>
+              <span>{t.nav.cv}</span>
             </a>
 
             <a
               href="#contact"
               onClick={(e) => scrollToSection(e, 'contact')}
               data-cursor="CONNECT"
-              className="hidden md:inline-flex items-center gap-1.5 bg-ink text-paper px-3.5 py-2 font-mono text-[11px] uppercase tracking-technical hover:bg-paper hover:text-ink border border-ink transition-colors duration-200"
+              className="hidden md:inline-flex items-center gap-1.5 bg-ink text-paper px-3.5 py-2 font-mono text-[11px] uppercase tracking-technical hover:bg-paper hover:text-ink border border-ink transition-colors duration-200 whitespace-nowrap"
             >
-              <span>Get in Touch</span>
+              <span>{t.nav.getInTouch}</span>
               <ArrowUpRight className="w-3.5 h-3.5" />
             </a>
 
             <button
               type="button"
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              aria-label="Toggle Menu"
+              aria-label={t.nav.toggleMenu}
               aria-expanded={mobileMenuOpen}
               className="md:hidden inline-flex items-center justify-center p-2 border border-ink text-ink hover:bg-ink hover:text-paper transition-colors"
             >
@@ -153,14 +168,41 @@ export const Navbar: React.FC<NavbarProps> = ({
         {/* Mobile Drawer */}
         {mobileMenuOpen && (
           <div className="md:hidden border-t border-rule bg-paper divide-y divide-rule">
-            <div className="px-6 py-3 flex items-center gap-2 bg-paper">
-              <span className="inline-block h-2 w-2 rounded-full bg-ink" />
-              <span className="font-mono text-[11px] uppercase tracking-technical text-muted">
-                {PERSONAL_INFO.availability}
-              </span>
+            <div className="px-6 py-3 flex items-center justify-between gap-3 bg-paper">
+              <div className="flex items-center gap-2 min-w-0">
+                <span className="inline-block h-2 w-2 rounded-full bg-ink shrink-0" />
+                <span className="font-mono text-[11px] uppercase tracking-technical text-muted truncate">
+                  {personalInfo.availability}
+                </span>
+              </div>
             </div>
+
+            {/* Mobile Language Selector with Both Flags */}
+            <div className="px-6 py-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => setLocale('en')}
+                className={`inline-flex items-center justify-center gap-2 py-2.5 border border-ink font-mono text-xs uppercase tracking-technical transition-colors ${
+                  locale === 'en' ? 'bg-ink text-paper font-semibold' : 'bg-paper text-ink'
+                }`}
+              >
+                <CountryFlag locale="en" className="w-[18px] h-[12px]" />
+                <span>English (EN)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setLocale('vi')}
+                className={`inline-flex items-center justify-center gap-2 py-2.5 border border-ink font-mono text-xs uppercase tracking-technical transition-colors ${
+                  locale === 'vi' ? 'bg-ink text-paper font-semibold' : 'bg-paper text-ink'
+                }`}
+              >
+                <CountryFlag locale="vi" className="w-[18px] h-[12px]" />
+                <span>Tiếng Việt (VN)</span>
+              </button>
+            </div>
+
             <nav className="flex flex-col divide-y divide-rule">
-              {NAV_LINKS.map((item) => (
+              {navLinks.map((item) => (
                 <a
                   key={item.id}
                   href={`#${item.id}`}
@@ -174,19 +216,19 @@ export const Navbar: React.FC<NavbarProps> = ({
             </nav>
             <div className="p-4 flex flex-col gap-2.5">
               <a
-                href={PERSONAL_INFO.cvUrl}
-                download={PERSONAL_INFO.cvFileName}
+                href={personalInfo.cvUrl}
+                download={personalInfo.cvFileName}
                 className="w-full inline-flex items-center justify-center gap-2 border border-ink bg-paper text-ink py-3 font-mono text-xs uppercase tracking-technical"
               >
                 <Download className="w-4 h-4" />
-                <span>Download CV</span>
+                <span>{t.nav.downloadCv}</span>
               </a>
               <a
                 href="#contact"
                 onClick={(e) => scrollToSection(e, 'contact')}
                 className="w-full inline-flex items-center justify-center gap-2 bg-ink text-paper py-3 font-mono text-xs uppercase tracking-technical"
               >
-                <span>Get in Touch</span>
+                <span>{t.nav.getInTouch}</span>
                 <ArrowUpRight className="w-4 h-4" />
               </a>
             </div>

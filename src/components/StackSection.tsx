@@ -2,7 +2,8 @@ import React, { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { SKILL_CATEGORIES, SkillCategory } from '../data/portfolioData';
+import { SkillCategory } from '../data/portfolioData';
+import { usePortfolioData } from '../data/usePortfolioData';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -203,6 +204,7 @@ const TechnicalMiniDiagram: React.FC<{ type: SkillCategory['diagramType'] }> = (
 };
 
 export const StackSection: React.FC = () => {
+  const { skillCategories, t } = usePortfolioData();
   const sectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -286,8 +288,8 @@ export const StackSection: React.FC = () => {
     return () => ctx.revert();
   }, []);
 
-  const primaryCategory = SKILL_CATEGORIES.find((cat) => cat.featured);
-  const secondaryCategories = SKILL_CATEGORIES.filter((cat) => !cat.featured);
+  const primaryCategory = skillCategories.find((cat) => cat.featured);
+  const secondaryCategories = skillCategories.filter((cat) => !cat.featured);
 
   return (
     <section
@@ -298,15 +300,15 @@ export const StackSection: React.FC = () => {
       {/* Section Header */}
       <div className="grid grid-cols-1 md:grid-cols-12 border-b border-rule">
         <div className="md:col-span-4 border-b md:border-b-0 md:border-r border-rule p-6 sm:p-10 flex items-center">
-          <span className="stack-header-reveal tech-label">TECHNICAL SKILLS</span>
+          <span className="stack-header-reveal tech-label">{t.stack.sectionLabel}</span>
         </div>
 
         <div className="md:col-span-8 p-6 sm:p-10 overflow-hidden flex flex-col sm:flex-row sm:items-end justify-between gap-4">
           <h2 className="stack-header-reveal font-mono text-3xl sm:text-5xl font-bold tracking-tight text-ink">
-            Technical Stack.
+            {t.stack.sectionHeading}
           </h2>
           <span className="stack-header-reveal font-mono text-xs uppercase tracking-technical text-muted">
-            DATA ENGINEERING FIRST
+            {t.stack.subLabel}
           </span>
         </div>
       </div>
@@ -318,10 +320,10 @@ export const StackSection: React.FC = () => {
             <div className="lg:col-span-5 space-y-5">
               <div className="flex items-center justify-between gap-3">
                 <span className="font-mono text-xs uppercase tracking-technical text-muted">
-                  {primaryCategory.index} // PRIMARY FOCUS
+                  {primaryCategory.index} // {t.stack.primaryFocus}
                 </span>
                 <span className="border border-ink bg-ink text-paper px-2.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-technical">
-                  CORE SPECIALTY
+                  {t.stack.coreSpecialty}
                 </span>
               </div>
 

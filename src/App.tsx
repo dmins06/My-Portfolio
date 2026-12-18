@@ -10,6 +10,7 @@ import { CertificatesSection } from './components/CertificatesSection';
 import { GithubSection } from './components/GithubSection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
+import { LanguageProvider } from './i18n/LanguageContext';
 
 const SECTION_IDS = ['hero', 'work', 'stack', 'experience', 'certificates', 'contact'];
 
@@ -65,29 +66,31 @@ export const App: React.FC = () => {
   }, []);
 
   return (
-    <div className="min-h-screen bg-paper text-ink print-noise relative selection:bg-ink selection:text-paper">
-      <Preloader onComplete={() => setIsLoaded(true)} />
-      <CustomCursor />
+    <LanguageProvider>
+      <div className="min-h-screen bg-paper text-ink print-noise relative selection:bg-ink selection:text-paper">
+        <Preloader onComplete={() => setIsLoaded(true)} />
+        <CustomCursor />
 
-      <Navbar
-        activeSection={activeSection}
-        scrollProgress={scrollProgress}
-        theme={theme}
-        onToggleTheme={toggleTheme}
-      />
+        <Navbar
+          activeSection={activeSection}
+          scrollProgress={scrollProgress}
+          theme={theme}
+          onToggleTheme={toggleTheme}
+        />
 
-      <main>
-        <Hero isReady={isLoaded} />
-        <ProjectsSection />
-        <StackSection />
-        <ExperienceSection />
-        <CertificatesSection />
-        <GithubSection />
-        <ContactSection />
-      </main>
+        <main>
+          <Hero isReady={isLoaded} />
+          <ProjectsSection />
+          <StackSection />
+          <ExperienceSection />
+          <CertificatesSection />
+          <GithubSection />
+          <ContactSection />
+        </main>
 
-      <Footer />
-    </div>
+        <Footer />
+      </div>
+    </LanguageProvider>
   );
 };
 
