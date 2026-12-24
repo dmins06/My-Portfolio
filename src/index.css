@@ -317,9 +317,10 @@ body,
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
-  gap: 6px;
-  font-size: 8.5px;
+  gap: 5px;
+  font-size: 7.8px;
   font-weight: 700;
+  letter-spacing: -0.01em;
   padding: 6px 0 3px;
   border-bottom: 1.5px dotted #333;
   text-transform: uppercase;

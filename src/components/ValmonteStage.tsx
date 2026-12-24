@@ -9,9 +9,9 @@ const HX = (u: string) =>
   'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
 
 const ASSETS = {
-  plate: HX(CF + 'hf_20261204_135238_bb58a1dd-1051-4365-ae4b-06ea9ca14936.png'),
+  plate: '/hero-plate.jpg',
   casePlate: HX(CF + 'hf_20261204_135240_1f9d983c-0958-4d77-9e58-ccba9c43b525.png'),
-  cut: HX(CF + 'hf_20261204_135819_ffaccb5a-22fd-474d-a327-c2a3b0a3d4af.png'),
+  cut: '/hero-cut.png',
   badge:
     'https://images.higgs.ai/?default=1&output=webp&url=' +
     encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') +
@@ -35,12 +35,12 @@ const BadgeInnerCard: React.FC<{
 }> = ({ avatarUrl, fullName, githubUsername, email, focusLabel }) => (
   <div className="card">
     <h4>
-      ENGINEER
+      STUDENT
       <br />
       CARD
     </h4>
     <div className="yr">2026</div>
-    <div className="role">DATA ENGINEER // AI DEV</div>
+    <div className="role">DATA SCIENCE AND AI</div>
     <div
       className="ph"
       style={{
@@ -996,7 +996,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
           <img src={ASSETS.badge} alt="Diminn Engineer ID Lanyard" decoding="async" />
           <BadgeInnerCard
             avatarUrl={personalInfo.avatarUrl}
-            fullName="DUY MINH"
+            fullName="Le Hoang Duy Minh // Diminn"
             githubUsername={personalInfo.githubUsername}
             email={personalInfo.email}
             focusLabel="DATA ENG"
@@ -1101,7 +1101,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
             <img src={ASSETS.badge} alt="" decoding="async" />
             <BadgeInnerCard
               avatarUrl={personalInfo.avatarUrl}
-              fullName="DUY MINH"
+              fullName="Le Hoang Duy Minh // Diminn"
               githubUsername={personalInfo.githubUsername}
               email={personalInfo.email}
               focusLabel="DATA ENG"
