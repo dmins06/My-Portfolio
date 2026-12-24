@@ -478,7 +478,7 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
           exit={{ opacity: 0 }}
           transition={{ duration: 0.2 }}
           onClick={onClose}
-          className="fixed inset-0 z-[80] bg-ink/60 backdrop-blur-xs overflow-y-auto p-2 sm:p-6 md:p-10 flex items-start justify-center"
+          className="editorial-scroll fixed inset-0 z-[80] bg-[#26060d]/75 backdrop-blur-[4px] overflow-y-auto p-2 sm:p-6 md:p-10 flex items-start justify-center"
           role="dialog"
           aria-modal="true"
           aria-labelledby="case-study-title"
@@ -490,16 +490,16 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
             exit={{ y: 20, opacity: 0 }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             onClick={(e) => e.stopPropagation()}
-            className="relative w-full max-w-[1160px] bg-paper text-ink border border-ink my-auto overflow-hidden"
+            className="relative w-full max-w-[1160px] bg-paper text-ink border border-[#6b0d21] my-auto overflow-hidden shadow-2xl"
           >
             {/* Sticky Top Bar */}
-            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-ink bg-paper/95 backdrop-blur-xs px-4 sm:px-8 py-4">
+            <div className="sticky top-0 z-20 flex items-center justify-between border-b border-[#6b0d21] bg-gradient-to-r from-[#4a0d18] via-[#6b0d21] to-[#821f2d] text-white px-4 sm:px-8 py-4">
               <div className="flex items-center gap-3 font-mono text-xs uppercase tracking-technical">
-                <span className="border border-ink px-2 py-0.5 font-bold">
+                <span className="border border-[#f0d6c6]/60 px-2 py-0.5 font-bold text-[#f0d6c6]">
                   {project.projectCode}
                 </span>
-                <span className="text-muted hidden sm:inline">{t.modal.projectDetailsPrefix}</span>
-                <span className="font-semibold text-ink truncate">
+                <span className="text-[#f0d6c6]/80 hidden sm:inline">{t.modal.projectDetailsPrefix}</span>
+                <span className="font-semibold text-white truncate">
                   {project.title}
                 </span>
               </div>
