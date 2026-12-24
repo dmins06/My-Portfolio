@@ -167,7 +167,6 @@ body,
 }
 
 .frame .plate,
-.frame .trans,
 .frame .caseplate {
   -webkit-mask-image:
     linear-gradient(
@@ -203,6 +202,15 @@ body,
     );
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
+}
+
+.frame img.plate,
+.frame img.cut,
+.frame video.trans,
+.frame img.caseplate {
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .frame img.plate {

@@ -16,7 +16,7 @@ const ASSETS = {
     'https://images.higgs.ai/?default=1&output=webp&url=' +
     encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') +
     '&w=1200&q=85',
-  trans: CF + 'hf_20261204_135646_2a84c1ba-0e29-4bf2-9c73-e9abf35860dc.mp4',
+  trans: '/laptop-spin.mp4',
 };
 
 interface ValmonteStageProps {
@@ -482,8 +482,6 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
     }, dur(700));
   }, [caseIn, place, playFlash, setBusy]);
 
-  const TRANS_START_T = 1.85;
-
   const toCase = useCallback(() => {
     if (busyRef.current || modeRef.current === 'case') return;
     setBusy(true);
@@ -503,25 +501,24 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         if (casePlate) {
           casePlate.getAnimations().forEach((a) => a.cancel());
           casePlate.style.opacity = '1';
-          casePlate.style.filter = 'none';
         }
         arriveCase();
         return;
       }
 
-      // Glide frame & edge masks into case pose
-      document.documentElement.style.setProperty('--glide', '1.55s');
+      // Glide frame into case pose
+      document.documentElement.style.setProperty('--glide', '1.35s');
       frame?.classList.add('glide');
       place('case');
 
-      // Phase 1: Push directly into the silver laptop in the user's hand so their face exits top-left cleanly
+      // Phase 1: Pure GPU transform+opacity push-in toward the silver laptop in user's hand (no blur)
       const diveKeyframes: Keyframe[] = [
-        { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
-        { transform: 'scale(1.88)', filter: 'blur(3px)', opacity: 1, offset: 0.62 },
-        { transform: 'scale(2.05)', filter: 'blur(5px)', opacity: 0 },
+        { transform: 'scale(1) translateZ(0)', opacity: 1 },
+        { transform: 'scale(1.75) translateZ(0)', opacity: 1, offset: 0.55 },
+        { transform: 'scale(1.95) translateZ(0)', opacity: 0 },
       ];
       const diveOpts: KeyframeAnimationOptions = {
-        duration: 540,
+        duration: 420,
         easing: 'cubic-bezier(.55,0,.35,1)',
         fill: 'forwards',
       };
@@ -539,17 +536,17 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         cut.animate(diveKeyframes, diveOpts);
       }
 
-      // Fallback if transition video isn't ready yet: smooth cross-fade into casePlate
+      // Fallback if clip isn't ready yet: pure GPU cross-fade into casePlate
       if (!transReadyRef.current || !trans) {
         if (casePlate) {
           casePlate.style.transformOrigin = '50% 50%';
           casePlate.getAnimations().forEach((a) => a.cancel());
           casePlate.animate(
             [
-              { opacity: 0, transform: 'scale(0.86)', filter: 'blur(10px)' },
-              { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
+              { opacity: 0, transform: 'scale(0.9) translateZ(0)' },
+              { opacity: 1, transform: 'scale(1) translateZ(0)' },
             ],
-            { duration: 700, delay: 260, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+            { duration: 600, delay: 200, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
           );
         }
         window.setTimeout(() => {
@@ -557,48 +554,43 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
             plate.style.visibility = 'hidden';
             plate.getAnimations().forEach((a) => a.cancel());
             plate.style.transform = '';
-            plate.style.filter = '';
             plate.style.opacity = '';
           }
           if (cut) {
             cut.getAnimations().forEach((a) => a.cancel());
             cut.style.transform = '';
-            cut.style.filter = '';
             cut.style.opacity = '0';
           }
           if (casePlate) {
             casePlate.getAnimations().forEach((a) => a.cancel());
             casePlate.style.opacity = '1';
             casePlate.style.transform = '';
-            casePlate.style.filter = 'none';
           }
           arriveCase();
-        }, 980);
+        }, 820);
         return;
       }
 
-      // Phase 2: Hand off into the pre-seeked 3D laptop rotation clip (starting at 1.85s, zero old face)
-      if (Math.abs(trans.currentTime - TRANS_START_T) > 0.15) {
-        trans.currentTime = TRANS_START_T;
-      }
+      // Phase 2: Play pre-baked 60fps /laptop-spin.mp4 at native 1.0x from keyframe 0
+      trans.playbackRate = 1.0;
+      trans.currentTime = 0;
 
       let finished = false;
       const finishDive = () => {
         if (finished) return;
         finished = true;
+        trans.onended = null;
         trans.pause();
         if (plate) {
           plate.style.visibility = 'hidden';
           plate.getAnimations().forEach((a) => a.cancel());
           plate.style.transform = '';
-          plate.style.filter = '';
           plate.style.opacity = '';
           plate.style.transformOrigin = '50% 50%';
         }
         if (cut) {
           cut.getAnimations().forEach((a) => a.cancel());
           cut.style.transform = '';
-          cut.style.filter = '';
           cut.style.opacity = '0';
           cut.style.transformOrigin = '50% 50%';
         }
@@ -606,56 +598,43 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
           casePlate.getAnimations().forEach((a) => a.cancel());
           casePlate.style.opacity = '1';
           casePlate.style.transform = '';
-          casePlate.style.filter = 'none';
         }
         trans.getAnimations().forEach((a) => a.cancel());
         trans.style.opacity = '0';
-        // Pre-seek back to 1.85s while hidden so subsequent dives are instant
         try {
-          trans.currentTime = TRANS_START_T;
+          trans.currentTime = 0;
         } catch {
           // ignore
         }
         arriveCase();
       };
 
-      const step = () => {
-        if (finished) return;
-        const duration = trans.duration || 5.2;
-        const span = Math.max(0.5, duration - TRANS_START_T);
-        const p = Math.max(0, Math.min(1, (trans.currentTime - TRANS_START_T) / span));
-        if (trans.ended || p >= 0.992) {
-          finishDive();
-          return;
-        }
-        trans.playbackRate = Math.max(1.2, 1.8 + 2.2 * Math.sin(Math.PI * Math.min(p * 1.08, 1)));
-        requestAnimationFrame(step);
-      };
-
       trans.onended = finishDive;
 
-      // Start the 3D laptop rotation fade-in midway through the push-in (at 260ms)
+      // Cross-fade into 60fps 3D laptop spin midway through push-in
       window.setTimeout(() => {
         if (finished) return;
         trans.getAnimations().forEach((a) => a.cancel());
         trans.animate([{ opacity: 0 }, { opacity: 1 }], {
-          duration: 240,
+          duration: 200,
           easing: 'ease-out',
           fill: 'forwards',
         });
         trans
           .play()
           .then(() => {
-            requestAnimationFrame(step);
             window.setTimeout(() => {
               if (plate && !finished) plate.style.visibility = 'hidden';
-            }, 280);
+            }, 220);
           })
           .catch(() => {
             finishDive();
           });
-      }, 260);
-    }, dur(300));
+      }, 170);
+
+      // Failsafe in case onended never fires on an exotic browser
+      window.setTimeout(finishDive, 1750);
+    }, dur(260));
   }, [arriveCase, heroOut, place, setBusy]);
 
   const toHero = useCallback(() => {
@@ -665,7 +644,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
 
     if (screenRef.current) {
       screenRef.current.animate([{ opacity: 1 }, { opacity: 0 }], {
-        duration: dur(300),
+        duration: dur(260),
         easing: 'ease-out',
         fill: 'forwards',
       });
@@ -675,7 +654,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
     modeRef.current = 'hero';
     setModeState('hero');
 
-    document.documentElement.style.setProperty('--glide', '0.9s');
+    document.documentElement.style.setProperty('--glide', '0.85s');
     frameRef.current?.classList.add('glide');
     place('hero');
 
@@ -685,10 +664,10 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
       plateRef.current.getAnimations().forEach((a) => a.cancel());
       plateRef.current.animate(
         [
-          { transform: 'scale(1.18)', filter: 'blur(8px)', opacity: 0.7 },
-          { transform: 'scale(1)', filter: 'blur(0px)', opacity: 1 },
+          { transform: 'scale(1.14) translateZ(0)', opacity: 0.65 },
+          { transform: 'scale(1) translateZ(0)', opacity: 1 },
         ],
-        { duration: dur(900), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
+        { duration: dur(820), easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'forwards' }
       );
     }
 
@@ -697,11 +676,11 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
       cutRef.current.getAnimations().forEach((a) => a.cancel());
       cutRef.current.animate(
         [
-          { opacity: 0, transform: 'scale(1.18)', filter: 'blur(8px)' },
-          { opacity: 1, transform: 'scale(1)', filter: 'blur(0px)' },
+          { opacity: 0, transform: 'scale(1.14) translateZ(0)' },
+          { opacity: 1, transform: 'scale(1) translateZ(0)' },
         ],
         {
-          duration: dur(900),
+          duration: dur(820),
           easing: 'cubic-bezier(.2,.8,.2,1)',
           fill: 'forwards',
         }
@@ -710,23 +689,21 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
 
     if (casePlateRef.current) {
       casePlateRef.current.getAnimations().forEach((a) => a.cancel());
-      casePlateRef.current.animate(
-        [
-          { opacity: 1, filter: 'blur(0px)' },
-          { opacity: 0, filter: 'blur(12px)' },
-        ],
-        { duration: dur(800), easing: 'cubic-bezier(.65,0,.35,1)', fill: 'forwards' }
-      );
+      casePlateRef.current.animate([{ opacity: 1 }, { opacity: 0 }], {
+        duration: dur(680),
+        easing: 'cubic-bezier(.65,0,.35,1)',
+        fill: 'forwards',
+      });
     }
 
     window.setTimeout(() => {
       heroIn();
-    }, dur(250));
+    }, dur(220));
 
     window.setTimeout(() => {
       setBusy(false);
       frameRef.current?.classList.remove('glide');
-    }, dur(1000));
+    }, dur(920));
   }, [caseOut, heroIn, place, setBusy]);
 
   const swapTo = useCallback(
@@ -790,18 +767,13 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
     }
   }, [swapTo, toHero]);
 
-  // Fetch transition clip into a Blob and pre-seek to 1.85s (face-free 3D laptop rotation)
+  // Preload lightweight 258KB 60fps laptop-spin.mp4 into a Blob in memory
   useEffect(() => {
     let blobUrl: string | null = null;
     const trans = transRef.current;
     if (!trans) return;
 
     const onLoaded = () => {
-      try {
-        trans.currentTime = TRANS_START_T;
-      } catch {
-        // ignore
-      }
       transReadyRef.current = true;
     };
     trans.addEventListener('loadeddata', onLoaded);
