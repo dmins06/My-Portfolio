@@ -257,12 +257,27 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         composite: window.innerWidth <= 820 ? 'add' : 'replace',
       }
     );
+    if (document.hidden || isOverlayOpenRef.current) swayAnimRef.current.pause();
   }, []);
 
   const stopSway = useCallback(() => {
     swayAnimRef.current?.cancel();
     swayAnimRef.current = null;
   }, []);
+
+  useEffect(() => {
+    const syncAmbientMotion = () => {
+      const paused = document.hidden || isOverlayOpenRef.current;
+      if (stageRef.current) stageRef.current.dataset.paused = String(paused);
+      const sway = swayAnimRef.current;
+      if (!sway) return;
+      if (paused) sway.pause();
+      else if (modeRef.current === 'hero' && !busyRef.current) sway.play();
+    };
+    syncAmbientMotion();
+    document.addEventListener('visibilitychange', syncAmbientMotion);
+    return () => document.removeEventListener('visibilitychange', syncAmbientMotion);
+  }, [isOverlayOpen]);
 
   const handleBadgeHover = useCallback(() => {
     if (modeRef.current !== 'hero' || isRM() || !badgeRef.current) return;
@@ -386,6 +401,11 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
       easing: 'cubic-bezier(.5,0,.75,0)',
       fill: 'forwards',
     };
+
+    [wmRef.current, mWmRef.current, scriptRef.current, mScriptRef.current,
+      badgeRef.current, mBadgeWrapRef.current].forEach((el) =>
+      el?.getAnimations().forEach((animation) => animation.cancel())
+    );
 
     [wmRef.current, mWmRef.current].forEach((el) => el?.animate(
       [
@@ -892,21 +912,29 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
     };
   }, [place, schedule, startSway, stopSway]);
 
-  // Reflow the destination, even while the logical mode is still leaving hero.
+  // Coalesce viewport events into one reflow per frame (rotation/browser chrome).
   useEffect(() => {
     let wasMobile = window.innerWidth <= 820;
+    let resizeFrame = 0;
     const onResize = () => {
-      frameRef.current?.classList.remove('glide');
-      place(targetModeRef.current);
-      const isMobile = window.innerWidth <= 820;
-      if (isMobile !== wasMobile) {
-        if (targetModeRef.current === 'hero') heroIn();
-        else if (modeRef.current === 'case') caseIn(false);
-        wasMobile = isMobile;
-      }
+      if (resizeFrame) return;
+      resizeFrame = requestAnimationFrame(() => {
+        resizeFrame = 0;
+        frameRef.current?.classList.remove('glide');
+        place(targetModeRef.current);
+        const isMobile = window.innerWidth <= 820;
+        if (isMobile !== wasMobile) {
+          if (targetModeRef.current === 'hero') heroIn();
+          else if (modeRef.current === 'case') caseIn(false);
+          wasMobile = isMobile;
+        }
+      });
     };
     window.addEventListener('resize', onResize);
-    return () => window.removeEventListener('resize', onResize);
+    return () => {
+      window.removeEventListener('resize', onResize);
+      cancelAnimationFrame(resizeFrame);
+    };
   }, [caseIn, heroIn, place]);
 
   // Input capture: wheel, touch, keyboard
@@ -1083,19 +1111,15 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         {/* Laptop Screen */}
         <div ref={screenRef} className="screen">
           <div ref={screenInnerRef} className="absolute inset-0 w-full h-full">
-            {projects.map((proj, idx) => (
-              <LaptopProjectScreen
-                key={proj.id}
-                project={proj}
-                isActive={idx === caseIndex}
-                onOpenCaseStudy={onOpenCaseStudy}
-                labels={{
-                  projectDetails: t.projects.projectDetails,
-                  github: t.projects.github,
-                  liveDemo: t.projects.liveDemo,
-                }}
-              />
-            ))}
+            <LaptopProjectScreen
+              project={activeProject}
+              onOpenCaseStudy={onOpenCaseStudy}
+              labels={{
+                projectDetails: t.projects.projectDetails,
+                github: t.projects.github,
+                liveDemo: t.projects.liveDemo,
+              }}
+            />
           </div>
           <div ref={flashRef} className="flash" />
         </div>

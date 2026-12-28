@@ -4,7 +4,6 @@ import { ProjectItem } from '../data/portfolioData';
 
 interface LaptopProjectScreenProps {
   project: ProjectItem;
-  isActive: boolean;
   onOpenCaseStudy: (project: ProjectItem) => void;
   labels: {
     projectDetails: string;
@@ -371,18 +370,13 @@ const ResuvoDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
 
 export const LaptopProjectScreen: React.FC<LaptopProjectScreenProps> = ({
   project,
-  isActive,
   onOpenCaseStudy,
   labels,
 }) => {
   return (
     <div
       className="absolute inset-0 w-full h-full"
-      style={{
-        opacity: isActive ? 1 : 0,
-        pointerEvents: isActive ? 'auto' : 'none',
-        zIndex: isActive ? 2 : 1,
-      }}
+      style={{ zIndex: 2 }}
     >
       {project.visualType === 'petrotwin' && <PetroTwinDisplay project={project} />}
       {project.visualType === 'drone-analytics' && <DroneAnalyticsDisplay project={project} />}

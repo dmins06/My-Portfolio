@@ -2,27 +2,6 @@
 @tailwind components;
 @tailwind utilities;
 
-@property --mt {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-@property --m0 {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-@property --mb {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-@property --ms {
-  syntax: '<length>';
-  inherits: true;
-  initial-value: 0px;
-}
-
 :root {
   --stage-900: #4a0d18;
   --stage-800: #821f2d;
@@ -117,49 +96,40 @@ body,
   width: 1440px;
   height: 810px;
   transform-origin: 0 0;
-  will-change: transform;
   --m0: 0px;
   --mt: 0px;
   --mb: 0px;
   --ms: 0px;
-  transition:
-    --m0 var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --mt var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --mb var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --ms var(--glide) cubic-bezier(0.65, 0, 0.35, 1);
+  /* Masks stay static per layer; interpolating inherited gradient stops repaints every frame. */
 }
 
 .frame.glide {
-  transition:
-    transform var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --m0 var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --mt var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --mb var(--glide) cubic-bezier(0.65, 0, 0.35, 1),
-    --ms var(--glide) cubic-bezier(0.65, 0, 0.35, 1);
+  will-change: transform;
+  transition: transform var(--glide) cubic-bezier(0.65, 0, 0.35, 1);
 }
 
-.frame.d-fade {
+.frame.d-fade .plate {
   --m0: 0px;
   --mt: 0px;
   --mb: 0px;
   --ms: 0px;
 }
 
-.frame.d-fade.m-case {
+.frame.d-fade .caseplate {
   --m0: 0px;
   --mt: 110px;
   --mb: 60px;
   --ms: 170px;
 }
 
-.frame.m-fade {
+.frame.m-fade .plate {
   --m0: 0px;
   --mt: 190px;
   --mb: 0px;
   --ms: 140px;
 }
 
-.frame.m-fade.m-case {
+.frame.m-fade .caseplate {
   --m0: 48px;
   --mt: 40px;
   --mb: 70px;
@@ -208,9 +178,16 @@ body,
 .frame img.cut,
 .frame video.trans,
 .frame img.caseplate {
-  will-change: transform, opacity;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+}
+
+/* Promote large photo layers only while a transition is running. */
+body.busy .frame img.plate,
+body.busy .frame img.cut,
+body.busy .frame video.trans,
+body.busy .frame img.caseplate {
+  will-change: transform, opacity;
 }
 
 .frame img.plate {
@@ -257,7 +234,6 @@ body,
   transform-origin: 288px 0;
   z-index: 5;
   pointer-events: none;
-  will-change: transform, opacity;
 }
 
 .badge > img {
@@ -610,6 +586,12 @@ body.is-case .center-logo {
 body.is-case .hint,
 body.busy .hint {
   visibility: hidden;
+}
+
+body.is-case .hint .line::after,
+body.busy .hint .line::after,
+.stage[data-paused="true"] .hint .line::after {
+  animation-play-state: paused;
 }
 
 /* Punched Paper Ticket Card */
