@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { usePortfolioData } from '../data/usePortfolioData';
+import { CompetitionCard } from './CompetitionCard';
 
 export type StudioDrawerMode = 'profile' | 'contact' | null;
 
@@ -164,10 +165,11 @@ export const StudioDrawer: React.FC<StudioDrawerProps> = ({ mode, onClose }) => 
     educationEntry,
     timelineEntries,
     certificates,
+    competitions,
     t,
   } = usePortfolioData();
 
-  const [activeTab, setActiveTab] = useState<'about' | 'stack' | 'certs'>('about');
+  const [activeTab, setActiveTab] = useState<'about' | 'stack' | 'certs' | 'competitions'>('about');
   const [copiedEmail, setCopiedEmail] = useState(false);
 
   useEffect(() => {
@@ -239,15 +241,22 @@ export const StudioDrawer: React.FC<StudioDrawerProps> = ({ mode, onClose }) => 
 
             {/* Profile Sub-tabs */}
             {mode === 'profile' && (
-              <div className="bg-[#efe3da] border-b border-[#dfcbc0] px-6 sm:px-8 py-3 flex flex-wrap items-center gap-2 shrink-0">
+              <div
+                role="tablist"
+                aria-label={isVi ? 'Mục hồ sơ' : 'Profile sections'}
+                className="bg-[#efe3da] border-b border-[#dfcbc0] px-6 sm:px-8 py-3 flex flex-wrap items-center gap-2 shrink-0"
+              >
                 {[
                   { id: 'about' as const, label: isVi ? '01 / Giới thiệu & Kinh nghiệm' : '01 / About & Experience' },
                   { id: 'stack' as const, label: isVi ? '02 / Năng lực Công nghệ' : '02 / Technical Stack' },
                   { id: 'certs' as const, label: isVi ? '03 / Chứng chỉ & GitHub' : '03 / Certificates & GitHub' },
+                  { id: 'competitions' as const, label: t.competitions.tabLabel },
                 ].map((tab) => (
                   <button
                     key={tab.id}
                     type="button"
+                    role="tab"
+                    aria-selected={activeTab === tab.id}
                     onClick={() => setActiveTab(tab.id)}
                     className={`px-3.5 py-2 text-xs font-bold uppercase tracking-[0.06em] cursor-pointer border transition-all ${
                       activeTab === tab.id
@@ -509,6 +518,38 @@ export const StudioDrawer: React.FC<StudioDrawerProps> = ({ mode, onClose }) => 
                     />
                   </section>
                 </>
+              )}
+
+              {mode === 'profile' && activeTab === 'competitions' && (
+                <motion.section
+                  key="competitions-panel"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+                  className="space-y-4"
+                >
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono-tech text-[11px] uppercase tracking-[0.16em] text-[#821f2d] font-bold">
+                      {t.competitions.sectionLabel} ({competitions.length})
+                    </span>
+                  </div>
+
+                  {competitions.length > 0 ? (
+                    <div className="space-y-4">
+                      {competitions.map((competition) => (
+                        <CompetitionCard
+                          key={competition.id}
+                          competition={competition}
+                          labels={t.competitions}
+                        />
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="bg-white border border-[#dfcbc0] p-6 text-center text-sm text-[#6c4a50] font-mono-tech">
+                      {t.competitions.emptyState}
+                    </div>
+                  )}
+                </motion.section>
               )}
 
               {mode === 'contact' && (

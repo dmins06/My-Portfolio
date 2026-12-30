@@ -26,10 +26,11 @@ Vite hiển thị địa chỉ local trong terminal. Dùng bản production đ�
 - Tailwind CSS; Web Animations API và CSS cho scene chính; Framer Motion cho drawer/modal.
 - `src/components/ValmonteStage.tsx`: điều phối hero, laptop, chuyển dự án, wheel/touch/bàn phím và resize.
 - `src/components/LaptopProjectScreen.tsx`: màn hình dự án đang được xem.
-- `src/components/StudioDrawer.tsx`: hồ sơ, kỹ năng, chứng chỉ, liên hệ.
+- `src/components/StudioDrawer.tsx`: hồ sơ, kỹ năng, chứng chỉ, cuộc thi & hackathon, liên hệ.
+- `src/components/CompetitionCard.tsx`: thẻ cuộc thi/hackathon tái sử dụng (ẩn các trường tùy chọn chưa có dữ liệu xác minh).
 - `src/components/ProjectCaseStudyModal.tsx`: nội dung chi tiết dự án.
 - `src/components/DeferredOverlay.tsx`: trạng thái tải/lỗi khi mở nội dung được tải riêng.
-- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung tiếng Anh/Việt.
+- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung tiếng Anh/Việt (bao gồm danh sách cuộc thi).
 - `src/i18n/`: ngôn ngữ và nhãn giao diện.
 - `src/index.css`: bố cục desktop/mobile và hiệu ứng.
 - `public/`: ảnh hero, video laptop, avatar, favicon và CV.
