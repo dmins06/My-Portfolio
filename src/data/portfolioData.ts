@@ -105,6 +105,31 @@ export interface CertificateItem {
   href: string;
 }
 
+export type CompetitionStatus = 'in-progress' | 'completed' | 'upcoming';
+
+export interface CompetitionBenchmark {
+  label: string;
+  value: string;
+}
+
+export interface CompetitionItem {
+  id: string;
+  index: string;
+  name: string;
+  organizer: string;
+  track?: string;
+  category?: string;
+  year: string;
+  role: string;
+  status: CompetitionStatus;
+  statusLabel: string;
+  description: string;
+  technologies: string[];
+  officialUrl?: string;
+  achievements?: string[];
+  benchmarks?: CompetitionBenchmark[];
+}
+
 export const PERSONAL_INFO = {
   brand: 'DIMINN.',
   name: 'Diminn',
@@ -965,5 +990,32 @@ export const CERTIFICATES: CertificateItem[] = [
     issuedDate: '2025 — 2028',
     recipient: 'Le Hoang Duy Minh',
     href: 'https://edu.google.accredible.com/4e20f6cf-4d03-4e45-9460-07f37aa16644#acc.cxAU9p2j',
+  },
+];
+
+export const COMPETITIONS: CompetitionItem[] = [
+  {
+    id: 'vnpt-ai-hackathon-2026',
+    index: '01',
+    name: 'VNPT AI Hackathon 2026',
+    organizer: 'VNPT AI',
+    track: 'Track 2 — The Builder',
+    category: 'AI Agent & Harness Engineering',
+    year: '2026',
+    role: 'Participant',
+    status: 'in-progress',
+    statusLabel: 'In Progress',
+    description:
+      'Developing an AI Agent Harness designed for autonomous task execution, intelligent LLM orchestration, efficient context management, and reliable performance under constrained execution environments.',
+    technologies: [
+      'AI Agent Architecture',
+      'Harness Engineering',
+      'LLM Orchestration',
+      'Context Engineering',
+      'Token Optimization',
+      'Agent Benchmarking',
+      'Harbor Framework',
+      'Docker Containerization',
+    ],
   },
 ];

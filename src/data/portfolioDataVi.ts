@@ -1,5 +1,6 @@
 import {
   CertificateItem,
+  CompetitionItem,
   PERSONAL_INFO,
   ProjectItem,
   SkillCategory,
@@ -856,5 +857,32 @@ export const CERTIFICATES_VI: CertificateItem[] = [
     issuedDate: '2025 — 2028',
     recipient: 'Le Hoang Duy Minh',
     href: 'https://edu.google.accredible.com/4e20f6cf-4d03-4e45-9460-07f37aa16644#acc.cxAU9p2j',
+  },
+];
+
+export const COMPETITIONS_VI: CompetitionItem[] = [
+  {
+    id: 'vnpt-ai-hackathon-2026',
+    index: '01',
+    name: 'VNPT AI Hackathon 2026',
+    organizer: 'VNPT AI',
+    track: 'Track 2 — The Builder',
+    category: 'AI Agent & Harness Engineering',
+    year: '2026',
+    role: 'Thí sinh',
+    status: 'in-progress',
+    statusLabel: 'Đang tham gia',
+    description:
+      'Phát triển AI Agent Harness hướng tới thực thi tác vụ tự chủ, điều phối LLM thông minh, quản lý ngữ cảnh hiệu quả và vận hành tin cậy trong môi trường thực thi có giới hạn tài nguyên.',
+    technologies: [
+      'AI Agent Architecture',
+      'Harness Engineering',
+      'LLM Orchestration',
+      'Context Engineering',
+      'Token Optimization',
+      'Agent Benchmarking',
+      'Harbor Framework',
+      'Docker Containerization',
+    ],
   },
 ];

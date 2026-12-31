@@ -104,6 +104,20 @@ export interface UiTranslations {
     less: string;
     more: string;
   };
+  competitions: {
+    sectionLabel: string;
+    tabLabel: string;
+    trackLabel: string;
+    categoryLabel: string;
+    roleLabel: string;
+    yearLabel: string;
+    statusLabel: string;
+    technicalFocusLabel: string;
+    achievementsLabel: string;
+    benchmarksLabel: string;
+    officialLinkLabel: string;
+    emptyState: string;
+  };
   contact: {
     sectionLabel: string;
     headline: string;
@@ -220,6 +234,20 @@ export const UI_TEXT: Record<Locale, UiTranslations> = {
       less: 'Less',
       more: 'More',
     },
+    competitions: {
+      sectionLabel: 'COMPETITIONS & HACKATHONS',
+      tabLabel: '04 / Competitions & Hackathons',
+      trackLabel: 'TRACK',
+      categoryLabel: 'CATEGORY',
+      roleLabel: 'ROLE',
+      yearLabel: 'YEAR',
+      statusLabel: 'STATUS',
+      technicalFocusLabel: 'TECHNICAL FOCUS',
+      achievementsLabel: 'ACHIEVEMENTS',
+      benchmarksLabel: 'VERIFIED BENCHMARKS',
+      officialLinkLabel: 'Official Competition',
+      emptyState: 'No competition entries yet.',
+    },
     contact: {
       sectionLabel: 'CONTACT',
       headline: "Hiring a Data Engineering Intern? Let's connect.",
@@ -333,6 +361,20 @@ export const UI_TEXT: Record<Locale, UiTranslations> = {
       contributionsSuffix: 'đóng góp',
       less: 'Ít',
       more: 'Nhiều',
+    },
+    competitions: {
+      sectionLabel: 'CUỘC THI & HACKATHON',
+      tabLabel: '04 / Cuộc thi & Hackathon',
+      trackLabel: 'HẠNG MỤC',
+      categoryLabel: 'LĨNH VỰC',
+      roleLabel: 'VAI TRÒ',
+      yearLabel: 'NĂM',
+      statusLabel: 'TRẠNG THÁI',
+      technicalFocusLabel: 'TRỌNG TÂM KỸ THUẬT',
+      achievementsLabel: 'THÀNH TÍCH',
+      benchmarksLabel: 'KẾT QUẢ BENCHMARK',
+      officialLinkLabel: 'Trang cuộc thi',
+      emptyState: 'Chưa có thông tin cuộc thi nào.',
     },
     contact: {
       sectionLabel: 'LIÊN HỆ',
