@@ -163,10 +163,158 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
   if (project.id === 'agentix') {
     return (
       <svg
+        viewBox="0 0 880 320"
+        className="w-full min-w-[680px] h-auto block"
+        role="img"
+        aria-label="System topology of Agentix (P07) local-first AI Agent Skills & Engineering Framework covering Integration Engine, diminn-workflow, agentix-knowledge, agentix-flowmap, Context Recovery Engine, and Budgeted Context Assembly"
+      >
+        <rect width="880" height="320" fill="#FAFAF8" />
+        <rect x="12" y="12" width="856" height="296" fill="none" stroke="#111111" strokeWidth="1.2" />
+
+        {/* Top Bar */}
+        <rect x="12" y="12" width="856" height="32" fill="#111111" />
+        <text
+          x="26"
+          y="32"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10.5"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          AGENTIX (P07) // LOCAL-FIRST AI AGENT SKILLS &amp; CONTEXT ENGINEERING TOPOLOGY
+        </text>
+
+        {/* Column 1: AI Coding Agents & Installer */}
+        <g transform="translate(32, 66)">
+          <rect x="0" y="0" width="180" height="100" fill="#111111" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#E5E5E5">
+            01 // TARGET AGENTS
+          </text>
+          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#FAFAF8">
+            AI Coding Agents
+          </text>
+          <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Antigravity · Codex
+          </text>
+          <text x="14" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Claude Code · Gemini CLI
+          </text>
+
+          <rect x="0" y="118" width="180" height="100" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="142" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+            02 // SAFE DEPLOYMENT
+          </text>
+          <text x="14" y="164" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+            install.py + CLI
+          </text>
+          <text x="14" y="184" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Preview-First · Manifests
+          </text>
+          <text x="14" y="200" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Backup · Validate · Restore
+          </text>
+        </g>
+
+        {/* Column 2: 3 Core Skills + Recovery */}
+        <g transform="translate(258, 66)">
+          <rect x="0" y="0" width="350" height="218" fill="#FAFAF8" stroke="#111111" strokeWidth="1.5" />
+          <rect x="0" y="0" width="350" height="28" fill="#111111" />
+          <text x="14" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+            3 CORE SKILLS &amp; CONTEXT RECOVERY ENGINE
+          </text>
+
+          <rect x="16" y="44" width="152" height="74" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            diminn-workflow
+          </text>
+          <text x="26" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            11-Stage Dev Lifecycle
+          </text>
+          <text x="26" y="96" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Approval &amp; Review Gates
+          </text>
+
+          <rect x="182" y="44" width="152" height="74" fill="#111111" />
+          <text x="192" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            agentix-knowledge
+          </text>
+          <text x="192" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            187 Verified Entries
+          </text>
+          <text x="192" y="96" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            405 Sources · Ranked Search
+          </text>
+
+          <rect x="16" y="130" width="152" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="26" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            agentix-flowmap
+          </text>
+          <text x="26" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Git-Aware Python AST
+          </text>
+          <text x="26" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Symbols · Impact · Drift
+          </text>
+
+          <rect x="182" y="130" width="152" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <text x="192" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Recovery Engine
+          </text>
+          <text x="192" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Checkpoints · Compaction
+          </text>
+          <text x="192" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            11-Cat Conflict · Handoffs
+          </text>
+        </g>
+
+        {/* Column 3: Integration Engine & Output */}
+        <g transform="translate(652, 66)">
+          <rect x="0" y="0" width="196" height="100" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
+            INTEGRATION ENGINE
+          </text>
+          <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
+            Adaptive Profiles
+          </text>
+          <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            FAST · STANDARD · DEEP
+          </text>
+          <text x="14" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            RECOVERY · MCP Prototype
+          </text>
+
+          <rect x="0" y="118" width="196" height="100" fill="#111111" />
+          <text x="14" y="142" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#E5E5E5">
+            BOUNDED OUTPUT
+          </text>
+          <text x="14" y="164" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#FAFAF8">
+            Budgeted Context
+          </text>
+          <text x="14" y="184" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            -22.84% Tokens (Exploratory)
+          </text>
+          <text x="14" y="200" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            24/24 Paired Trials · Local
+          </text>
+        </g>
+
+        {/* Connectors */}
+        <line x1="212" y1="116" x2="258" y2="116" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="234" x2="258" y2="234" stroke="#111111" strokeWidth="1.5" />
+        <line x1="608" y1="116" x2="652" y2="116" stroke="#111111" strokeWidth="1.5" />
+        <line x1="608" y1="234" x2="652" y2="234" stroke="#111111" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (project.id === 'minh-harness') {
+    return (
+      <svg
         viewBox="0 0 880 340"
         className="w-full min-w-[680px] h-auto block"
         role="img"
-        aria-label="Conceptual system architecture of Agentix (P07) Harbor 0.27.0 AI Agent Harness from Task Instruction through Agent Orchestrator, VNPT LLM Gateway, Tool Selection, Container Execution, Output Verification, ATIF-v1.8 Trajectory Recording, and Task Result"
+        aria-label="Conceptual system architecture of Minh Harness (VNPT-T2) Harbor 0.27.0 AI Agent Harness from Task Instruction through Agent Orchestrator, VNPT LLM Gateway, Tool Selection, Container Execution, Output Verification, ATIF-v1.8 Trajectory Recording, and Task Result"
       >
         <defs>
           <marker id="agArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
@@ -186,7 +334,7 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
           fontWeight="700"
           fill="#FAFAF8"
         >
-          AGENTIX (P07) // HARBOR 0.27.0 AUTONOMOUS AGENT HARNESS WORKFLOW (CONCEPTUAL TOPOLOGY)
+          MINH HARNESS (VNPT-T2) // HARBOR 0.27.0 AUTONOMOUS AGENT HARNESS WORKFLOW (CONCEPTUAL TOPOLOGY)
         </text>
 
         {/* Row 1: 4 Stages Left-to-Right */}
@@ -684,12 +832,16 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
       ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
       : project?.status === 'submitted'
       ? 'border-[#821f2d]/60 text-[#6b0d21]'
+      : project?.status === 'release-candidate'
+      ? 'border-sky-700/50 text-sky-800 dark:border-sky-400/50 dark:text-sky-300'
       : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
   const statusDotClass =
     project?.status === 'completed'
       ? 'bg-emerald-500'
       : project?.status === 'submitted'
       ? 'bg-[#821f2d]'
+      : project?.status === 'release-candidate'
+      ? 'bg-sky-600'
       : 'bg-amber-500 animate-pulse';
 
   return (

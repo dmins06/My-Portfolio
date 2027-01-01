@@ -463,9 +463,227 @@ export const PROJECTS_VI: ProjectItem[] = [
     projectCode: 'P07',
     number: '03',
     title: 'Agentix',
-    subtitle: 'AI Agent Harness Thực thi Tự chủ',
+    subtitle: 'Framework Kỹ năng & Kỹ thuật Ngữ cảnh Local-First cho AI Agent',
     description:
-      'AI Agent Harness tương thích Harbor 0.27.0 được phát triển cho VNPT AI Hackathon 2026 (Track 2: The Builder), thiết kế để thực thi tác vụ tự chủ trên dữ liệu có cấu trúc, bảng tính, tài liệu, ứng dụng web nội bộ và môi trường desktop với điều phối đa mô hình LLM, tối ưu ngữ cảnh, kiểm định đầu ra tự động và ghi vết ATIF-v1.8.',
+      'Framework kỹ thuật dạng module, chạy cục bộ (v1.0.0-rc.1) giúp xây dựng các kỹ năng tái sử dụng và ngữ cảnh có cấu trúc cho AI coding agent. Kết hợp 3 kỹ năng lõi (diminn-workflow, agentix-knowledge với 187 mục kiến thức đã kiểm chứng, agentix-flowmap phân tích tác động mã Python AST theo Git), hồ sơ thực thi thích ứng, điểm phục hồi ngữ cảnh và trình cài đặt đa nền tảng xem trước an toàn.',
+    role: 'Lập trình viên Độc lập | Kỹ sư Công cụ AI Agent',
+    category: 'Kỹ thuật AI · Agent Skills · Kỹ thuật Ngữ cảnh',
+    year: '2026',
+    status: 'release-candidate',
+    statusBadge: 'RELEASE CANDIDATE',
+    focus: [
+      '3 Kỹ năng Lõi cho Agent (Workflow, Knowledge, FlowMap)',
+      'Truy xuất Kiến thức Tất định (187 Mục / 405 Nguồn)',
+      'Bản đồ Python AST theo Git & Phân tích Tác động',
+      'Integration Engine (FAST · STANDARD · DEEP · RECOVERY)',
+      'Điểm Phục hồi Ngữ cảnh & Bàn giao Phiên làm việc',
+      'Trình Cài đặt Theo vết Manifest (4 Nền tảng Agent)',
+    ],
+    technologies: [
+      'Python 3.10+',
+      'Python AST',
+      'Git CLI',
+      'JSON / Markdown',
+      'SHA-256 Validation',
+      'Unittest / Pytest',
+      'MCP Prototype',
+      'Context Engineering',
+      'Skill Architecture',
+    ],
+    href: 'https://github.com/dmins06/Agentix',
+    repoUrl: 'https://github.com/dmins06/Agentix',
+    portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
+    visualType: 'agentix',
+    caseStudy: {
+      slogan: 'Ngữ cảnh tinh gọn hơn. Agent thông minh hơn.',
+      repoBadge: 'dmins06/Agentix',
+      verifiedSummary:
+        'Đã xác minh trên nhánh main của dmins06/Agentix (v1.0.0-rc.1, giấy phép MIT): skills/ (diminn-workflow, agentix-knowledge, agentix-flowmap), integration/ (hồ sơ thích ứng, động cơ phục hồi ngữ cảnh, nguyên mẫu MCP chỉ đọc), CLI agentix.py, trình cài đặt install.py, docs/architecture.md, docs/benchmark.md cùng các bộ kiểm thử kiến thức, toán học, FlowMap, tích hợp, phục hồi, đánh giá và đóng gói.',
+      statusNote:
+        'Trạng thái: Release Candidate (v1.0.0-rc.1). Các tác vụ lõi chạy hoàn toàn cục bộ bằng Python 3.10+ chuẩn và đã kiểm chứng thực tế trên Linux. Benchmark thăm dò theo cặp (24/24 lượt thử trên 4 tác vụ) được ghi rõ chưa đạt ý nghĩa thống kê (Holm-adjusted p = 0,375); bộ đánh giá held-out (6/50 lượt), kích hoạt tự nhiên trên từng agent và kiểm thử Windows/macOS thuộc lộ trình v1.0.0.',
+      overview: [
+        'Agentix (P07) là framework kỹ thuật local-first dạng module giúp trang bị cho các AI coding agent (Google Antigravity, OpenAI Codex, Claude Code, Gemini CLI) bộ kỹ năng tái sử dụng, truy xuất kiến thức kỹ thuật có chọn lọc, bản đồ hiểu mã nguồn và khả năng phục hồi phiên làm việc.',
+        'Thay vì thay thế mô hình ngôn ngữ nền hay nhồi toàn bộ kho mã nguồn vào mỗi prompt, Agentix đóng vai trò lớp kỹ thuật gọn nhẹ xoay quanh coding agent — tổng hợp ngữ cảnh đúng ngân sách, đúng tác vụ mà không cần cơ sở dữ liệu, GPU, dịch vụ đám mây hay API trả phí.',
+      ],
+      problem: {
+        title: 'Phình to Ngữ cảnh, Quy trình Agent Rời rạc & Mất Trạng thái Phiên',
+        summary:
+          'Khi AI coding agent làm việc trên các kho mã nguồn nhiều tệp mà thiếu hạ tầng kỹ năng có cấu trúc, những nút thắt lặp đi lặp lại thường xuất hiện:',
+        points: [
+          'Nạp toàn bộ repo hoặc tài liệu chưa chọn lọc vào mọi prompt gây lãng phí token và làm nhiễu tín hiệu quan trọng.',
+          'Agent thiếu kỷ luật kỹ thuật nhất quán (lập kế hoạch, làm MVP trước, gỡ lỗi theo bằng chứng, cổng kiểm duyệt và đồng bộ tài liệu) giữa các phiên và nền tảng.',
+          'Phiên làm việc bị gián đoạn buộc agent phải đọc lại mã nguồn từ đầu, trong khi sửa tệp rời rạc dễ bỏ sót phụ thuộc biểu tượng hoặc gây lệch kiến trúc.',
+        ],
+        conclusion:
+          'Nâng cao độ tin cậy của coding agent cần các kỹ năng tái sử dụng chạy cục bộ, truy xuất kiến thức có ngân sách tất định, bản đồ mã nguồn tĩnh theo Git và trình cài đặt theo vết an toàn.',
+      },
+      solution: {
+        title: 'Ba Kỹ năng Lõi Điều phối bởi Động cơ Tích hợp & Phục hồi Ngữ cảnh',
+        paragraphs: [
+          'Agentix đóng gói ba kỹ năng bổ trợ nhau: diminn-workflow (vòng đời kỹ thuật 11 bước có cổng phê duyệt), agentix-knowledge (truy xuất xếp hạng tất định trên 187 mục kiến thức đã xác minh và 405 bản ghi nguồn), và agentix-flowmap (phân tích tĩnh Python AST & từ vựng theo Git lập đồ thị phụ thuộc, kiểm tra độ mới, tác động thay đổi và độ lệch kiến trúc).',
+          'Integration Engine chọn hồ sơ thực thi thích ứng (FAST, STANDARD, DEEP, RECOVERY) để lắp ráp ngữ cảnh có giới hạn qua agentix.py, trong khi Context Recovery Engine quản lý checkpoint cục bộ, nén trạng thái tất định, phát hiện xung đột 11 nhóm và gói bàn giao di động — triển khai an toàn sang các agent đích qua install.py.',
+        ],
+      },
+      keyFeatures: [
+        {
+          category: 'Ba Kỹ năng Bổ trợ cho AI Coding Agent',
+          items: [
+            'diminn-workflow: chuẩn hóa vòng đời kỹ thuật 11 giai đoạn (Define → Design → Breakdown → Build MVP → Implement → Test → Refactor → Validate → Review → Commit → Document) theo nguyên tắc KISS, DRY, YAGNI và Never Assume.',
+            'agentix-knowledge: động cơ tra cứu chỉ mục phân loại cục bộ trích xuất đoạn mục tiêu từ 187 mục đã kiểm chứng và 405 bản ghi nguồn (toán, thống kê, data engineering, ML/DL, kỹ nghệ phần mềm) trong ngân sách ngữ cảnh chặt chẽ.',
+            'agentix-flowmap: bộ phân tích tĩnh nhận biết Git dùng Python AST và quét từ vựng để nhận diện symbol, đồ thị phụ thuộc, kiểm tra độ mới, phân tích tác động thay đổi và phát hiện lệch kiến trúc.',
+          ],
+        },
+        {
+          category: 'Integration Engine & Hồ sơ Thực thi Thích ứng',
+          items: [
+            'Tự chọn hồ sơ FAST (chỉnh sửa nhỏ), STANDARD (triển khai/gỡ lỗi thông thường), DEEP (công việc đa module phức tạp) hoặc RECOVERY (phiên bị gián đoạn).',
+            'Tổng hợp ngữ cảnh đúng ngân sách kết hợp kế hoạch workflow, trích đoạn kiến thức xếp hạng, đồ thị FlowMap và checkpoint hiện hành.',
+            'Bao gồm CLI thống nhất (agentix.py) và nguyên mẫu MCP chỉ đọc phục vụ tích hợp công cụ có cấu trúc.',
+          ],
+        },
+        {
+          category: 'Context Recovery Engine & Liên tục Phiên làm việc',
+          items: [
+            'Bộ nhớ phiên cục bộ và checkpoint viết bằng thư viện chuẩn Python (integration/recovery/) kèm truy vết nguồn và kiểm tra toàn vẹn SHA-256.',
+            'Nén trạng thái tất định, vô hiệu hóa chọn lọc theo ảnh chụp và phát hiện xung đột theo 11 phân loại.',
+            'Sinh gói bàn giao di động giữa các agent và kế hoạch khôi phục chỉ đọc 15 bước, đồng thời tách bộ nhớ riêng tư khỏi gói phân phối công khai.',
+          ],
+        },
+        {
+          category: 'Trình Cài đặt Đa Agent An toàn & Kiểm thử Đa nhánh',
+          items: [
+            'Trình cài đặt theo vết manifest xem trước (install.py) hỗ trợ install, status, validate, upgrade, backup, restore và uninstall mà không ghi đè kỹ năng khác của người dùng.',
+            'Tích hợp bộ chuyển đổi nền tảng cho Google Antigravity, OpenAI Codex, Claude Code và Gemini CLI (đã kiểm chứng thực tế trên Linux).',
+            'Độ phủ kiểm thử tự động bao gồm truy xuất kiến thức, kiểm chứng số học, FlowMap AST/tác động/độ lệch, hồ sơ tích hợp, phục hồi ngữ cảnh, khung đánh giá và đóng gói.',
+          ],
+        },
+      ],
+      architecture: {
+        badge: 'PYTHON LOCAL-FIRST · 3 KỸ NĂNG LÕI · INTEGRATION & RECOVERY · INSTALLER',
+        summary:
+          'Framework kỹ năng dạng module chạy cục bộ xoay quanh AI coding agent: Integration Engine điều phối diminn-workflow, agentix-knowledge, agentix-flowmap và Context Recovery Engine tạo ngữ cảnh đúng ngân sách không cần dịch vụ đám mây.',
+        layers: [
+          {
+            name: 'Tầng AI Coding Agent',
+            role: 'Tiêu thụ các kỹ năng đã cài và ngữ cảnh có ngân sách trên Google Antigravity, OpenAI Codex, Claude Code và Gemini CLI.',
+          },
+          {
+            name: 'Integration Engine (agentix.py)',
+            role: 'Đánh giá phạm vi tác vụ, chọn hồ sơ FAST/STANDARD/DEEP/RECOVERY, áp trần ngân sách ngữ cảnh và điều phối kỹ năng.',
+          },
+          {
+            name: 'Kỹ năng diminn-workflow',
+            role: 'Cung cấp vòng đời kỹ thuật 11 giai đoạn, cổng phê duyệt, kỷ luật kiểm thử và đồng bộ tài liệu.',
+          },
+          {
+            name: 'Động cơ agentix-knowledge',
+            role: 'Tìm kiếm xếp hạng tất định trên 187 mục kiến thức kiểm chứng và 405 bản ghi nguồn có lọc phiên bản & siêu dữ liệu.',
+          },
+          {
+            name: 'Động cơ agentix-flowmap',
+            role: 'Kết hợp trạng thái Git với phân tích Python AST/từ vựng không thực thi mã để dựng đồ thị symbol, đồng bộ tăng dần, tác động và độ lệch.',
+          },
+          {
+            name: 'Recovery Engine & install.py',
+            role: 'Lưu checkpoint, nén bàn giao và kiểm tra xung đột 11 nhóm song song triển khai kỹ năng theo manifest có xem trước.',
+          },
+        ],
+      },
+      benchmarks: [
+        {
+          group: 'BENCHMARK THĂM DÒ (24 LƯỢT THỬ)',
+          label: 'Agentix Tối ưu (E2) so với Baseline (A)',
+          metric: '-22,84% Token Trung bình',
+          qualification:
+            'Số token trung bình giảm từ 201.592,6 (Baseline A) xuống 155.554,9 (E2), và giảm 29,06% so với Agentix Gốc (E: 219.263,4), đạt 24/24 lượt thử thành công và giảm 18,36% chuỗi sự kiện. Chỉ mang tính thăm dò (Holm-adjusted p = 0,375; chưa đạt ý nghĩa thống kê).',
+          tone: 'internal',
+        },
+        {
+          group: 'KHO KIẾN THỨC & KIỂM THỬ XÁC MINH',
+          label: 'Cơ sở Kiến thức Cục bộ & Bộ Test',
+          metric: '187 Mục · 405 Nguồn',
+          qualification:
+            'Danh mục kiến thức chuẩn hóa lược đồ đi kèm các bộ kiểm thử unittest/Pytest cho knowledge, numerical, FlowMap, integration, recovery, evaluation và packaging.',
+          tone: 'verified',
+        },
+        {
+          group: 'LỘ TRÌNH RELEASE CANDIDATE',
+          label: 'Đánh giá Held-Out & Kích hoạt Tự nhiên',
+          metric: 'v1.0.0-rc.1 (6/50 Held-Out)',
+          qualification:
+            'Bộ đánh giá held-out (6/50 lượt), kiểm chứng kích hoạt tự nhiên trên cả 4 coding agent và tương thích Windows/macOS đang hoàn thiện cho bản v1.0.0.',
+          tone: 'pending',
+        },
+      ],
+      responsibilities: [
+        'Tự thiết kế và phát triển Agentix (P07) như một framework kỹ thuật AI agent mã nguồn mở từ khung Phase 1 tới bản v1.0.0-rc.1.',
+        'Xây dựng kiến trúc tách biệt 3 kỹ năng (Workflow, Knowledge, FlowMap), hồ sơ Integration Engine, Context Recovery Engine và vòng đời trình cài đặt an toàn.',
+        'Thiết lập phương pháp benchmark thăm dò minh bạch và ghi nhận trung thực giới hạn ý nghĩa thống kê trong docs/benchmark.md.',
+      ],
+      contributions: [
+        'Lập trình CLI Python 3.10+ lõi (agentix.py), trình cài đặt theo vết manifest đa agent (install.py) và 3 gói kỹ năng dạng module trong skills/.',
+        'Biên soạn và kiểm định lược đồ 187 mục kiến thức kỹ thuật gắn 405 bản ghi nguồn cùng bộ kiểm thử truy xuất xếp hạng và ngân sách ngữ cảnh.',
+        'Triển khai phân tích FlowMap Python AST theo Git, động cơ phục hồi checkpoint/nén/xung đột, nguyên mẫu MCP chỉ đọc và hệ thống kiểm thử tự động đa nhánh.',
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Kiến trúc Local-First Không Phụ thuộc Hạ tầng Ngoài',
+          detail:
+            'Chạy hoàn toàn cục bộ bằng thư viện chuẩn Python 3.10+ cho workflow, tra cứu kiến thức, phân tích tĩnh FlowMap và phục hồi ngữ cảnh — không cần DB, GPU, vector store hay API đám mây trả phí.',
+        },
+        {
+          title: 'Truy xuất Kiến thức Tất định theo Ngân sách',
+          detail:
+            'Thay thế việc nhồi toàn bộ tài liệu vào prompt bằng các trích đoạn cấp mục được xếp hạng, lọc phiên bản từ 187 tài liệu có nguồn gốc rõ ràng dưới trần byte/token cố định.',
+        },
+        {
+          title: 'Bản đồ Python AST Không Thực thi & Phân tích Tác động',
+          detail:
+            'Phân tích cấu trúc kho mã, phụ thuộc biểu tượng, độ mới và lệch kiến trúc mà không chạy mã nguồn đang quét, xuất bản đồ dự án và gói bàn giao nguyên tử.',
+        },
+        {
+          title: 'Trình Cài đặt Xem trước theo Manifest & Phục hồi Ngữ cảnh',
+          detail:
+            'Hỗ trợ chạy thử (dry-run), sao lưu, kiểm tra SHA-256 và hoàn tác sạch trên 4 nền tảng agent song song cơ chế phát hiện xung đột 11 nhóm cho phiên bị gián đoạn.',
+        },
+      ],
+      techStackTable: [
+        {
+          category: 'Nền tảng Chạy & CLI Lõi',
+          technology: 'Python 3.10+, agentix.py, install.py',
+          versionOrDetail: 'Lõi thư viện chuẩn chạy cục bộ (v1.0.0-rc.1, MIT License)',
+        },
+        {
+          category: 'Phân tích Tĩnh & Bản đồ Mã',
+          technology: 'Python AST, Phân tích Từ vựng, Git CLI',
+          versionOrDetail: 'Nhận diện symbol không thực thi mã, đồ thị phụ thuộc, tác động & lệch kiến trúc',
+        },
+        {
+          category: 'Kiến thức & Chuẩn hóa Dữ liệu',
+          technology: 'Tìm kiếm Xếp hạng Tất định, JSON, Markdown, SHA-256',
+          versionOrDetail: '187 mục đã xác minh, 405 bản ghi nguồn, kiểm định phân loại & lược đồ',
+        },
+        {
+          category: 'Tích hợp & Phục hồi Ngữ cảnh',
+          technology: 'Hồ sơ Thích ứng, Checkpoint, Nguyên mẫu MCP Chỉ đọc',
+          versionOrDetail: 'Hồ sơ FAST/STANDARD/DEEP/RECOVERY, nén trạng thái, phát hiện xung đột 11 nhóm',
+        },
+        {
+          category: 'Kiểm thử & Xác thực',
+          technology: 'Python unittest, Pytest, Static Scaffold Validator',
+          versionOrDetail: 'Độ phủ đa nhánh: knowledge, numerical, flowmap, integration, recovery, packaging',
+        },
+      ],
+    },
+  },
+  {
+    id: 'minh-harness',
+    projectCode: 'VNPT-T2',
+    number: '04',
+    title: 'Minh Harness',
+    subtitle: 'AI Agent Harness Thực thi Tự chủ (VNPT AI Hackathon 2026)',
+    description:
+      'AI Agent Harness tương thích Harbor 0.27.0 được phát triển và nộp bài cho VNPT AI Hackathon 2026 (Track 2: The Builder), thiết kế để thực thi tác vụ tự chủ trên dữ liệu có cấu trúc, bảng tính, tài liệu, ứng dụng web nội bộ và môi trường desktop với điều phối đa mô hình LLM, tối ưu ngữ cảnh, kiểm định đầu ra tự động và ghi vết ATIF-v1.8.',
     role: 'Phát triển AI Agent Harness',
     category: 'Kỹ thuật AI · Kỹ thuật Harness · Điều phối LLM',
     year: '2026',
@@ -492,19 +710,19 @@ export const PROJECTS_VI: ProjectItem[] = [
       'PyPDF',
       'Pillow',
     ],
-    href: 'https://github.com/dmins06/Agentix',
-    repoUrl: 'https://github.com/dmins06/Agentix',
+    href: 'https://github.com/dmins06/Minh-Harness',
+    repoUrl: 'https://github.com/dmins06/Minh-Harness',
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
-    visualType: 'agentix',
+    visualType: 'minh-harness',
     caseStudy: {
       slogan: 'Thực thi tác vụ đa phương thức tự chủ với đầu ra được kiểm định và quỹ đạo tái lập.',
-      repoBadge: 'dmins06/Agentix',
+      repoBadge: 'dmins06/Minh-Harness',
       verifiedSummary:
-        'Đã xác minh trên nhánh main của dmins06/Agentix: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), Dockerfile linux/amd64 read-only, 42 bài kiểm thử Pytest và báo cáo work/reports/examples_progress.md.',
+        'Đã xác minh trên nhánh main của dmins06/Minh-Harness: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), Dockerfile linux/amd64 read-only, 42 bài kiểm thử Pytest và báo cáo work/reports/examples_progress.md.',
       statusNote:
-        'Cuộc thi: VNPT AI Hackathon 2026 — Track 2: The Builder (Vòng 2 — Private Test, Đã nộp bài). Các kết quả benchmark phát triển (6/6 bài mẫu đạt Reward 1.000 qua Docker verifier; 5/5 nhánh public đại diện tự kiểm theo instruction) là mốc kiểm chứng nội bộ, không phải điểm hay thứ hạng chính thức của cuộc thi. Lịch sử kho mã nguồn xác nhận repo này là harness Harbor 0.27.0 độc lập và không nhúng bộ công cụ Agentix Workflow, Knowledge hay FlowMap trước đây.',
+        'Cuộc thi: VNPT AI Hackathon 2026 — Track 2: The Builder (Vòng 2 — Private Test, Đã nộp bài). Các kết quả benchmark phát triển (6/6 bài mẫu đạt Reward 1.000 qua Docker verifier; 5/5 nhánh public đại diện tự kiểm theo instruction) là mốc kiểm chứng nội bộ, không phải điểm hay thứ hạng chính thức của cuộc thi. Được duy trì độc lập với kho bộ kỹ năng Agentix (P07).',
       overview: [
-        'Agentix (P07) là AI Agent Harness tương thích Harbor 0.27.0 được phát triển cho VNPT AI Hackathon 2026 — Track 2: The Builder, nhằm thực thi tự chủ các tác vụ nghiệp vụ trên dữ liệu cấu trúc, bảng tính Excel, tài liệu PDF, ảnh phiếu viết tay, ứng dụng web nội bộ và giao diện desktop.',
+        'Minh Harness (VNPT-T2) là AI Agent Harness tương thích Harbor 0.27.0 được phát triển cho VNPT AI Hackathon 2026 — Track 2: The Builder, nhằm thực thi tự chủ các tác vụ nghiệp vụ trên dữ liệu cấu trúc, bảng tính Excel, tài liệu PDF, ảnh phiếu viết tay, ứng dụng web nội bộ và giao diện desktop.',
         'Hệ thống tập trung vào điều phối đa mô hình LLM, chọn lọc mô hình theo giai đoạn, nén ngữ cảnh hiệu quả, thực thi công cụ an toàn, kiểm định đầu ra tự động, ẩn danh bí mật và đánh giá agent tái lập theo chuẩn ATIF-v1.8 trong container giới hạn tài nguyên.',
       ],
       problem: {
@@ -686,7 +904,7 @@ export const PROJECTS_VI: ProjectItem[] = [
   {
     id: 'resuvo',
     projectCode: 'P04',
-    number: '04',
+    number: '05',
     title: 'Resuvo',
     subtitle: 'Nền tảng Đánh giá & Tối ưu CV theo Tiêu chí ATS bằng AI',
     description:
@@ -998,7 +1216,7 @@ export const SKILL_CATEGORIES_VI: SkillCategory[] = [
     index: '08',
     title: 'AI Agent & Harness Engineering',
     description:
-      'Thiết kế AI Agent Harness tương thích Harbor với điều phối đa mô hình LLM, tối ưu ngữ cảnh, công cụ đa phương thức, kiểm định đầu ra tự động và đánh giá quỹ đạo ATIF.',
+      'Thiết kế bộ kỹ năng tái sử dụng cho AI agent, động cơ ngữ cảnh theo ngân sách và AI Agent Harness tương thích Harbor với điều phối đa mô hình LLM, công cụ đa phương thức, kiểm định đầu ra tự động và đánh giá quỹ đạo ATIF.',
     skills: [
       'AI Agent Architecture',
       'Harness Engineering',
@@ -1059,10 +1277,24 @@ export const TIMELINE_ENTRIES_VI: TimelineEntry[] = [
     ],
   },
   {
-    id: 'agentix-harness',
+    id: 'agentix-skills-framework',
+    period: '2026 — RELEASE CANDIDATE',
+    title: 'Lập trình viên Độc lập — Framework Kỹ năng & Kỹ thuật AI Agent',
+    institution: 'Agentix (P07)',
+    location: 'TP. Hồ Chí Minh, Việt Nam',
+    description:
+      'Thiết kế và phát triển Agentix (v1.0.0-rc.1), framework Python chạy cục bộ giúp trang bị cho AI coding agent bộ kỹ năng tái sử dụng, truy xuất kiến thức kỹ thuật theo ngân sách, bản đồ mã Python AST theo Git và phục hồi ngữ cảnh phiên làm việc.',
+    highlights: [
+      'Xây dựng 3 kỹ năng lõi: diminn-workflow (vòng đời 11 bước), agentix-knowledge (187 mục / 405 nguồn) và agentix-flowmap (Python AST & lệch kiến trúc)',
+      'Triển khai Integration Engine (hồ sơ FAST/STANDARD/DEEP/RECOVERY), Context Recovery checkpoints thuần stdlib và trình cài đặt theo manifest (install.py)',
+      'Chạy 24/24 lượt benchmark thăm dò theo cặp (-22,84% token trung bình so với baseline; Holm-adjusted p = 0,375, đang hoàn thiện held-out)',
+    ],
+  },
+  {
+    id: 'minh-harness-hackathon',
     period: '2026 — ĐÃ NỘP BÀI',
     title: 'Phát triển AI Agent Harness',
-    institution: 'Agentix (P07) · VNPT AI Hackathon 2026',
+    institution: 'Minh Harness (VNPT-T2) · VNPT AI Hackathon 2026',
     location: 'TP. Hồ Chí Minh, Việt Nam',
     description:
       'Phát triển và nộp bài AI Agent Harness tương thích Harbor 0.27.0 cho VNPT AI Hackathon 2026 (Track 2 — The Builder) thực thi tác vụ tự chủ trên tệp, bảng tính, PDF, ảnh, web nội bộ, X11 và Desktop API.',
@@ -1154,15 +1386,15 @@ export const COMPETITIONS_VI: CompetitionItem[] = [
     organizer: 'VNPT AI',
     track: 'Track 2 — The Builder',
     stage: 'Vòng 2 — Private Test',
-    projectName: 'Agentix (P07)',
-    projectId: 'agentix',
+    projectName: 'Minh Harness (VNPT-T2)',
+    projectId: 'minh-harness',
     category: 'AI Agent & Harness Engineering',
     year: '2026',
     role: 'Thí sinh',
     status: 'submitted',
     statusLabel: 'Đã nộp bài',
     description:
-      'Phát triển và nộp bài AI Agent Harness thực thi tự chủ cho VNPT AI Hackathon 2026, tập trung vào điều phối LLM, thực thi tác vụ đa phương thức, tối ưu ngữ cảnh, kiểm định đầu ra tự động và vận hành trong container.',
+      'Phát triển và nộp bài Minh Harness — AI Agent Harness thực thi tự chủ cho VNPT AI Hackathon 2026, tập trung vào điều phối LLM, thực thi tác vụ đa phương thức, tối ưu ngữ cảnh, kiểm định đầu ra tự động và vận hành trong container.',
     technologies: [
       'AI Agent Architecture',
       'Harness Engineering',

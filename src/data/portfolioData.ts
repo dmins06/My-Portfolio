@@ -63,7 +63,7 @@ export interface ProjectItem {
   role: string;
   category: string;
   year: string;
-  status: 'completed' | 'in-development' | 'submitted';
+  status: 'completed' | 'in-development' | 'submitted' | 'release-candidate';
   statusBadge: string;
   featured?: boolean;
   focus: string[];
@@ -72,7 +72,7 @@ export interface ProjectItem {
   repoUrl: string;
   liveUrl?: string;
   portfolioUrl?: string;
-  visualType: 'petrotwin' | 'drone-analytics' | 'agentix' | 'resuvo';
+  visualType: 'petrotwin' | 'drone-analytics' | 'agentix' | 'minh-harness' | 'resuvo';
   caseStudy: ProjectCaseStudy;
 }
 
@@ -610,9 +610,227 @@ export const PROJECTS: ProjectItem[] = [
     projectCode: 'P07',
     number: '03',
     title: 'Agentix',
-    subtitle: 'Autonomous AI Agent Harness',
+    subtitle: 'Local-First AI Agent Skills & Engineering Framework',
     description:
-      'A Harbor-compatible AI Agent Harness developed for VNPT AI Hackathon 2026 (Track 2: The Builder), designed to execute autonomous tasks across structured data, spreadsheets, documents, web applications, and desktop environments with multi-model LLM orchestration, context efficiency, automated output verification, and ATIF-v1.8 trajectory recording.',
+      'Modular, local-first engineering framework (v1.0.0-rc.1) for building reusable skills and structured context around AI coding agents. Combines 3 core skills (diminn-workflow, agentix-knowledge with 187 verified technical references, agentix-flowmap with Git-aware Python AST impact analysis), adaptive execution profiles, context recovery checkpoints, and a preview-first cross-agent installer.',
+    role: 'Solo Developer | AI Agent Tooling Engineer',
+    category: 'AI Engineering · Agent Skills · Context Engineering',
+    year: '2026',
+    status: 'release-candidate',
+    statusBadge: 'RELEASE CANDIDATE',
+    focus: [
+      '3 Core Agent Skills (Workflow, Knowledge, FlowMap)',
+      'Deterministic Knowledge Retrieval (187 Entries / 405 Sources)',
+      'Git-Aware Python AST Mapping & Change-Impact Analysis',
+      'Integration Engine (FAST · STANDARD · DEEP · RECOVERY)',
+      'Context Recovery Checkpoints & Portable Handoffs',
+      'Manifest-Tracked Cross-Agent Installer (4 Platforms)',
+    ],
+    technologies: [
+      'Python 3.10+',
+      'Python AST',
+      'Git CLI',
+      'JSON / Markdown',
+      'SHA-256 Validation',
+      'Unittest / Pytest',
+      'MCP Prototype',
+      'Context Engineering',
+      'Skill Architecture',
+    ],
+    href: 'https://github.com/dmins06/Agentix',
+    repoUrl: 'https://github.com/dmins06/Agentix',
+    portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
+    visualType: 'agentix',
+    caseStudy: {
+      slogan: 'Less Context. Smarter Agents.',
+      repoBadge: 'dmins06/Agentix',
+      verifiedSummary:
+        'Verified against dmins06/Agentix main branch (v1.0.0-rc.1, MIT License): skills/ (diminn-workflow, agentix-knowledge, agentix-flowmap), integration/ (profiles, recovery engine, read-only MCP prototype), agentix.py CLI, install.py installer, docs/architecture.md, docs/benchmark.md, and multi-suite tests across knowledge, numerical, flowmap, integration, recovery, evaluation, and packaging.',
+      statusNote:
+        'Status: Release Candidate (v1.0.0-rc.1). Core operations run locally in pure Python 3.10+ with live Linux validation. Exploratory paired benchmarks (24/24 trials across 4 tasks) are explicitly qualified as non-statistically-significant (Holm-adjusted p = 0.375); held-out evaluation (6/50 trials), native agent activation checks, and Windows/macOS verification remain on the v1.0.0 roadmap.',
+      overview: [
+        'Agentix (P07) is a modular, local-first AI agent engineering framework built to equip AI coding agents (Google Antigravity, OpenAI Codex, Claude Code, Gemini CLI) with reusable skills, selective technical knowledge retrieval, project intelligence, and persistent session recovery.',
+        'Rather than replacing the underlying LLM or flooding prompts with entire repositories, Agentix acts as a lightweight engineering layer around coding agents—assembling budgeted, task-specific context without requiring a database, GPU, cloud service, or paid API.',
+      ],
+      problem: {
+        title: 'Context Bloat, Ad-Hoc Agent Workflows & Lost Session State',
+        summary:
+          'When AI coding agents work on multi-file software repositories without structured skill infrastructure, recurring engineering bottlenecks emerge:',
+        points: [
+          'Loading entire repositories or uncurated documentation into every prompt wastes context tokens and degrades signal-to-noise ratio.',
+          'Agents lack consistent engineering discipline (planning, MVP-first execution, evidence-based debugging, review gates, and documentation sync) across sessions and platforms.',
+          'Interrupted sessions force repeated codebase rediscovery, while static file edits risk missing symbol dependencies or architectural drift.',
+        ],
+        conclusion:
+          'Improving coding-agent reliability requires local-first reusable skills, deterministic budgeted knowledge retrieval, Git-aware static project mapping, and safe manifest-tracked installation.',
+      },
+      solution: {
+        title: 'Three Core Agent Skills Coordinated by Integration & Recovery Engines',
+        paragraphs: [
+          'Agentix packages three complementary skills—diminn-workflow (11-stage engineering lifecycle with approval gates), agentix-knowledge (deterministic ranked retrieval over 187 verified technical entries and 405 source records), and agentix-flowmap (Git-aware Python AST & lexical dependency mapping, freshness checks, change-impact, and drift detection).',
+          'An Integration Engine selects adaptive execution profiles (FAST, STANDARD, DEEP, RECOVERY) to assemble bounded context via agentix.py, while the Context Recovery Engine manages local checkpoints, deterministic compaction, 11-category conflict detection, and portable handoffs—deployed safely across target agents through install.py.',
+        ],
+      },
+      keyFeatures: [
+        {
+          category: 'Three Complementary Agent Skills',
+          items: [
+            'diminn-workflow: preserves the 11-stage engineering lifecycle (Define → Design → Breakdown → Build MVP → Implement → Test → Refactor → Validate → Review → Commit → Document) with KISS, DRY, YAGNI, and Never Assume principles.',
+            'agentix-knowledge: local taxonomy-indexed knowledge engine retrieving section-level excerpts from 187 verified entries and 405 source records across math, statistics, data engineering, ML/DL, and software engineering under strict context budgets.',
+            'agentix-flowmap: Git-aware static analyzer using Python AST and lightweight lexical inspection for symbol discovery, dependency graphs, freshness detection, change-impact analysis, and architecture drift checks.',
+          ],
+        },
+        {
+          category: 'Integration Engine & Adaptive Execution Profiles',
+          items: [
+            'Selects FAST (small scoped edits), STANDARD (typical implementation/debugging), DEEP (complex multi-module work), or RECOVERY (interrupted sessions) profiles.',
+            'Assembles bounded, task-specific context budgets combining workflow plans, ranked knowledge snippets, FlowMap graphs, and active checkpoints.',
+            'Includes unified Python CLI entry points (agentix.py) and a read-only MCP prototype for structured tool integration.',
+          ],
+        },
+        {
+          category: 'Context Recovery Engine & Session Continuity',
+          items: [
+            'Pure-stdlib local session memory and checkpointing (integration/recovery/) with provenance & SHA-256 integrity validation.',
+            'Deterministic state compaction, snapshot-aware selective invalidation, and 11-category conflict detection.',
+            'Generates portable cross-agent handoff packages and 15-step read-only recovery plans while keeping private local memory excluded from public distribution.',
+          ],
+        },
+        {
+          category: 'Safe Cross-Agent Installer & Multi-Suite Validation',
+          items: [
+            'Preview-first, manifest-tracked installer (install.py) supporting install, status, validate, upgrade, backup, restore, and uninstall without overwriting unrelated user skills.',
+            'Platform adapters prepared for Google Antigravity, OpenAI Codex, Claude Code, and Gemini CLI (live-validated on Linux).',
+            'Automated test coverage spanning knowledge retrieval, numerical verification, FlowMap AST/impact/drift, integration profiles, context recovery, evaluation harness, and runtime portability.',
+          ],
+        },
+      ],
+      architecture: {
+        badge: 'LOCAL-FIRST PYTHON · 3 CORE SKILLS · INTEGRATION & RECOVERY ENGINES · INSTALLER',
+        summary:
+          'Local-first modular skill framework sitting around AI coding agents: Integration Engine coordinates diminn-workflow, agentix-knowledge, agentix-flowmap, and Context Recovery Engine to emit bounded task context without external cloud services.',
+        layers: [
+          {
+            name: 'AI Coding Agent Layer',
+            role: 'Consumes installed skills and budgeted context across Google Antigravity, OpenAI Codex, Claude Code, and Gemini CLI.',
+          },
+          {
+            name: 'Integration Engine (agentix.py)',
+            role: 'Evaluates task scope, selects FAST/STANDARD/DEEP/RECOVERY profiles, enforces context budgets, and coordinates skills.',
+          },
+          {
+            name: 'diminn-workflow Skill',
+            role: 'Provides the 11-stage engineering lifecycle, approval gates, testing rules, and documentation synchronization discipline.',
+          },
+          {
+            name: 'agentix-knowledge Engine',
+            role: 'Runs deterministic ranked search across 187 verified technical entries and 405 source records with metadata & version filtering.',
+          },
+          {
+            name: 'agentix-flowmap Engine',
+            role: 'Combines Git state with non-executing Python AST/lexical analysis for symbol graphs, incremental sync, impact, and drift.',
+          },
+          {
+            name: 'Recovery Engine & install.py',
+            role: 'Persists checkpoints, compacted handoffs, and 11-category conflict checks alongside preview-first manifest-tracked skill deployment.',
+          },
+        ],
+      },
+      benchmarks: [
+        {
+          group: 'EXPLORATORY BENCHMARK (24 TRIALS)',
+          label: 'Optimized Agentix (E2) vs Baseline (A)',
+          metric: '-22.84% Mean Tokens',
+          qualification:
+            'Mean reported tokens decreased from 201,592.6 (Baseline A) to 155,554.9 (E2), and -29.06% vs Original Agentix (E: 219,263.4), with 24/24 successful paired trials and -18.36% event span. Exploratory only (Holm-adjusted p = 0.375; not statistically significant).',
+          tone: 'internal',
+        },
+        {
+          group: 'VERIFIED KNOWLEDGE & TESTS',
+          label: 'Local Knowledge Base & Test Suites',
+          metric: '187 Entries · 405 Sources',
+          qualification:
+            'Schema-validated knowledge catalog paired with unittest/Pytest suites across knowledge, numerical, FlowMap, integration, recovery, evaluation, and packaging.',
+          tone: 'verified',
+        },
+        {
+          group: 'RELEASE CANDIDATE ROADMAP',
+          label: 'Held-Out Evaluation & Native Activation',
+          metric: 'v1.0.0-rc.1 (6/50 Held-Out)',
+          qualification:
+            'Held-out benchmark (6/50 trials), native activation verification across all 4 coding agents, and Windows/macOS compatibility remain in progress for v1.0.0.',
+          tone: 'pending',
+        },
+      ],
+      responsibilities: [
+        'Architected and built Agentix (P07) as a solo open-source AI agent engineering framework from Phase 1 scaffold through v1.0.0-rc.1.',
+        'Designed the three-skill separation (Workflow, Knowledge, FlowMap), Integration Engine profiles, Context Recovery Engine, and safe installer lifecycle.',
+        'Defined transparent exploratory benchmarking methodology and honest statistical qualification boundaries in docs/benchmark.md.',
+      ],
+      contributions: [
+        'Authored the core Python 3.10+ CLI (agentix.py), manifest-tracked cross-agent installer (install.py), and 3 modular skill packages under skills/.',
+        'Curated and schema-validated 187 technical knowledge entries backed by 405 source records alongside deterministic ranked retrieval and context-budget tests.',
+        'Implemented Git-aware Python AST FlowMap analysis, local checkpoint/compaction/conflict recovery, read-only MCP prototype, and comprehensive automated test suites.',
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Zero-Infrastructure Local-First Architecture',
+          detail:
+            'Runs entirely locally in Python 3.10+ stdlib for core workflow, knowledge retrieval, FlowMap static analysis, and recovery—requiring no database, GPU, vector store, or paid cloud API.',
+        },
+        {
+          title: 'Deterministic Budgeted Knowledge Retrieval',
+          detail:
+            'Replaces full-document prompt stuffing with ranked, version-filtered, section-level excerpts from 187 provenance-tracked references constrained by explicit byte/token budgets.',
+        },
+        {
+          title: 'Non-Executing Python AST & Change-Impact Mapping',
+          detail:
+            'Inspects repository structure, symbol dependencies, freshness, and architectural drift without executing analyzed project code, outputting atomic project maps and handoffs.',
+        },
+        {
+          title: 'Preview-First Manifest Installer & Context Recovery',
+          detail:
+            'Supports dry-run previews, backups, SHA-256 validation, and clean rollback across 4 agent platforms while providing 11-category conflict detection for interrupted sessions.',
+        },
+      ],
+      techStackTable: [
+        {
+          category: 'Core Runtime & CLI',
+          technology: 'Python 3.10+, agentix.py, install.py',
+          versionOrDetail: 'Local-first pure-stdlib core (v1.0.0-rc.1, MIT License)',
+        },
+        {
+          category: 'Static Analysis & Mapping',
+          technology: 'Python AST, Lexical Analysis, Git CLI',
+          versionOrDetail: 'Non-executing symbol discovery, dependency graphs, impact & drift checks',
+        },
+        {
+          category: 'Knowledge & Serialization',
+          technology: 'Deterministic Ranked Search, JSON, Markdown, SHA-256',
+          versionOrDetail: '187 verified entries, 405 source records, taxonomy & schema validation',
+        },
+        {
+          category: 'Integration & Recovery',
+          technology: 'Adaptive Profiles, Checkpoints, Read-Only MCP Prototype',
+          versionOrDetail: 'FAST/STANDARD/DEEP/RECOVERY profiles, compaction, 11-cat conflict detection',
+        },
+        {
+          category: 'Testing & Validation',
+          technology: 'Python unittest, Pytest, Static Scaffold Validator',
+          versionOrDetail: 'Multi-suite coverage: knowledge, numerical, flowmap, integration, recovery, packaging',
+        },
+      ],
+    },
+  },
+  {
+    id: 'minh-harness',
+    projectCode: 'VNPT-T2',
+    number: '04',
+    title: 'Minh Harness',
+    subtitle: 'Autonomous AI Agent Harness (VNPT AI Hackathon 2026)',
+    description:
+      'A Harbor-compatible AI Agent Harness developed and submitted for VNPT AI Hackathon 2026 (Track 2: The Builder), designed to execute autonomous tasks across structured data, spreadsheets, documents, web applications, and desktop environments with multi-model LLM orchestration, context efficiency, automated output verification, and ATIF-v1.8 trajectory recording.',
     role: 'AI Agent Harness Developer',
     category: 'AI Engineering · Harness Engineering · LLM Orchestration',
     year: '2026',
@@ -639,19 +857,19 @@ export const PROJECTS: ProjectItem[] = [
       'PyPDF',
       'Pillow',
     ],
-    href: 'https://github.com/dmins06/Agentix',
-    repoUrl: 'https://github.com/dmins06/Agentix',
+    href: 'https://github.com/dmins06/Minh-Harness',
+    repoUrl: 'https://github.com/dmins06/Minh-Harness',
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
-    visualType: 'agentix',
+    visualType: 'minh-harness',
     caseStudy: {
       slogan: 'Autonomous multimodal task execution with verifiable outputs and reproducible trajectories.',
-      repoBadge: 'dmins06/Agentix',
+      repoBadge: 'dmins06/Minh-Harness',
       verifiedSummary:
-        'Verified against dmins06/Agentix main branch: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), linux/amd64 read-only Dockerfile, 42 Pytest tests, and work/reports/examples_progress.md.',
+        'Verified against dmins06/Minh-Harness main branch: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), linux/amd64 read-only Dockerfile, 42 Pytest tests, and work/reports/examples_progress.md.',
       statusNote:
-        'Competition: VNPT AI Hackathon 2026 — Track 2: The Builder (Round 2 — Private Test, Submitted). Development benchmarks (6/6 example tasks Reward 1.000 via Docker verifier; 5/5 representative public tasks internally verified against instructions) are development checkpoints and not an official competition ranking or score. Verified repository history confirms this repository is a standalone Harbor 0.27.0 agent harness and does not embed the earlier Agentix Workflow, Knowledge, or FlowMap toolkit.',
+        'Competition: VNPT AI Hackathon 2026 — Track 2: The Builder (Round 2 — Private Test, Submitted). Development benchmarks (6/6 example tasks Reward 1.000 via Docker verifier; 5/5 representative public tasks internally verified against instructions) are development checkpoints and not an official competition ranking or score. Maintained independently from the Agentix (P07) agent-skills repository.',
       overview: [
-        'Agentix (P07) is a Harbor-compatible AI Agent Harness developed for VNPT AI Hackathon 2026 — Track 2: The Builder, engineered to execute autonomous enterprise tasks across structured data, spreadsheets, PDFs, handwritten images, internal web applications, and GUI desktop environments.',
+        'Minh Harness (VNPT-T2) is a Harbor-compatible AI Agent Harness developed for VNPT AI Hackathon 2026 — Track 2: The Builder, engineered to execute autonomous enterprise tasks across structured data, spreadsheets, PDFs, handwritten images, internal web applications, and GUI desktop environments.',
         'The system focuses on multi-model LLM orchestration, model routing, context compaction, strict tool execution, automated output verification, secret redaction, and reproducible ATIF-v1.8 agent evaluation inside resource-constrained containers.',
       ],
       problem: {
@@ -833,7 +1051,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'resuvo',
     projectCode: 'P04',
-    number: '04',
+    number: '05',
     title: 'Resuvo',
     subtitle: 'AI-Powered ATS Resume Evaluation & Optimization Platform',
     description:
@@ -1145,7 +1363,7 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     index: '08',
     title: 'AI Agent & Harness Engineering',
     description:
-      'Designing Harbor-compatible autonomous agent harnesses with multi-model LLM routing, context compaction, multimodal tool adapters, automated output verification, and ATIF trajectory evaluation.',
+      'Designing reusable AI agent skills, budgeted context engines, and Harbor-compatible autonomous agent harnesses with multi-model LLM routing, multimodal tool adapters, automated output verification, and ATIF trajectory evaluation.',
     skills: [
       'AI Agent Architecture',
       'Harness Engineering',
@@ -1206,10 +1424,24 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     ],
   },
   {
-    id: 'agentix-harness',
+    id: 'agentix-skills-framework',
+    period: '2026 — RELEASE CANDIDATE',
+    title: 'Solo Developer — AI Agent Skills & Engineering Framework',
+    institution: 'Agentix (P07)',
+    location: 'Ho Chi Minh City, Vietnam',
+    description:
+      'Architected and built Agentix (v1.0.0-rc.1), a local-first Python framework equipping AI coding agents with reusable skills, budgeted technical knowledge retrieval, Git-aware Python AST project mapping, and session context recovery.',
+    highlights: [
+      'Created 3 core skills: diminn-workflow (11-stage lifecycle), agentix-knowledge (187 verified entries / 405 sources), and agentix-flowmap (Python AST & drift)',
+      'Implemented Integration Engine (FAST/STANDARD/DEEP/RECOVERY profiles), pure-stdlib Context Recovery checkpoints, and manifest-tracked cross-agent installer (install.py)',
+      'Ran 24/24 exploratory paired trials (-22.84% mean tokens vs baseline; Holm-adjusted p = 0.375, held-out evaluation in progress)',
+    ],
+  },
+  {
+    id: 'minh-harness-hackathon',
     period: '2026 — SUBMITTED',
     title: 'AI Agent Harness Development',
-    institution: 'Agentix (P07) · VNPT AI Hackathon 2026',
+    institution: 'Minh Harness (VNPT-T2) · VNPT AI Hackathon 2026',
     location: 'Ho Chi Minh City, Vietnam',
     description:
       'Developed and submitted a Harbor 0.27.0 compatible AI Agent Harness for VNPT AI Hackathon 2026 (Track 2 — The Builder) executing autonomous tasks across files, spreadsheets, PDFs, images, internal web apps, X11, and Desktop API environments.',
@@ -1301,15 +1533,15 @@ export const COMPETITIONS: CompetitionItem[] = [
     organizer: 'VNPT AI',
     track: 'Track 2 — The Builder',
     stage: 'Round 2 — Private Test',
-    projectName: 'Agentix (P07)',
-    projectId: 'agentix',
+    projectName: 'Minh Harness (VNPT-T2)',
+    projectId: 'minh-harness',
     category: 'AI Agent & Harness Engineering',
     year: '2026',
     role: 'Participant',
     status: 'submitted',
     statusLabel: 'Submitted',
     description:
-      'Developed and submitted an autonomous AI Agent Harness for VNPT AI Hackathon 2026, focusing on LLM orchestration, multimodal task execution, context efficiency, automated verification, and containerized execution.',
+      'Developed and submitted Minh Harness — an autonomous AI Agent Harness for VNPT AI Hackathon 2026, focusing on LLM orchestration, multimodal task execution, context efficiency, automated verification, and containerized execution.',
     technologies: [
       'AI Agent Architecture',
       'Harness Engineering',

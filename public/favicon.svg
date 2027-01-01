@@ -1,14 +1,30 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <rect width="64" height="64" fill="#111111" />
-  <rect x="2.5" y="2.5" width="59" height="59" fill="none" stroke="#FAFAF8" stroke-width="1.5" />
-  <text
-    x="32"
-    y="37"
-    font-family="'IBM Plex Mono', 'Courier New', monospace"
-    font-weight="700"
-    font-size="13.5"
-    letter-spacing="-0.5"
-    fill="#FAFAF8"
-    text-anchor="middle"
-  >DIMINN.</text>
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#821f2d" />
+      <stop offset="48%" stop-color="#5d0d1d" />
+      <stop offset="100%" stop-color="#350610" />
+    </linearGradient>
+    <linearGradient id="frame" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f8ece4" stop-opacity="0.72" />
+      <stop offset="100%" stop-color="#e3a88a" stop-opacity="0.34" />
+    </linearGradient>
+  </defs>
+
+  <!-- Deep burgundy studio tile -->
+  <rect x="2" y="2" width="60" height="60" rx="13" fill="url(#bg)" />
+  <rect x="5.5" y="5.5" width="53" height="53" rx="9.5" fill="none" stroke="url(#frame)" stroke-width="1.4" />
+
+  <!-- Subtle editorial studio punch hole accent (top-right) -->
+  <circle cx="51" cy="13" r="2.2" fill="#e3a88a" fill-opacity="0.85" />
+
+  <!-- Bold geometric 'D' monogram (legible at 16x16 through 180x180) -->
+  <path
+    d="M15.5 17.5 H29.5 C39.8 17.5 45.5 23.2 45.5 32 C45.5 40.8 39.8 46.5 29.5 46.5 H15.5 Z M23.8 24.4 V39.6 H29.1 C34.5 39.6 37.1 36.8 37.1 32 C37.1 27.2 34.5 24.4 29.1 24.4 Z"
+    fill="#fdf6f0"
+    fill-rule="evenodd"
+  />
+
+  <!-- Signature warm champagne period (DIMINN.) -->
+  <rect x="46.5" y="38.5" width="7.5" height="8" rx="1.6" fill="#e3a88a" />
 </svg>

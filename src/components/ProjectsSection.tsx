@@ -187,7 +187,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         viewBox="0 0 680 440"
         className="w-full h-auto block"
         role="img"
-        aria-label="Agentix Harbor 0.27.0 autonomous AI Agent Harness conceptual architecture diagram"
+        aria-label="Agentix local-first AI Agent skills and engineering framework diagram"
       >
         <defs>
           <pattern id="agentixGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -199,7 +199,118 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
         <rect x="16" y="16" width="648" height="36" fill="#111111" />
         <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
-          AGENTIX (P07) — AUTONOMOUS AI AGENT HARNESS (CONCEPTUAL)
+          AGENTIX (P07) — AI AGENT SKILLS &amp; ENGINEERING FRAMEWORK
+        </text>
+        <text x="648" y="38" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#E5E5E5">
+          PYTHON 3.10+ · LOCAL-FIRST
+        </text>
+        <g transform="translate(32, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            3 CORE SKILLS
+          </text>
+          {[
+            { label: 'DIMINN-WORKFLOW', sub: '11-Stage Dev Lifecycle' },
+            { label: 'AGENTIX-KNOWLEDGE', sub: '187 Entries · 405 Sources' },
+            { label: 'AGENTIX-FLOWMAP', sub: 'Git + Python AST Impact' },
+          ].map((item, idx) => (
+            <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
+              <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+              <text x="12" y="28" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+                {item.label}
+              </text>
+              <text x="12" y="48" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+                {item.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+        <g transform="translate(248, 76)">
+          <rect x="0" y="0" width="184" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="184" height="28" fill="#111111" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            ENGINES
+          </text>
+          <rect x="16" y="48" width="152" height="124" fill="#111111" />
+          <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+            INTEGRATION
+          </text>
+          <text x="28" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • FAST / STANDARD
+          </text>
+          <text x="28" y="116" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • DEEP / RECOVERY
+          </text>
+          <text x="28" y="134" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Context Budgets
+          </text>
+          <text x="28" y="152" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • MCP Prototype
+          </text>
+          <rect x="16" y="190" width="152" height="114" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="28" y="218" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            RECOVERY
+          </text>
+          <text x="28" y="240" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Local Checkpoints
+          </text>
+          <text x="28" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            11-Cat Conflicts
+          </text>
+          <text x="28" y="276" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Portable Handoffs
+          </text>
+        </g>
+        <g transform="translate(468, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            BENCHMARK
+          </text>
+          {[
+            { label: '-22.84% TOKENS', sub: 'Exploratory vs Baseline' },
+            { label: '24 / 24 TRIALS', sub: 'Paired Pilot Success' },
+            { label: '4 AGENT ADAPTERS', sub: 'Antigravity·Codex·Claude' },
+          ].map((item, idx) => (
+            <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
+              <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+              <text x="12" y="28" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+                {item.label}
+              </text>
+              <text x="12" y="48" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+                {item.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+        <line x1="212" y1="160" x2="248" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="260" x2="248" y2="260" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="160" x2="468" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="260" x2="468" y2="260" stroke="#111111" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (project.visualType === 'minh-harness') {
+    return (
+      <svg
+        viewBox="0 0 680 440"
+        className="w-full h-auto block"
+        role="img"
+        aria-label="Minh Harness Harbor 0.27.0 autonomous AI Agent Harness conceptual architecture diagram"
+      >
+        <defs>
+          <pattern id="harnessGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
+          </pattern>
+        </defs>
+        <rect width="680" height="440" fill="#FAFAF8" />
+        <rect width="680" height="440" fill="url(#harnessGrid)" />
+        <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
+        <rect x="16" y="16" width="648" height="36" fill="#111111" />
+        <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
+          MINH HARNESS (VNPT-T2) — AUTONOMOUS AI AGENT HARNESS (CONCEPTUAL)
         </text>
         <text x="648" y="38" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#E5E5E5">
           HARBOR 0.27.0 · DOCKER
@@ -690,12 +801,16 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
       ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
       : project.status === 'submitted'
       ? 'border-[#821f2d]/60 text-[#6b0d21]'
+      : project.status === 'release-candidate'
+      ? 'border-sky-700/50 text-sky-800 dark:border-sky-400/50 dark:text-sky-300'
       : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
   const statusDotClass =
     project.status === 'completed'
       ? 'bg-emerald-500'
       : project.status === 'submitted'
       ? 'bg-[#821f2d]'
+      : project.status === 'release-candidate'
+      ? 'bg-sky-600'
       : 'bg-amber-500 animate-pulse';
 
   return (

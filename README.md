@@ -1,13 +1,14 @@
 # Diminn — Portfolio
 
-Portfolio tương tác song ngữ Việt/Anh của **Lê Hoàng Duy Minh**, giới thiệu định hướng nghề nghiệp **Data Engineer** (chính), **Data Scientist** & **AI Engineer** (bổ trợ), 4 dự án tiêu biểu, hồ sơ năng lực, 8 nhóm kỹ năng kỹ thuật, chứng chỉ, cuộc thi & hackathon và thông tin liên hệ.
+Portfolio tương tác song ngữ Việt/Anh của **Lê Hoàng Duy Minh**, giới thiệu định hướng nghề nghiệp **Data Engineer** (chính), **Data Scientist** & **AI Engineer** (bổ trợ), 5 dự án tiêu biểu, hồ sơ năng lực, 8 nhóm kỹ năng kỹ thuật, chứng chỉ, cuộc thi & hackathon và thông tin liên hệ.
 
-## Dự án tiêu biểu (04)
+## Dự án tiêu biểu (05)
 
 1. **PetroTwin (`P01`)** — *Data Engineering & Time-Series Forecasting (V2)*: Pipeline hợp nhất Bronze–Silver–Gold từ 8 nguồn dữ liệu (COMECO, Brent & WTI Spot, USD/VND, và thuế xăng dầu lịch sử VAT/TTĐB/BVMT/Nhập khẩu), 11 migration TiDB Cloud / MySQL, kiến trúc dự báo thuần SARIMAX kết hợp Động cơ Chính sách Thuế theo luật, chuyển giao cold-start cho E10 RON95 và đối soát giá thực tế tự động.
 2. **Drone Analytics (`P05`)** — *Data Engineering & Research (In Development)*: Pipeline ETL Python 3 tập dữ liệu (`applications`, `performance`, `market`) truy vết nguồn gốc, chuẩn hóa đơn vị và kiểm định lược đồ Pandera với CI Python 3.11 & 3.12.
-3. **Agentix (`P07`)** — *AI Agent & Harness Engineering (Submitted — VNPT AI Hackathon 2026, Track 2: The Builder)*: AI Agent Harness tương thích Harbor `0.27.0` thực thi tự chủ đa phương thức (file, XLSX, PDF, ảnh, Web ERP nội bộ, X11, Desktop API) với điều phối đa mô hình (`v-swift` → `v-pro`), giới hạn 20 RPM / 200K TPM, `OutputVerifier`, ghi quỹ đạo `ATIF-v1.8`, `SecretRedactor` và đóng gói Docker `uid 65534` read-only.
-4. **Resuvo (`P04`)** — *Full-stack Development & AI Integration (Completed)*: Nền tảng đánh giá & tối ưu CV chuẩn ATS với React 19 + FastAPI modular monolith, 5 cấp bậc chấm điểm thích ứng, chuẩn hóa kỹ năng ESCO, gợi ý Gemini ẩn danh PII và CI 5 cổng kiểm định.
+3. **Agentix (`P07`)** — *AI Agent Skills & Engineering Framework (`v1.0.0-rc.1`, Release Candidate)*: Framework kỹ thuật chạy cục bộ (`dmins06/Agentix`) gồm 3 kỹ năng lõi cho AI coding agent (`diminn-workflow`, `agentix-knowledge` với 187 mục kiến thức / 405 nguồn, `agentix-flowmap` phân tích Python AST & lệch kiến trúc), Integration Engine (`FAST`/`STANDARD`/`DEEP`/`RECOVERY`), Context Recovery checkpoints và trình cài đặt theo vết manifest cho 4 nền tảng agent.
+4. **Minh Harness (`VNPT-T2`)** — *Autonomous AI Agent Harness (Submitted — VNPT AI Hackathon 2026, Track 2: The Builder)*: AI Agent Harness tương thích Harbor `0.27.0` (`dmins06/Minh-Harness`) thực thi tự chủ đa phương thức (file, XLSX, PDF, ảnh, Web ERP nội bộ, X11, Desktop API) với điều phối đa mô hình (`v-swift` → `v-pro`), giới hạn 20 RPM / 200K TPM, `OutputVerifier`, ghi quỹ đạo `ATIF-v1.8`, `SecretRedactor` và đóng gói Docker `uid 65534` read-only.
+5. **Resuvo (`P04`)** — *Full-stack Development & AI Integration (Completed)*: Nền tảng đánh giá & tối ưu CV chuẩn ATS với React 19 + FastAPI modular monolith, 5 cấp bậc chấm điểm thích ứng, chuẩn hóa kỹ năng ESCO, gợi ý Gemini ẩn danh PII và CI 5 cổng kiểm định.
 
 ## Chạy dự án
 
@@ -31,20 +32,20 @@ Vite hiển thị địa chỉ local trong terminal. Dùng bản production đ�
 
 - React 18, TypeScript, Vite 6.
 - Tailwind CSS; Web Animations API và CSS cho scene chính; Framer Motion cho drawer/modal.
-- `src/components/ValmonteStage.tsx`: điều phối hero, laptop, chuyển đổi linh hoạt 4 dự án (không phụ thuộc cứng số lượng 3 dự án), wheel/touch/bàn phím và resize.
-- `src/components/LaptopProjectScreen.tsx`: màn hình dự án đang được xem (PetroTwin V2, Drone Analytics, Agentix conceptual architecture view, Resuvo).
-- `src/components/StudioDrawer.tsx`: hồ sơ, 8 nhóm kỹ năng (ưu tiên Data Engineering + nhóm `08 / AI Agent & Harness Engineering`), chứng chỉ & GitHub, cuộc thi & hackathon (liên kết trực tiếp sang case study dự án), liên hệ & CV.
-- `src/components/CompetitionCard.tsx`: thẻ cuộc thi/hackathon tái sử dụng hỗ trợ `track`, `stage`, `project`, benchmark phát triển và nút **View Project / Xem dự án** mở case study tương ứng.
+- `src/components/ValmonteStage.tsx`: điều phối hero, laptop, chuyển đổi linh hoạt theo số lượng dự án (`01/05` → `05/05`), wheel/touch/bàn phím và resize.
+- `src/components/LaptopProjectScreen.tsx`: màn hình dự án đang được xem (PetroTwin V2, Drone Analytics, Agentix 3-skill framework, Minh Harness Harbor 0.27.0, Resuvo).
+- `src/components/StudioDrawer.tsx`: hồ sơ, 8 nhóm kỹ năng (ưu tiên Data Engineering + nhóm `08 / AI Agent & Harness Engineering`), chứng chỉ & GitHub, cuộc thi & hackathon (liên kết trực tiếp sang case study Minh Harness), liên hệ & CV.
+- `src/components/CompetitionCard.tsx`: thẻ cuộc thi/hackathon tái sử dụng hỗ trợ `track`, `stage`, `project`, benchmark phát triển và nút **View Project / Xem dự án** mở case study **Minh Harness (`VNPT-T2`)**.
 - `src/components/ProjectCaseStudyModal.tsx`: nội dung chi tiết dự án kèm sơ đồ kiến trúc SVG riêng cho từng dự án, khối benchmark phân loại rõ phạm vi kiểm định và ghi chú thử nghiệm lịch sử.
 - `src/components/DeferredOverlay.tsx`: trạng thái tải/lỗi khi mở nội dung được tải riêng.
-- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung song ngữ Anh/Việt đồng bộ (hồ sơ, 4 dự án, 8 nhóm kỹ năng, kinh nghiệm, chứng chỉ, cuộc thi).
+- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung song ngữ Anh/Việt đồng bộ (hồ sơ, 5 dự án, 8 nhóm kỹ năng, 5 mốc kinh nghiệm dự án, chứng chỉ, cuộc thi).
 - `src/i18n/`: ngôn ngữ và nhãn giao diện.
 - `src/index.css`: bố cục desktop/mobile và hiệu ứng.
-- `public/`: ảnh hero, video laptop, avatar, favicon và CV (`Le_Hoang_Duy_Minh_CV.pdf`).
+- `public/`: ảnh hero, video laptop, avatar, bộ favicon burgundy studio (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) và CV (`Le_Hoang_Duy_Minh_CV.pdf`).
 
 ## Điều khiển
 
-- Cuộn xuống hoặc vuốt lên: vào laptop/chuyển sang dự án tiếp theo (`01/04` → `04/04` rồi quay vòng).
+- Cuộn xuống hoặc vuốt lên: vào laptop/chuyển sang dự án tiếp theo (`01/05` → `05/05` rồi quay vòng).
 - Cuộn lên hoặc vuốt xuống: về dự án trước; từ dự án đầu tiên sẽ trở về hero.
 - Trong cảnh laptop, vuốt ngang cũng chuyển dự án.
 - `ArrowDown`, `PageDown`, `Space`: tiến; `ArrowUp`, `PageUp`: lùi.
@@ -94,10 +95,10 @@ p95 là khoảng cách mà 95% mẫu khung hình không vượt quá. Kết qu�
 
 1. Chạy `npx tsc --noEmit && npm run build`; mở `npm run preview`.
 2. Kiểm tra desktop (`1440×900`) và mobile (`390×844`).
-3. Đi hero → `01/04` (PetroTwin V2) → `02/04` (Drone Analytics) → `03/04` (Agentix) → `04/04` (Resuvo) → vòng về `01/04` → quay lại hero; kiểm tra chuyển tới/lui, bàn phím và vuốt mobile.
-4. Mở `Profile & Stack` → kiểm tra About Me, 4 mốc dự án trong timeline, nhóm kỹ năng `01` (featured) tới `08 / AI Agent & Harness Engineering`, và tab `04 / Competitions & Hackathons` → nhấn **View Project** mở thẳng case study Agentix (`P07`).
-5. Đổi ngôn ngữ VI/EN (`dự án (04)` / `portfolio`), kiểm tra case study PetroTwin V2 (benchmark khóa 2026 và mục thử nghiệm lịch sử V1 tách biệt) và Agentix (phân biệt rõ bài mẫu verifier, bài public tự kiểm và trạng thái nộp bài Vòng 2).
-6. Kiểm tra tải xuống CV (`/Le_Hoang_Duy_Minh_CV.pdf`) từ cả tab Profile lẫn Contact drawer.
+3. Đi hero → `01/05` (PetroTwin V2) → `02/05` (Drone Analytics) → `03/05` (Agentix) → `04/05` (Minh Harness) → `05/05` (Resuvo) → vòng về `01/05` → quay lại hero; kiểm tra chuyển tới/lui, bàn phím và vuốt mobile.
+4. Mở `Profile & Stack` → kiểm tra About Me, 5 mốc dự án trong timeline, nhóm kỹ năng `01` (featured) tới `08 / AI Agent & Harness Engineering`, và tab `04 / Competitions & Hackathons` → nhấn **View Project** mở thẳng case study **Minh Harness (`VNPT-T2`)**.
+5. Đổi ngôn ngữ VI/EN (`dự án (05)` / `portfolio`), kiểm tra case study PetroTwin V2, Agentix (`P07`, ghi rõ benchmark thăm dò chưa đạt ý nghĩa thống kê) và Minh Harness (`VNPT-T2`, phân biệt rõ bài mẫu verifier, bài public tự kiểm và trạng thái nộp bài Vòng 2).
+6. Kiểm tra favicon burgundy mới (`/favicon.svg?v=2`, `/favicon.png?v=2`) và tải xuống CV mới (`/Le_Hoang_Duy_Minh_CV.pdf`) từ cả tab Profile lẫn Contact drawer.
 
 ## Nội dung và triển khai
 
