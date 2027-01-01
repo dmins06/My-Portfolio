@@ -16,7 +16,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         viewBox="0 0 680 440"
         className="w-full h-auto block"
         role="img"
-        aria-label="PetroTwin automated fuel market data engineering and forecasting system diagram"
+        aria-label="PetroTwin V2 unified Bronze-Silver-Gold data pipeline and SARIMAX forecasting system diagram"
       >
         <defs>
           <pattern id="petroGrid" width="24" height="24" patternUnits="userSpaceOnUse">
@@ -32,7 +32,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         {/* Header Bar */}
         <rect x="16" y="16" width="648" height="36" fill="#111111" />
         <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
-          PETROTWIN (P01) — AUTOMATED DATA PIPELINE &amp; FORECASTING
+          PETROTWIN V2 (P01) — UNIFIED ETL &amp; SARIMAX FORECASTING
         </text>
         <text
           x="648"
@@ -45,20 +45,20 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
           TIDB · FASTAPI · NEXT.JS
         </text>
 
-        {/* Left Panel: Event-Driven Data Pipeline */}
+        {/* Left Panel: Unified Bronze-Silver-Gold Pipeline */}
         <g transform="translate(32, 72)">
           <rect x="0" y="0" width="204" height="332" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            EVENT-DRIVEN ETL
+            BRONZE–SILVER–GOLD
           </text>
           <line x1="0" y1="34" x2="204" y2="34" stroke="#E5E5E5" strokeWidth="1" />
 
           {[
             { step: '01', name: 'CHANGE DETECTOR', sub: '30m Cron Fingerprint' },
-            { step: '02', name: 'MARKET COLLECTORS', sub: 'COMECO · Brent · FX' },
-            { step: '03', name: 'CLEAN & QUARANTINE', sub: 'quality_report + CSV' },
-            { step: '04', name: 'TIDB CLOUD / MYSQL', sub: '7 SQL Migrations' },
-            { step: '05', name: 'MLOPS & TERMINAL', sub: 'SARIMAX · XGBoost · XAI' },
+            { step: '02', name: '8 MARKET & TAX FEEDS', sub: 'COMECO·Brent·WTI·FX·Tax' },
+            { step: '03', name: 'PIT ALIGN & QUARANTINE', sub: 'available_at <= cutoff' },
+            { step: '04', name: 'TIDB CLOUD / MYSQL', sub: '11 SQL Migrations' },
+            { step: '05', name: 'SARIMAX V2 + TAX', sub: 'Rule Tax · E10 Transfer' },
           ].map((st, idx) => (
             <g key={st.step} transform={`translate(14, ${50 + idx * 54})`}>
               <rect
@@ -97,7 +97,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
         <g transform="translate(252, 72)">
           <rect x="0" y="0" width="396" height="224" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <text x="16" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
-            FUEL MARKET SERIES &amp; BOG SCENARIOS
+            SARIMAX V2 SERIES &amp; TAX POLICY DELTA
           </text>
           <line x1="0" y1="34" x2="396" y2="34" stroke="#E5E5E5" strokeWidth="1" />
 
@@ -160,7 +160,7 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
             AUTOMATION &amp; DB
           </text>
           <text x="14" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            GitHub Actions Dispatch
+            GitHub Actions · 11 SQL
           </text>
           <text x="14" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
             MySQL / TiDB Cloud
@@ -168,15 +168,126 @@ const ProjectVisual: React.FC<{ project: ProjectItem }> = ({ project }) => {
 
           <rect x="205" y="0" width="191" height="92" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
           <text x="219" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fontWeight="700" fill="#111111">
-            MODEL PACKAGE M4
+            V2 SARIMAX ENGINE
           </text>
           <text x="219" y="46" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            SARIMAX + XGBoost
+            MAE 1,241.74 (-5.5%)
           </text>
           <text x="219" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            BOG + TreeSHAP XAI
+            Tax Policy + E10 Transfer
           </text>
         </g>
+      </svg>
+    );
+  }
+
+  if (project.visualType === 'agentix') {
+    return (
+      <svg
+        viewBox="0 0 680 440"
+        className="w-full h-auto block"
+        role="img"
+        aria-label="Agentix Harbor 0.27.0 autonomous AI Agent Harness conceptual architecture diagram"
+      >
+        <defs>
+          <pattern id="agentixGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+            <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#E5E5E5" strokeWidth="0.8" />
+          </pattern>
+        </defs>
+        <rect width="680" height="440" fill="#FAFAF8" />
+        <rect width="680" height="440" fill="url(#agentixGrid)" />
+        <rect x="16" y="16" width="648" height="408" fill="none" stroke="#111111" strokeWidth="1.2" />
+        <rect x="16" y="16" width="648" height="36" fill="#111111" />
+        <text x="32" y="38" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="600" fill="#FAFAF8">
+          AGENTIX (P07) — AUTONOMOUS AI AGENT HARNESS (CONCEPTUAL)
+        </text>
+        <text x="648" y="38" textAnchor="end" fontFamily="IBM Plex Mono, monospace" fontSize="10" fill="#E5E5E5">
+          HARBOR 0.27.0 · DOCKER
+        </text>
+        <g transform="translate(32, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            ORCHESTRATION
+          </text>
+          {[
+            { label: 'MINH AGENT', sub: 'Harbor BaseAgent · 40 Steps' },
+            { label: 'VNPT GATEWAY', sub: 'v-swift → v-pro · 20 RPM' },
+            { label: 'CONTEXT GUARD', sub: 'Compaction · 520s Budget' },
+          ].map((item, idx) => (
+            <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
+              <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+              <text x="12" y="28" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+                {item.label}
+              </text>
+              <text x="12" y="48" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+                {item.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+        <g transform="translate(248, 76)">
+          <rect x="0" y="0" width="184" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="184" height="28" fill="#111111" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+            TOOL ADAPTERS
+          </text>
+          <rect x="16" y="48" width="152" height="124" fill="#111111" />
+          <text x="28" y="76" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
+            MULTIMODAL EXEC
+          </text>
+          <text x="28" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • XLSX / PDF / Image
+          </text>
+          <text x="28" y="116" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Internal Web ERP
+          </text>
+          <text x="28" y="134" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • X11 (:99) UTF-8 GUI
+          </text>
+          <text x="28" y="152" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            • Desktop API 3-Domain
+          </text>
+          <rect x="16" y="190" width="152" height="114" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="28" y="218" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            VERIFIER &amp; ATIF
+          </text>
+          <text x="28" y="240" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            OutputVerifier Gate
+          </text>
+          <text x="28" y="258" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            ATIF-v1.8 + Redactor
+          </text>
+          <text x="28" y="276" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            Docker UID 65534 RO
+          </text>
+        </g>
+        <g transform="translate(468, 76)">
+          <rect x="0" y="0" width="180" height="324" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+          <rect x="0" y="0" width="180" height="28" fill="#E5E5E5" stroke="#111111" strokeWidth="1" />
+          <text x="12" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            DEV BENCHMARKS
+          </text>
+          {[
+            { label: 'EXAMPLES: 6 / 6', sub: 'Reward 1.000 (Verifier)' },
+            { label: 'PUBLIC: 5 / 5', sub: 'Internally Verified' },
+            { label: 'ROUND 2 PRIVATE', sub: 'Submitted · Pending' },
+          ].map((item, idx) => (
+            <g key={item.label} transform={`translate(16, ${52 + idx * 88})`}>
+              <rect x="0" y="0" width="148" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
+              <text x="12" y="28" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+                {item.label}
+              </text>
+              <text x="12" y="48" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+                {item.sub}
+              </text>
+            </g>
+          ))}
+        </g>
+        <line x1="212" y1="160" x2="248" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="212" y1="260" x2="248" y2="260" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="160" x2="468" y2="160" stroke="#111111" strokeWidth="1.5" />
+        <line x1="432" y1="260" x2="468" y2="260" stroke="#111111" strokeWidth="1.5" />
       </svg>
     );
   }
@@ -574,11 +685,18 @@ const ProjectRow: React.FC<ProjectRowProps> = ({
     setTilt({ rotateX: 0, rotateY: 0 });
   };
 
-  const isCompleted = project.status === 'completed';
-  const statusPillClass = isCompleted
-    ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
-    : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
-  const statusDotClass = isCompleted ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
+  const statusPillClass =
+    project.status === 'completed'
+      ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
+      : project.status === 'submitted'
+      ? 'border-[#821f2d]/60 text-[#6b0d21]'
+      : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
+  const statusDotClass =
+    project.status === 'completed'
+      ? 'bg-emerald-500'
+      : project.status === 'submitted'
+      ? 'bg-[#821f2d]'
+      : 'bg-amber-500 animate-pulse';
 
   return (
     <article

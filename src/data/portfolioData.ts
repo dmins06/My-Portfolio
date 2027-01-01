@@ -9,6 +9,14 @@ export interface CaseStudyTechStackRow {
   versionOrDetail: string;
 }
 
+export interface ProjectBenchmarkEntry {
+  group: string;
+  label: string;
+  metric: string;
+  qualification: string;
+  tone: 'verified' | 'internal' | 'pending';
+}
+
 export interface ProjectCaseStudy {
   slogan: string;
   repoBadge: string;
@@ -34,6 +42,8 @@ export interface ProjectCaseStudy {
       role: string;
     }[];
   };
+  benchmarks?: ProjectBenchmarkEntry[];
+  historicalNote?: string;
   responsibilities: string[];
   contributions: string[];
   engineeringHighlights: {
@@ -53,7 +63,7 @@ export interface ProjectItem {
   role: string;
   category: string;
   year: string;
-  status: 'completed' | 'in-development';
+  status: 'completed' | 'in-development' | 'submitted';
   statusBadge: string;
   featured?: boolean;
   focus: string[];
@@ -62,7 +72,7 @@ export interface ProjectItem {
   repoUrl: string;
   liveUrl?: string;
   portfolioUrl?: string;
-  visualType: 'petrotwin' | 'drone-analytics' | 'resuvo';
+  visualType: 'petrotwin' | 'drone-analytics' | 'agentix' | 'resuvo';
   caseStudy: ProjectCaseStudy;
 }
 
@@ -80,7 +90,8 @@ export interface SkillCategory {
     | 'automation'
     | 'ml'
     | 'fullstack'
-    | 'leadership';
+    | 'leadership'
+    | 'agent';
 }
 
 export interface TimelineEntry {
@@ -105,7 +116,7 @@ export interface CertificateItem {
   href: string;
 }
 
-export type CompetitionStatus = 'in-progress' | 'completed' | 'upcoming';
+export type CompetitionStatus = 'in-progress' | 'submitted' | 'completed' | 'upcoming';
 
 export interface CompetitionBenchmark {
   label: string;
@@ -118,6 +129,9 @@ export interface CompetitionItem {
   name: string;
   organizer: string;
   track?: string;
+  stage?: string;
+  projectName?: string;
+  projectId?: string;
   category?: string;
   year: string;
   role: string;
@@ -136,14 +150,14 @@ export const PERSONAL_INFO = {
   fullName: 'Le Hoang Duy Minh',
   primaryTitle: 'Aspiring Data Engineer',
   rotatingTitles: ['Data Engineer', 'Data Scientist', 'AI Engineer'] as const,
-  role: 'Data Engineering | Artificial Intelligence | Full-stack Development',
+  role: 'Data Engineering | Data Science | AI Engineering',
   headline: 'Building Reliable Data Pipelines & Intelligent Systems.',
   introduction:
     'Building reliable data pipelines, automated workflows, and intelligent applications.',
   aboutParagraphs: [
     'I am a third-year Data Science and Artificial Intelligence student at the University of Transport Ho Chi Minh City (UTH), with a primary career focus on Data Engineering.',
-    'Through leading collaborative projects such as PetroTwin (P01), Drone Analytics (P05), and Resuvo (P04), I have gained hands-on experience designing automated ETL pipelines, schema validation and quarantine gates, relational database schemas, GitHub Actions data workflows, and full-stack AI applications.',
-    'My goal is to build dependable, reproducible data systems and automated workflows that support analytics, forecasting, and AI-enabled products.',
+    'Through leading collaborative projects and developing AI-powered systems, I have gained hands-on experience in automated data pipelines, relational databases, time-series forecasting, software engineering, and AI Agent Harness development.',
+    'My goal is to build reliable, scalable, and reproducible data and AI systems that transform complex requirements into practical engineering solutions.',
   ],
   location: 'Ho Chi Minh City, Vietnam',
   university: 'University of Transport Ho Chi Minh City (UTH)',
@@ -166,22 +180,22 @@ export const PROJECTS: ProjectItem[] = [
     projectCode: 'P01',
     number: '01',
     title: 'PetroTwin',
-    subtitle: 'Automated Fuel Market Data Engineering & Forecasting Platform',
+    subtitle: 'Automated Fuel Market Data Engineering & Time-Series Forecasting Platform',
     description:
-      'Flagship end-to-end data engineering and forecasting platform integrating automated market collectors (COMECO retail fuel, Brent crude, USD/VND FX), content-fingerprint change detection, Pandera-free strict schema/quarantine validation gates, MySQL / TiDB Cloud persistence, and versioned SARIMAX + XGBoost forecasting.',
+      'Flagship end-to-end data engineering and forecasting platform (V2) uniting an 8-source Bronze–Silver–Gold pipeline (COMECO retail fuel, EIA/FRED Brent & WTI crude, SBV USD/VND FX, and statutory fuel taxes), 11 TiDB Cloud / MySQL migrations, a SARIMAX-only engine with a deterministic Rule-Based Tax Policy Engine, E10 RON95 cold-start transfer, and automated actual-price reconciliation.',
     role: 'Team Leader | Data Engineering Lead',
-    category: 'Data Engineering · Data Automation',
+    category: 'Data Engineering · Time-Series Forecasting',
     year: '2026',
     status: 'completed',
     statusBadge: 'COMPLETED',
     featured: true,
     focus: [
-      'Event-Driven Data Ingestion & Collectors',
-      'Data Cleaning, Normalization & Quarantine Gates',
-      'MySQL / TiDB Cloud Schema & Migrations',
-      'GitHub Actions Scheduled & Dispatch Automation',
-      'SARIMAX, XGBoost, BOG & SHAP Forecasting',
-      'Forecast Monitoring & Actuals Reconciliation',
+      'Unified Bronze–Silver–Gold Pipeline (8 Sources)',
+      'Brent & WTI Spot Crude + USD/VND FX Ingestion',
+      'Historical Fuel Taxes (VAT, Excise, EPT, Import Duty)',
+      'SARIMAX V2 + Rule-Based Tax Policy Engine',
+      'E10 RON95 Cold-Start Transfer Methodology',
+      'Forecast Monitoring & Actual-Price Reconciliation',
     ],
     technologies: [
       'Python',
@@ -189,12 +203,12 @@ export const PROJECTS: ProjectItem[] = [
       'MySQL',
       'TiDB Cloud',
       'SQLAlchemy',
+      'Statsmodels (SARIMAX)',
+      'Scikit-learn',
       'FastAPI',
       'Next.js',
       'TypeScript',
       'GitHub Actions',
-      'SARIMAX',
-      'XGBoost',
       'Pytest',
     ],
     href: 'https://github.com/dmins06/PetroTwin-',
@@ -203,167 +217,195 @@ export const PROJECTS: ProjectItem[] = [
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
     visualType: 'petrotwin',
     caseStudy: {
-      slogan: 'Automated fuel market ingestion, validation, and transparent forecasting.',
+      slogan: 'Unified fuel market data engineering, deterministic tax rules, and SARIMAX forecasting.',
       repoBadge: 'dmins06/PetroTwin-',
       verifiedSummary:
-        'Verified against the dmins06/PetroTwin- main branch: 103 commits by dmins06 alongside 4 collaborators and github-actions[bot], active scheduled & repository_dispatch data workflows, 7 MySQL migration scripts, FastAPI backend, and Next.js 15 Market Terminal.',
+        'Verified against the latest dmins06/PetroTwin main branch: 174 commits by dmins06 alongside 4 collaborators and github-actions[bot], Unified Bronze–Silver–Gold pipeline (dataset_id d15f0bcb467f88f56f75), 11 TiDB Cloud / MySQL migrations (001–011), SARIMAX-only V2 architecture with Rule-Based Tax Policy Engine, 11 executed Jupyter research notebooks, FastAPI backend, and Next.js 15 dashboard.',
       statusNote:
-        'Core platform and automated data update pipelines on main are completed and passing (petrotwin-detect.yml & petrotwin-update.yml). Separate branch-guarded workflow collector-live-check.yml (scoped to feature/comeco-collector) has a historical failure on 2026-11-16 and an optional secondary repo PetroTwin-Automation-Test is not publicly accessible (404).',
+        'PetroTwin V2 core pipelines, SARIMAX-only candidate package (petrotwin-v2-sarimax-candidate), and event-driven GitHub Actions workflows (petrotwin-detect.yml, petrotwin-update.yml, ci-regression.yml) are verified on main. Documented limitations: 10 quarterly IMPORT_DUTY:weighted_average_actual records remain NULL/unverified (never substituted with MFN), and the E10 RON95 cold-start transfer package remains provisional until >=60 post-2025 training cycles pass the standalone gate.',
       overview: [
-        'PetroTwin (P01) is a collaborative data engineering and time-series forecasting platform monitoring domestic Vietnamese retail fuel price adjustments alongside global Brent crude prices and USD/VND exchange rates.',
-        'Engineered to distinguish raw market observations from versioned forecasts and hypothetical BOG (Price Stabilization Fund) scenarios, the system automates source change detection, ETL validation, relational persistence in TiDB Cloud / MySQL, and post-publication accuracy reconciliation.',
+        'PetroTwin (P01) is a collaborative data engineering and time-series forecasting platform monitoring domestic Vietnamese retail fuel adjustments alongside global Brent and WTI crude oil benchmarks, USD/VND exchange rates, and statutory fuel tax policies.',
+        'In PetroTwin V2, the system transitioned to a deterministic Bronze–Silver–Gold unified data pipeline, a SARIMAX-only forecasting engine paired with a rule-based legal Tax Policy Engine (covering VAT, excise/special consumption tax, environmental protection tax, and import duty), preserved auxiliary BOG modules, and a provisional cold-start transfer methodology for E10 RON95.',
       ],
       problem: {
-        title: 'Fragmented Market Signals & Manual Fuel Data Consolidation',
+        title: 'Fragmented Market Signals, Statutory Tax Shifts & Cold-Start Fuel Products',
         summary:
-          'Tracking and modeling domestic Vietnamese retail fuel adjustments requires coordinating heterogeneous external feeds with distinct update cadences and schemas:',
+          'Modeling domestic Vietnamese retail fuel price adjustments requires coordinating heterogeneous economic, market, and legal feeds without introducing temporal leakage:',
         points: [
-          'Domestic retail fuel prices, Brent crude benchmarks, and USD/VND exchange rates publish on different schedules and HTML/API formats.',
-          'Ad-hoc CSV merges introduce missing values, timezone mismatches, duplicate period records, and unvalidated schema drift.',
-          'Forecast experiments often lack versioned artifact provenance, making it difficult to reconcile prior predictions against newly published retail adjustments.',
+          'Domestic retail fuel announcements (COMECO), global crude spot series (Brent & WTI), USD/VND reference rates, and statutory fuel tax decrees publish on distinct schedules and irregular regulation cycles (7, 10, or 15 days).',
+          'Statutory tax transitions (VAT, Environmental Protection Tax, Special Consumption Tax, and Import Duty such as Decision 482/QD-TTg and Resolution 54/2026/NQ-CP) create sudden price step-changes that purely statistical models cannot anticipate alone.',
+          'Newly introduced fuel products such as E10 RON95 (launched mid-2025) lack sufficient independent historical rows for standalone SARIMAX fitting, while older RON95-III was discontinued after May 2026.',
         ],
         conclusion:
-          'A reliable forecasting dashboard requires deterministic ETL ingestion, explicit quarantine rules for malformed records, and automated GitHub Actions pipelines backed by a persistent relational store.',
+          'Accurate, auditable forecasting requires strict point-in-time Bronze–Silver–Gold ingestion, deterministic tax policy modeling separated from market forecasting, cold-start transfer without synthetic history fabrication, and automated actual-price reconciliation.',
       },
       solution: {
-        title: 'Event-Driven Collector Pipelines, Quarantine Gates & Versioned MLOps',
+        title: 'Unified Bronze–Silver–Gold Pipeline, SARIMAX V2 & Rule-Based Tax Policy Engine',
         paragraphs: [
-          'PetroTwin separates detection from heavy ingestion: petrotwin-detect.yml runs on a 30-minute cron schedule, hashes upstream sources via deterministic content fingerprints in change_detector.py, and dispatches petrotwin-update.yml only when new data appears.',
-          'When triggered, the Python pipeline normalizes observations, routes anomalies to quarantine.csv with quality_report.json audits, reconciles records into TiDB Cloud / MySQL across 7 SQL migrations, updates SARIMAX / XGBoost / BOG probability & TreeSHAP artifacts (petrotwin-m4-v1), and serves the FastAPI backend and Next.js Market Terminal.',
+          'PetroTwin V2 orchestrates 8 data sources through a modular Bronze–Silver–Gold pipeline (src/petrotwin/unified/, CLI petrotwin-unified) enforcing strict point-in-time joins (available_at <= forecast_cutoff), zero-price quarantine gates, byte-for-byte reproducible SHA-256 Gold datasets, and 11 ordered MySQL / TiDB Cloud migrations (including tax tables, crude oil tables, unified dataset registry, and a SARIMAX state ledger).',
+          'For forecasting, PetroTwin V2 standardizes exclusively on per-product SARIMAX models with market exogenous set S8 (Brent, USD/VND, Brent–WTI spread, lagged returns, 7-day rolling volatility), combined with a deterministic Rule-Based Tax Policy Engine (Method B incremental policy delta), preserved BOG Logistic Regression / Median Scenario modules, and MAP-shrinkage calibrated transfer (E10-T4) for E10 RON95 cold-start forecasting.',
         ],
       },
       keyFeatures: [
         {
-          category: 'Automated Collection & Change Detection',
+          category: 'Unified Bronze–Silver–Gold Pipeline & Event-Driven Ingestion',
           items: [
-            'Dedicated collectors for COMECO retail fuel prices, Brent crude, and USD/VND FX (src/petrotwin/collectors/).',
-            'Deterministic content fingerprinting in change_detector.py backed by state/detector branch checks.',
-            'Repository dispatch orchestration (petrotwin-detect.yml -> petrotwin-update.yml) with collector lock management.',
+            'Two-stage GitHub Actions pipeline (petrotwin-detect.yml 30m cron content-fingerprint detector -> petrotwin-update.yml repository_dispatch) with lock management and TiDB Cloud synchronization.',
+            'Integrates 8 data groups: COMECO domestic fuel, EIA/FRED Brent Spot (DCOILBRENTEU) & WTI Spot (DCOILWTICO), SBV/Algolab USD/VND FX, and 4 statutory tax policy series.',
+            'Point-in-time alignment (available_at <= forecast_cutoff), explicit zero-price quarantine (64 placeholder fuel-oil rows isolated cleanly), and byte-identical SHA-256 Gold datasets.',
           ],
         },
         {
-          category: 'ETL Cleaning, Quarantine & Database Persistence',
+          category: 'Historical Fuel Taxation Data & Rule-Based Tax Policy Engine',
           items: [
-            'Unified pipeline (src/petrotwin/data/pipeline.py) producing fuel_market_panel.csv, quality_report.json, and manifest.json.',
-            'Explicit anomaly quarantine (quarantine.csv) and data freshness checks before market publication.',
-            '7 progressive MySQL / TiDB Cloud schema migrations (001–007) via PyMySQL and SQLAlchemy 2.0.',
+            'Legally traceable historical tax module (2018-08-21 to present; 29 official sources from vanban.chinhphu.vn, 316 policies) covering VAT, Environmental Protection Tax (EPT), Special Consumption Tax / Excise Tax (SCT), and Import Duty (MFN & weighted-average actual).',
+            'Deterministic leakage-safe policy lookup (petrotwin.taxes.get_tax_policy) and Rule-Based Tax Policy Engine (petrotwin-tax-engine-v2.0.0) applying incremental policy-delta adjustments (Method B) without double-counting.',
+            'Handles off-cycle tax transitions (e.g., Decision 482/QD-TTg and 2027-01-01 / 54/2026/NQ-CP extensions) with 0.00 VND distortion on unchanged tax cycles.',
           ],
         },
         {
-          category: 'Forecasting, BOG Scenarios & Explainability',
+          category: 'SARIMAX V2 Architecture & E10 RON95 Cold-Start Methodology',
           items: [
-            'Versioned model package (petrotwin-m4-v1) combining SARIMAX, XGBoost, BOG probability, and scenario simulation.',
-            'Optuna hyperparameter tuning, walk-forward backtesting splits, and TreeSHAP feature attribution.',
-            'Automated post-event forecast monitoring and independent metric reconciliation (src/petrotwin/monitoring/).',
+            'Per-fuel SARIMAX-only candidate package (petrotwin-v2-sarimax-candidate) using exogenous set S8 (Brent, USD/VND, Brent–WTI spread, returns, 7d volatility) and W4 fixed-state / W5b periodic-refit strategies.',
+            'E10 RON95 Cold-Start Transfer (E10-T4, provisional): transfers calibrated SARIMAX dynamics from overlapping discontinued RON95-III (51 overlap cycles, r = 0.9980) via MAP shrinkage + Tax Engine without fabricating pre-2025 history.',
+            'Preserves BOG Logistic Regression (bog_probability.joblib) and BOG Median Scenario (bog_scenario.joblib) byte-for-byte alongside 11 executed Jupyter research notebooks.',
           ],
         },
         {
-          category: 'FastAPI Service & Next.js Market Terminal',
+          category: 'TiDB Cloud Store, Reconciliation & FastAPI / Next.js Serving',
           items: [
-            'FastAPI forecasting and monitoring API (backend/app/main.py) packaged for Render deployment with Python 3.13 alignment.',
-            'Next.js 15 / React 19 / TypeScript dashboard featuring interactive Market Terminal pan/zoom charts, XAI breakdowns, and bilingual i18n.',
-            'Verified unit and integration test suites across Python (Pytest) and Frontend (Vitest).',
+            '11 progressive MySQL / TiDB Cloud migrations (001–011) covering observations, forecast logs, monitoring hardening, tax tables (008), crude oil tables (009), unified dataset registry (010), and SARIMAX state ledger (011).',
+            'Automated post-publication actual-price reconciliation matching official domestic price adjustments against pending forecasts to compute unbiased MAE/RMSE/directional metrics.',
+            'FastAPI service on Render with separated /live, /health, and /ready probes serving a Next.js 15 / React 19 Liquid Glass dashboard on Vercel, backed by 330+ Python Pytest tests and 16 Vitest tests.',
           ],
         },
       ],
       architecture: {
-        badge: 'EVENT-DRIVEN ETL · TIDB/MYSQL · FASTAPI · NEXT.JS 15',
+        badge: 'BRONZE–SILVER–GOLD · TIDB/MYSQL (11 SQL) · SARIMAX V2 · FASTAPI · NEXT.JS 15',
         summary:
-          'Decoupled event-driven data pipeline triggered by GitHub Actions, persisting cleaned market observations and model artifacts into TiDB Cloud / MySQL and serving live terminal views through FastAPI and Next.js on Vercel.',
+          'Event-driven 8-source data engineering platform flowing through point-in-time Bronze–Silver–Gold transformations into TiDB Cloud / MySQL, powering a SARIMAX-only + Rule-Based Tax Policy Engine backend and Next.js 15 dashboard with automated actual-price reconciliation.',
         layers: [
           {
             name: 'Scheduled Change Detector',
-            role: 'petrotwin-detect.yml polls every 30 min using content fingerprints to detect upstream fuel, Brent, and FX updates.',
+            role: 'petrotwin-detect.yml polls every 30 min using content fingerprints across COMECO, Brent/WTI, USD/VND, and tax feeds before dispatching updates.',
           },
           {
-            name: 'ETL Pipeline & Quality Gates',
-            role: 'Normalizes timestamps, builds aligned panels, quarantines invalid records, and logs run manifests.',
+            name: 'Unified Bronze–Silver–Gold ETL',
+            role: 'src/petrotwin/unified/ aligns 8 sources with available_at <= forecast_cutoff, quarantines zero-price rows, and outputs SHA-256 reproducible Gold CSVs.',
           },
           {
-            name: 'MySQL / TiDB Cloud Store',
-            role: 'Versioned SQL migrations (001–007) storing market observations, reconciliation runs, forecast logs, and model registry metadata.',
+            name: 'TiDB Cloud / MySQL (001–011)',
+            role: '11 ordered SQL migrations persisting market observations, tax schedules, WTI/Brent series, unified dataset registry, forecast logs, and SARIMAX state ledger.',
           },
           {
-            name: 'Modeling & Monitoring Engine',
-            role: 'Executes SARIMAX, XGBoost, BOG scenario probability, and TreeSHAP explanations with walk-forward validation.',
+            name: 'SARIMAX V2 & Tax Policy Engine',
+            role: 'Runs per-product SARIMAX (S8 exog), deterministic Rule-Based Tax Engine (Method B), E10-T4 cold-start transfer, and preserved BOG probability/scenario modules.',
           },
           {
-            name: 'FastAPI Backend (/health, forecast)',
-            role: 'Loads verified model packages (petrotwin-m4-v1) and serves forecast, scenario, and reconciliation endpoints.',
+            name: 'FastAPI Service & Reconciliation',
+            role: 'Exposes /live, /health, /ready, forecast, history, and monitoring endpoints on Render while reconciling published actuals against pending predictions.',
           },
           {
-            name: 'Next.js 15 Market Terminal',
-            role: 'Deployed on Vercel (petro-twin-three.vercel.app) with interactive pan/zoom price charts and XAI explanation panels.',
+            name: 'Next.js 15 Liquid Glass Dashboard',
+            role: 'Deployed on Vercel (petro-twin-three.vercel.app) surfacing live market series, PetroTwin-v2 forecasts, off-cycle tax transitions, and reconciliation tables.',
           },
         ],
       },
+      benchmarks: [
+        {
+          group: 'LOCKED 2026 TEST (n=218)',
+          label: 'SARIMAX V2 + Tax Policy Engine',
+          metric: '1,241.74 VND/L MAE',
+          qualification:
+            '-5.5% MAE vs Champion V1 (1,313.56) and -14.5% vs Naive Persistence (1,451.70); 70.64% directional accuracy across 5 mature fuel products.',
+          tone: 'verified',
+        },
+        {
+          group: 'TAX TRANSITIONS (n=8)',
+          label: 'Decision 482/QD-TTg Impact',
+          metric: '-19.4% MAE Reduction',
+          qualification:
+            'MAE improved from 2,541.19 to 2,048.43 VND/L on tax-transition cycles with 0.00 VND distortion across all 210 unchanged cycles.',
+          tone: 'verified',
+        },
+        {
+          group: 'E10 COLD-START (n=60, PROVISIONAL)',
+          label: 'E10-T4 Transfer + Tax Engine',
+          metric: '883.34 VND/L MAE',
+          qualification:
+            '-19.1% MAE vs Naive (1,091.50), 73.33% DA, and -46.5% MAE on E10 tax-changed cycles (100% DA). Remains provisional until >=60 post-2025 training cycles.',
+          tone: 'internal',
+        },
+      ],
+      historicalNote:
+        'Historical V1 Experiments: Earlier V1 iterations (archived inside the frozen petrotwin-m4-v1 rollback package) evaluated a tuned XGBoost backup regressor and TreeSHAP feature attribution alongside SARIMAX. In PetroTwin V2, XGBoost and SHAP were formally retired and removed from active forecasting code, API routing, frontend UI, pyproject.toml, render.yaml, and CI workflows (see docs/XGBOOST_REMOVAL_REPORT.md and PR #45).',
       responsibilities: [
-        'Led a 5-member team across data engineering, forecasting modeling, backend APIs, and frontend terminal delivery.',
-        'Defined repository architecture, data interface contracts, migration workflow, and milestone task coordination.',
-        'Architected and maintained core data collectors, ETL pipeline validation, TiDB Cloud / MySQL integration, and GitHub Actions automation.',
+        'Led a 5-member team across data engineering, time-series modeling, tax policy data integration, backend APIs, and frontend dashboard delivery.',
+        'Defined repository architecture, Bronze–Silver–Gold data contracts, SQL migration governance (001–011), and release acceptance criteria.',
+        'Architected and maintained market/tax collectors, unified ETL validation, TiDB Cloud / MySQL persistence, and GitHub Actions automation.',
       ],
       contributions: [
-        'Authored 103 commits on dmins06/PetroTwin- driving collector modules, event-driven workflow automation, backend MLOps integration, and frontend Market Terminal iteration.',
-        'Built content-fingerprinted change detection (petrotwin-detect.yml -> petrotwin-update.yml) with automated dataset commits and TiDB Cloud synchronization.',
-        'Implemented data quality audit gates, quarantine exports, model-honest XAI UI integration, and E2E automation stabilization across PRs #33–#36.',
+        'Authored 174 commits on dmins06/PetroTwin driving collectors (COMECO, Brent, WTI, USD/VND, taxes), Unified Bronze–Silver–Gold ETL, V2 SARIMAX migration, and production stabilization.',
+        'Built content-fingerprinted event-driven ingestion (petrotwin-detect.yml -> petrotwin-update.yml), TiDB Cloud synchronization, and Python 3.13 + MySQL 8 regression CI.',
+        'Executed V2 architecture consolidation removing retired XGBoost/SHAP runtime dependencies, implementing off-cycle tax-transition handling, and verifying 11 research notebooks and reconciliation suites.',
       ],
       engineeringHighlights: [
         {
-          title: 'Two-Stage Event-Driven GitHub Actions Pipeline',
+          title: 'Deterministic Bronze–Silver–Gold Unified Pipeline',
           detail:
-            'A lightweight cron detector inspects remote sources every 30 minutes and only dispatches the full Python 3.13 data update and model reconciliation job when content hashes change.',
+            'Unifies 8 market and statutory tax sources with strict available_at <= forecast_cutoff alignment, isolating 64 zero-price rows cleanly and producing byte-identical SHA-256 Gold datasets across independent runs.',
         },
         {
-          title: 'Quarantine-First Data Quality Architecture',
+          title: 'Separation of Statistical Forecasting & Deterministic Tax Law',
           detail:
-            'Malformed or out-of-range observations are isolated into quarantine.csv alongside structured quality_report.json diagnostics rather than silently entering downstream model features.',
+            'Keeps statutory tax calculation (VAT, EPT, SCT, Import Duty) as an auditable rule engine rather than a black-box ML predictor, cutting tax-transition MAE by 19.4% with zero distortion on unchanged cycles.',
         },
         {
-          title: 'SQL Migrations & Forecast Reconciliation',
+          title: 'Cold-Start E10 RON95 Transfer Without Synthetic History',
           detail:
-            'Seven ordered SQL scripts manage relational observations, forecast monitoring logs, and persistent model registry metadata in TiDB Cloud / MySQL.',
+            'Refuses to fabricate pre-2025 E10 prices; instead transfers calibrated SARIMAX dynamics from overlapping RON95-III (r = 0.9980) with explicit provisional governance until mature history accumulates.',
         },
         {
-          title: 'Transparent Operational Verification',
+          title: '11 SQL Migrations & Production Readiness Probes',
           detail:
-            'Distinguishes verified passing main-branch data automation (petrotwin-detect.yml, petrotwin-update.yml) from legacy branch-scoped collector-live-check.yml runs on feature/comeco-collector.',
+            'Eleven ordered TiDB Cloud / MySQL migrations track market observations, tax schedules, dataset provenance, and SARIMAX state ledgers alongside separated /live, /health, and /ready FastAPI probes.',
         },
       ],
       techStackTable: [
         {
-          category: 'Data Engineering & ETL',
-          technology: 'Python, Pandas, NumPy, PyYAML, Pydantic Settings',
-          versionOrDetail: 'Python >=3.11 (CI 3.12 / 3.13.15), Pandas >=2.2, NumPy >=1.26',
+          category: 'Data Engineering & Unified ETL',
+          technology: 'Python, Pandas, NumPy, PyArrow, PyYAML, Pydantic Settings',
+          versionOrDetail: 'Python >=3.11 (Render 3.13.15), Bronze–Silver–Gold CLI (petrotwin-unified)',
         },
         {
-          category: 'Collectors & HTTP',
+          category: 'Collectors & External Sources',
           technology: 'Requests, urllib3, BeautifulSoup4',
-          versionOrDetail: 'COMECO retail, Brent crude, and USD/VND FX collectors',
+          versionOrDetail: 'COMECO retail, EIA/FRED Brent & WTI, SBV USD/VND, Gov Portal tax policies',
         },
         {
-          category: 'Database & ORM',
+          category: 'Database & Migrations',
           technology: 'TiDB Cloud / MySQL, SQLAlchemy, PyMySQL',
-          versionOrDetail: 'SQLAlchemy >=2.0, PyMySQL[rsa] >=1.1, 7 SQL migrations',
+          versionOrDetail: 'SQLAlchemy >=2.0, PyMySQL[rsa] >=1.1, 11 SQL migrations (001–011)',
         },
         {
-          category: 'Forecasting & XAI',
-          technology: 'Statsmodels (SARIMAX), XGBoost, Scikit-learn, Optuna, SHAP',
-          versionOrDetail: 'petrotwin-m4-v1 package with TreeSHAP and BOG scenarios',
+          category: 'Forecasting & Tax Engine',
+          technology: 'Statsmodels (SARIMAX), Scikit-learn, Optuna, Rule-Based Tax Engine',
+          versionOrDetail: 'SARIMAX-only V2 candidate (S8 exog), E10-T4 transfer, preserved BOG modules',
         },
         {
           category: 'Backend API',
           technology: 'FastAPI, Uvicorn',
-          versionOrDetail: 'FastAPI >=0.110, Uvicorn >=0.27 (Render blueprint)',
+          versionOrDetail: 'FastAPI >=0.110, Uvicorn >=0.27; /live, /health, /ready probes on Render',
         },
         {
-          category: 'Frontend Terminal',
-          technology: 'Next.js, React, TypeScript, Tailwind CSS',
-          versionOrDetail: 'Next.js 15.5.29, React 19.0.9, TypeScript ^5.8.2 (Vercel)',
+          category: 'Frontend Dashboard',
+          technology: 'Next.js, React, TypeScript, Tailwind CSS v4',
+          versionOrDetail: 'Next.js 15.5.29, React 19.0.9, TypeScript ^5.8.2, Vitest ^5.1.2 (Vercel)',
         },
         {
-          category: 'CI/CD & Testing',
-          technology: 'GitHub Actions, Pytest, Vitest, Ruff, HTTPX',
-          versionOrDetail: 'Cron change detector, repository_dispatch, unit & E2E tests',
+          category: 'CI/CD, Research & Testing',
+          technology: 'GitHub Actions, Pytest, Ruff, JupyterLab, Matplotlib, Plotly',
+          versionOrDetail: '330+ Pytest + 16 Vitest tests, 11 executed notebooks, cron & dispatch CI',
         },
       ],
     },
@@ -564,9 +606,234 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
   {
+    id: 'agentix',
+    projectCode: 'P07',
+    number: '03',
+    title: 'Agentix',
+    subtitle: 'Autonomous AI Agent Harness',
+    description:
+      'A Harbor-compatible AI Agent Harness developed for VNPT AI Hackathon 2026 (Track 2: The Builder), designed to execute autonomous tasks across structured data, spreadsheets, documents, web applications, and desktop environments with multi-model LLM orchestration, context efficiency, automated output verification, and ATIF-v1.8 trajectory recording.',
+    role: 'AI Agent Harness Developer',
+    category: 'AI Engineering · Harness Engineering · LLM Orchestration',
+    year: '2026',
+    status: 'submitted',
+    statusBadge: 'SUBMITTED',
+    focus: [
+      'Harbor 0.27.0 Compatible Agent Lifecycle',
+      'Multi-Model LLM Orchestration (v-swift → v-pro)',
+      'File, XLSX, PDF & Image Multimodal Processing',
+      'Internal Web ERP, X11 & Desktop API Adapters',
+      'Output Verification, Rate Limiting & Retry Guards',
+      'ATIF-v1.8 Trajectories, Redaction & Read-Only Docker',
+    ],
+    technologies: [
+      'Python 3.12',
+      'Harbor 0.27.0',
+      'Docker',
+      'HTTPX',
+      'OpenPyXL',
+      'Pytest',
+      'X11',
+      'ATIF v1.8',
+      'VNPT AI LLM Gateway',
+      'PyPDF',
+      'Pillow',
+    ],
+    href: 'https://github.com/dmins06/Agentix',
+    repoUrl: 'https://github.com/dmins06/Agentix',
+    portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
+    visualType: 'agentix',
+    caseStudy: {
+      slogan: 'Autonomous multimodal task execution with verifiable outputs and reproducible trajectories.',
+      repoBadge: 'dmins06/Agentix',
+      verifiedSummary:
+        'Verified against dmins06/Agentix main branch: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), linux/amd64 read-only Dockerfile, 42 Pytest tests, and work/reports/examples_progress.md.',
+      statusNote:
+        'Competition: VNPT AI Hackathon 2026 — Track 2: The Builder (Round 2 — Private Test, Submitted). Development benchmarks (6/6 example tasks Reward 1.000 via Docker verifier; 5/5 representative public tasks internally verified against instructions) are development checkpoints and not an official competition ranking or score. Verified repository history confirms this repository is a standalone Harbor 0.27.0 agent harness and does not embed the earlier Agentix Workflow, Knowledge, or FlowMap toolkit.',
+      overview: [
+        'Agentix (P07) is a Harbor-compatible AI Agent Harness developed for VNPT AI Hackathon 2026 — Track 2: The Builder, engineered to execute autonomous enterprise tasks across structured data, spreadsheets, PDFs, handwritten images, internal web applications, and GUI desktop environments.',
+        'The system focuses on multi-model LLM orchestration, model routing, context compaction, strict tool execution, automated output verification, secret redaction, and reproducible ATIF-v1.8 agent evaluation inside resource-constrained containers.',
+      ],
+      problem: {
+        title: 'Brittle Multimodal Tool Loops Under Strict Quotas & Sandboxed Containers',
+        summary:
+          'Building an autonomous agent harness capable of reliably solving heterogeneous file, web, and GUI tasks inside isolated Docker evaluation containers exposes critical systems-engineering challenges:',
+        points: [
+          'Shared gateway rate limits (20 RPM / 200K TPM across models) and growing screenshot or HTML histories rapidly trigger throttling or context-length failures without proactive compaction.',
+          'Spreadsheets, scanned PDFs, handwritten receipts, authenticated internal web apps, X11 apps, and virtual Desktop APIs require distinct, leak-safe tool adapters without exposing session cookies or GUI tokens.',
+          'Silent empty outputs, mutated input files, truncated JSON tool calls, or repetitive GUI scrolling loops can cause unverified task failures or Harbor timeouts.',
+        ],
+        conclusion:
+          'Reliable autonomous execution requires deterministic tool adapters, process-shared token/request rate limiting, deadline-aware orchestration, automated pre-finish verification, and auditable ATIF-v1.8 trajectory recording.',
+      },
+      solution: {
+        title: 'Harbor 0.27.0 Agent Orchestrator, Multimodal Adapters & Verification Gate',
+        paragraphs: [
+          'MinhAgent subclasses Harbor 0.27.0 BaseAgent (AgentCapabilities(base_url=True, atif=True)) and detects task modality automatically (non-GUI, X11 DISPLAY=:99, or Desktop API gui.local:8000). It orchestrates up to 40 steps inside an internal 520s deadline budget using two-phase model routing (v-swift for recon/data collection, switching to v-pro with reasoning_effort="low" for policy synthesis) coordinated by a process-shared sliding-window SharedRateLimiter.',
+          'Every file, spreadsheet, PDF, web, or GUI operation executes inside the isolated task container while keeping /app/.session and /app/.gui_token private. Before accepting finish_task, OutputVerifier checks protected input SHA-256 hashes, structural validity of .xlsx/.json/.csv outputs, and 3-domain GUI readiness while TrajectoryRecorder atomically flushes redacted ATIF-v1.8 JSON logs.',
+        ],
+      },
+      keyFeatures: [
+        {
+          category: 'Harbor Lifecycle, Multi-Model Orchestration & Context Efficiency',
+          items: [
+            'Harbor 0.27.0 BaseAgent entrypoint (minh_harness.agent:MinhAgent) packaged via submission.json with offline-pinned requirements.',
+            'GatewayModelClient targeting VNPT AI LLM Gateway with allowlist enforcement, 2-phase v-swift → v-pro policy routing, and v-pro selection for Desktop API visual grounding.',
+            'Proactive old-tool compaction (preserving policy PDFs, text specs, and Excel reads), old screenshot eviction, gui_progress deduplication, and emergency ContextLengthExceededError recovery.',
+          ],
+        },
+        {
+          category: 'File, Spreadsheet, PDF, Image & Internal Web Adapters',
+          items: [
+            'Harness-side Excel tools (inspect_xlsx with JSON export & 60-col default, update_xlsx_cells, write_xlsx preserving exact int/float types via OpenPyXL 3.1.5).',
+            'Multimodal document tools: read_pdf combining pypdf text extraction with pypdfium2 page rendering for scanned/stamped policies, plus inspect_image via Pillow 13.0.0.',
+            'web_request adapter reading /app/.session privately inside the container, supporting binary downloads (save_to), large HTML table-to-JSON extraction (save_tables_json), and safe non-retry on mutating writes.',
+          ],
+        },
+        {
+          category: 'X11 & Desktop API GUI Execution with 3-Domain State Tracking',
+          items: [
+            'X11 adapter (tools/gui_x11.py): DISPLAY=:99 screenshots via import -window root with crop zoom and 50px/100px coordinate grids, plus xdotool actions and UTF-8 Vietnamese clipboard input (xclip/xsel + Ctrl+V).',
+            'Desktop API adapter (tools/gui_desktop.py): private /app/.gui_token Bearer auth, automatic /openapi.json action-schema discovery, 7 action primitives, and batched desktop_sequence.',
+            '3-domain screenshot-grounded GUI state (gui_state.py: policy, list_survey, record_processing), scroll-oscillation detection, and VisionAudit verifying images reach HTTP payloads.',
+          ],
+        },
+        {
+          category: 'Automated Verification, Rate Limiting, ATIF-v1.8 & Docker Isolation',
+          items: [
+            'OutputVerifier snapshots SHA-256 hashes of /app/files and /app/du_lieu_cu, validates expected /app/output/* existence and .xlsx/.json/.csv structure, and enforces GUI completion readiness.',
+            'SharedRateLimiter enforcing 20 RPM, 200,000 TPM across the key (v-flash 80K, v-swift 66.7K, v-pro 53.3K TPM), bounded retries on transient 429/502/503/504 faults, and 520s internal deadline management.',
+            'ATIF-v1.8 atomic trajectory persistence (trajectory.py) paired with SecretRedactor (stripping API keys, Bearer, Cookie, session=, and gui- tokens) inside a linux/amd64, uid 65534, read-only rootfs Docker image.',
+          ],
+        },
+      ],
+      architecture: {
+        badge: 'HARBOR 0.27.0 · VNPT LLM GATEWAY · MULTIMODAL TOOLS · ATIF v1.8 · DOCKER',
+        summary:
+          'Conceptual architecture of the verified MinhAgent execution loop inside submission/minh_harness/: from Task Instruction and container snapshot through multi-model orchestration, modal tool adapters, isolated execution, automated output verification, and redacted ATIF-v1.8 trajectory recording.',
+        layers: [
+          {
+            name: 'Task Instruction & Snapshot',
+            role: 'Detects modality (non-GUI, X11, Desktop API), hashes protected input directories, and captures initial /app container structure.',
+          },
+          {
+            name: 'Agent Orchestrator (MinhAgent)',
+            role: 'Drives up to 40 steps within a 520s deadline with proactive context compaction, 3-domain GUI state, and loop/stall guards.',
+          },
+          {
+            name: 'VNPT LLM Gateway Client',
+            role: 'Routes v-swift → v-pro requests via HTTPX 0.29.0 through a process-shared 20 RPM / 200K TPM sliding-window limiter with bounded retries.',
+          },
+          {
+            name: 'Multimodal Tool Adapters',
+            role: 'Dispatches structured file/XLSX/PDF/image tools, authenticated internal Web ERP requests, X11 (:99) actions, and Desktop API sequences.',
+          },
+          {
+            name: 'Output Verification Gate',
+            role: 'OutputVerifier verifies protected input immutability, parses generated .xlsx/.json/.csv artifacts, and checks GUI document/record completeness.',
+          },
+          {
+            name: 'ATIF-v1.8 & Read-Only Docker',
+            role: 'TrajectoryRecorder atomically writes SecretRedactor-sanitized ATIF-v1.8 logs inside a linux/amd64, uid 65534, read-only rootfs container.',
+          },
+        ],
+      },
+      benchmarks: [
+        {
+          group: 'OFFICIALLY GRADED EXAMPLES',
+          label: '6 / 6 Example Tasks (Docker Verifier)',
+          metric: 'Reward 1.000 (6/6)',
+          qualification:
+            'All 6 example tasks (d1–d6) achieved Reward 1.000 (F=1, G=1, P=1, Exceptions=0, valid ATIF-v1.8) against the live VNPT API and Harbor Docker verifier.',
+          tone: 'verified',
+        },
+        {
+          group: 'INTERNALLY VERIFIED PUBLIC',
+          label: '5 / 5 Representative Public Families',
+          metric: '5 / 5 Self-Verified',
+          qualification:
+            'Executed and internally verified against task instructions across X11 GUI, Desktop API, XLSX+PDF payroll, handwritten receipt images, and Web ERP+PDF. Public tasks have no official verifier and are NOT claimed as Reward 1.000.',
+          tone: 'internal',
+        },
+        {
+          group: 'OFFICIAL COMPETITION STATUS',
+          label: 'VNPT AI Hackathon 2026 — Round 2',
+          metric: 'Submitted (Pending)',
+          qualification:
+            'Submitted to Track 2 — The Builder (Round 2: Private Test). Official competition scores and rankings have not been published or confirmed.',
+          tone: 'pending',
+        },
+      ],
+      responsibilities: [
+        'Designed and implemented the complete Harbor 0.27.0 AI Agent Harness (minh_harness) for VNPT AI Hackathon 2026 — Track 2: The Builder.',
+        'Architected multi-model gateway routing, shared RPM/TPM rate limiting, context compaction, multimodal tool adapters, and output verification gates.',
+        'Verified submission packaging under Round-2 container constraints (linux/amd64, non-root uid 65534, read-only root filesystem, offline dependencies).',
+      ],
+      contributions: [
+        'Implemented core harness modules across agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, and tools/ (env_tools.py, gui_x11.py, gui_desktop.py).',
+        'Authored 42 automated Pytest unit and async integration tests (test_minh_harness.py, test_gui_efficiency.py, test_vision_audit.py) covering rate limiting, compaction, secret redaction, GUI compliance, and XLSX preservation.',
+        'Executed live Docker verifier evaluations achieving 6/6 Reward 1.000 on example tasks and internally verifying 5/5 representative public task families prior to Round 2 submission.',
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Two-Phase Multi-Model Routing & Shared Quota Limiter',
+          detail:
+            'Balances fast recon/fetching on v-swift (66.7K TPM cap) with v-pro (53.3K TPM cap, reasoning_effort="low") for policy synthesis and Desktop GUI grounding under a process-shared 20 RPM / 200K TPM limiter.',
+        },
+        {
+          title: 'Context-Efficient Compaction & Vision Delivery Audit',
+          detail:
+            'Compacts bulky historical tool outputs and evicts old base64 screenshots while preserving policy PDF/XLSX references, verified by VisionAudit to guarantee active screenshots reach HTTP requests.',
+        },
+        {
+          title: 'Zero-Leak Secret Handling & ATIF-v1.8 Observability',
+          detail:
+            'Loads /app/.session and /app/.gui_token privately inside tool adapters and passes all persisted ATIF-v1.8 trajectory steps through SecretRedactor before atomic file flushes.',
+        },
+        {
+          title: 'Strict Verification & Constrained Container Packaging',
+          detail:
+            'Combines pre-finish OutputVerifier checks, protected input SHA-256 verification, 520s deadline guards, and a minimal linux/amd64 Docker image running cleanly as uid 65534 on a read-only rootfs.',
+        },
+      ],
+      techStackTable: [
+        {
+          category: 'Core Runtime & Framework',
+          technology: 'Python 3.12, Harbor 0.27.0',
+          versionOrDetail: 'python:3.12-slim-bookworm, harbor==0.27.0 (BaseAgent + ATIF)',
+        },
+        {
+          category: 'LLM Gateway & HTTP Client',
+          technology: 'VNPT AI LLM Gateway, HTTPX',
+          versionOrDetail: 'httpx==0.29.0, OpenAI-compatible Chat Completions (v-flash, v-swift, v-pro)',
+        },
+        {
+          category: 'Spreadsheets, PDF & Vision',
+          technology: 'OpenPyXL, PyPDF, PyPDFium2, Pillow',
+          versionOrDetail: 'openpyxl==3.1.5, et-xmlfile==2.0.0, pypdf==7.4.2, pypdfium2==5.16.1, pillow==13.0.0',
+        },
+        {
+          category: 'GUI & Web Interaction',
+          technology: 'X11 (DISPLAY=:99), Desktop API, Internal Web Adapter',
+          versionOrDetail: 'xdotool, xclip/xsel UTF-8 clipboard, ImageMagick import, /openapi.json discovery',
+        },
+        {
+          category: 'Observability & Security',
+          technology: 'ATIF v1.8, SecretRedactor, OutputVerifier',
+          versionOrDetail: 'Atomic ATIF-v1.8 trajectory.json, token/header redaction, SHA-256 input checks',
+        },
+        {
+          category: 'Containerization & Testing',
+          technology: 'Docker, Pytest',
+          versionOrDetail: 'linux/amd64, uid 65534, read-only rootfs; 42 unit & async tests in work/tests/',
+        },
+      ],
+    },
+  },
+  {
     id: 'resuvo',
     projectCode: 'P04',
-    number: '03',
+    number: '04',
     title: 'Resuvo',
     subtitle: 'AI-Powered ATS Resume Evaluation & Optimization Platform',
     description:
@@ -830,11 +1097,11 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     index: '05',
     title: 'Artificial Intelligence & Machine Learning',
     description:
-      'Applied statistical and machine learning models, feature engineering, model evaluation, and production AI API integration.',
+      'Applied statistical and machine learning models, time-series forecasting, feature engineering, model evaluation, and production AI API integration.',
     skills: [
       'Scikit-learn',
-      'XGBoost & SARIMAX',
-      'SHAP Explainability',
+      'Statsmodels & SARIMAX',
+      'Time-Series Forecasting',
       'Model Evaluation',
       'Data Preprocessing',
       'Google Gemini API',
@@ -873,6 +1140,25 @@ export const SKILL_CATEGORIES: SkillCategory[] = [
     ],
     diagramType: 'leadership',
   },
+  {
+    id: 'ai-agent-harness',
+    index: '08',
+    title: 'AI Agent & Harness Engineering',
+    description:
+      'Designing Harbor-compatible autonomous agent harnesses with multi-model LLM routing, context compaction, multimodal tool adapters, automated output verification, and ATIF trajectory evaluation.',
+    skills: [
+      'AI Agent Architecture',
+      'Harness Engineering',
+      'LLM Orchestration',
+      'Context Engineering',
+      'Tool Calling',
+      'Agent Evaluation',
+      'Token Management',
+      'Multimodal Task Execution',
+      'Harbor Framework',
+    ],
+    diagramType: 'agent',
+  },
 ];
 
 export const EDUCATION_ENTRY: TimelineEntry = {
@@ -898,11 +1184,11 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     institution: 'PetroTwin (P01)',
     location: 'Ho Chi Minh City, Vietnam',
     description:
-      'Led a 5-member team building an automated fuel market data platform combining event-driven GitHub Actions collectors, quality quarantine gates, TiDB Cloud / MySQL storage, FastAPI services, and a Next.js Market Terminal.',
+      'Led a 5-member team building PetroTwin V2 — an automated fuel market data engineering and SARIMAX forecasting platform uniting an 8-source Bronze–Silver–Gold pipeline, historical fuel tax policy data, TiDB Cloud / MySQL storage, FastAPI services, and a Next.js 15 dashboard.',
     highlights: [
-      'Engineered two-stage cron + repository_dispatch ingestion pipelines for fuel, Brent, and USD/VND data',
-      'Implemented quarantine validation, 7 SQL migrations, and post-event forecast reconciliation',
-      'Contributed 103 commits coordinating collectors, ETL validation, backend MLOps, and UI integration',
+      'Engineered Unified Bronze–Silver–Gold ETL (COMECO, Brent, WTI, USD/VND, VAT/EPT/SCT/Import Duty) with point-in-time joins',
+      'Implemented 11 TiDB Cloud / MySQL migrations, Rule-Based Tax Policy Engine, E10 RON95 cold-start transfer, and actuals reconciliation',
+      'Contributed 174 commits on main coordinating collectors, V2 SARIMAX migration, 11 research notebooks, and CI automation',
     ],
   },
   {
@@ -916,13 +1202,27 @@ export const TIMELINE_ENTRIES: TimelineEntry[] = [
     highlights: [
       'Designed 3-dataset ETL architecture (applications, performance, market) with Pandera schema validation',
       'Enforced unit normalization (kg/km/min), nullable typing, synthetic guards, and Parquet/QA outputs',
-      'Set up Pytest, Ruff, and GitHub Actions CI (Python 3.11 & 3.12); guiding ongoing team collection & EDA',
+      'Set up Pytest, Ruff, and GitHub Actions CI (Python 3.11 & 3.12); guiding ongoing team collection (M4 market branch merged) & EDA',
+    ],
+  },
+  {
+    id: 'agentix-harness',
+    period: '2026 — SUBMITTED',
+    title: 'AI Agent Harness Development',
+    institution: 'Agentix (P07) · VNPT AI Hackathon 2026',
+    location: 'Ho Chi Minh City, Vietnam',
+    description:
+      'Developed and submitted a Harbor 0.27.0 compatible AI Agent Harness for VNPT AI Hackathon 2026 (Track 2 — The Builder) executing autonomous tasks across files, spreadsheets, PDFs, images, internal web apps, X11, and Desktop API environments.',
+    highlights: [
+      'Built multi-model VNPT Gateway orchestration (v-swift → v-pro) with shared 20 RPM / 200K TPM limiting and 520s deadline guards',
+      'Implemented multimodal tool adapters (OpenPyXL, PyPDF/PyPDFium2, Pillow, Web ERP, X11 UTF-8, Desktop API) with 3-domain GUI state',
+      'Verified 6/6 official example tasks (Reward 1.000 via Docker verifier), internally verified 5/5 public families, and packaged read-only Docker image',
     ],
   },
   {
     id: 'resuvo-leadership',
     period: '2026 — COMPLETED',
-    title: 'Team Leader | Full-stack Developer | AI Integration Engineer',
+    title: 'Team Leader, Full-stack Developer & AI Integration Engineer',
     institution: 'Resuvo (P04)',
     location: 'Ho Chi Minh City, Vietnam',
     description:
@@ -1000,22 +1300,32 @@ export const COMPETITIONS: CompetitionItem[] = [
     name: 'VNPT AI Hackathon 2026',
     organizer: 'VNPT AI',
     track: 'Track 2 — The Builder',
+    stage: 'Round 2 — Private Test',
+    projectName: 'Agentix (P07)',
+    projectId: 'agentix',
     category: 'AI Agent & Harness Engineering',
     year: '2026',
     role: 'Participant',
-    status: 'in-progress',
-    statusLabel: 'In Progress',
+    status: 'submitted',
+    statusLabel: 'Submitted',
     description:
-      'Developing an AI Agent Harness designed for autonomous task execution, intelligent LLM orchestration, efficient context management, and reliable performance under constrained execution environments.',
+      'Developed and submitted an autonomous AI Agent Harness for VNPT AI Hackathon 2026, focusing on LLM orchestration, multimodal task execution, context efficiency, automated verification, and containerized execution.',
     technologies: [
       'AI Agent Architecture',
       'Harness Engineering',
       'LLM Orchestration',
       'Context Engineering',
-      'Token Optimization',
-      'Agent Benchmarking',
-      'Harbor Framework',
-      'Docker Containerization',
+      'Tool Calling',
+      'Token Management',
+      'Multimodal Task Execution',
+      'Harbor 0.27.0',
+      'ATIF v1.8',
+      'Docker',
+    ],
+    benchmarks: [
+      { label: 'Example Tasks (Docker Verifier)', value: '6 / 6 · Reward 1.000' },
+      { label: 'Public Tasks (Internal Check)', value: '5 / 5 Self-Verified' },
+      { label: 'Round 2 Private Test', value: 'Submitted · Pending' },
     ],
   },
 ];

@@ -11,14 +11,14 @@ export const PERSONAL_INFO_VI = {
   ...PERSONAL_INFO,
   primaryTitle: 'Định hướng Kỹ sư Dữ liệu',
   rotatingTitles: ['Kỹ sư Dữ liệu', 'Khoa học Dữ liệu', 'Kỹ sư AI'] as const,
-  role: 'Kỹ thuật Dữ liệu | Trí tuệ Nhân tạo | Phát triển Full-stack',
+  role: 'Kỹ thuật Dữ liệu | Khoa học Dữ liệu | Kỹ thuật AI',
   headline: 'Xây dựng Pipeline Dữ liệu Tin cậy & Hệ thống Thông minh.',
   introduction:
     'Xây dựng các pipeline dữ liệu tin cậy, quy trình tự động hóa và ứng dụng thông minh.',
   aboutParagraphs: [
     'Tôi là sinh viên năm ba ngành Khoa học Dữ liệu và Trí tuệ Nhân tạo tại Trường Đại học Giao thông Vận tải TP.HCM (UTH), với định hướng nghề nghiệp trọng tâm là Kỹ thuật Dữ liệu (Data Engineering).',
-    'Thông qua việc dẫn dắt các dự án hợp tác như PetroTwin (P01), Drone Analytics (P05) và Resuvo (P04), tôi đã tích lũy kinh nghiệm thực tiễn trong thiết kế pipeline ETL tự động, kiểm định lược đồ và cách ly dữ liệu lỗi (quarantine), thiết kế cơ sở dữ liệu quan hệ, tự động hóa luồng dữ liệu bằng GitHub Actions và phát triển ứng dụng AI full-stack.',
-    'Mục tiêu của tôi là xây dựng các hệ thống dữ liệu ổn định, có khả năng tái lập và quy trình tự động hóa phục vụ phân tích, dự báo và các sản phẩm ứng dụng AI.',
+    'Thông qua việc dẫn dắt các dự án hợp tác và phát triển các hệ thống ứng dụng AI, tôi đã tích lũy kinh nghiệm thực tiễn về pipeline dữ liệu tự động, cơ sở dữ liệu quan hệ, dự báo chuỗi thời gian, kỹ nghệ phần mềm và phát triển AI Agent Harness.',
+    'Mục tiêu của tôi là xây dựng các hệ thống dữ liệu và AI tin cậy, có khả năng mở rộng và tái lập, chuyển hóa các yêu cầu phức tạp thành giải pháp kỹ thuật thực tiễn.',
   ],
   location: 'TP. Hồ Chí Minh, Việt Nam',
   university: 'Đại học Giao thông Vận tải TP.HCM (UTH)',
@@ -33,22 +33,22 @@ export const PROJECTS_VI: ProjectItem[] = [
     projectCode: 'P01',
     number: '01',
     title: 'PetroTwin',
-    subtitle: 'Nền tảng Kỹ thuật Dữ liệu Tự động & Dự báo Giá Xăng Dầu',
+    subtitle: 'Nền tảng Kỹ thuật Dữ liệu Thị trường Xăng dầu & Dự báo Chuỗi thời gian',
     description:
-      'Dự án trọng điểm về kỹ thuật dữ liệu và dự báo giá xăng dầu bán lẻ Việt Nam, tích hợp bộ thu thập tự động (xăng dầu COMECO, dầu thô Brent, tỷ giá USD/VND), phát hiện thay đổi theo dấu vân tay nội dung, cổng kiểm định & cách ly lỗi, lưu trữ MySQL / TiDB Cloud và mô hình dự báo SARIMAX + XGBoost có phiên bản.',
+      'Dự án trọng điểm về kỹ thuật dữ liệu và dự báo chuỗi thời gian (V2), hợp nhất pipeline Bronze–Silver–Gold từ 8 nguồn dữ liệu (giá xăng dầu bán lẻ COMECO, dầu thô Brent & WTI từ EIA/FRED, tỷ giá USD/VND từ SBV và dữ liệu thuế xăng dầu lịch sử), 11 migration TiDB Cloud / MySQL, kiến trúc dự báo thuần SARIMAX kết hợp Động cơ Chính sách Thuế theo luật, chuyển giao cold-start cho E10 RON95 và đối soát sai số tự động.',
     role: 'Trưởng nhóm | Phụ trách Kỹ thuật Dữ liệu',
-    category: 'Kỹ thuật Dữ liệu · Tự động hóa Dữ liệu',
+    category: 'Kỹ thuật Dữ liệu · Dự báo Chuỗi thời gian',
     year: '2026',
     status: 'completed',
     statusBadge: 'HOÀN THÀNH',
     featured: true,
     focus: [
-      'Thu thập dữ liệu hướng sự kiện (Collectors)',
-      'Làm sạch, chuẩn hóa & cổng cách ly Quarantine',
-      'Thiết kế lược đồ & Migration MySQL / TiDB Cloud',
-      'Tự động hóa lịch chạy & Dispatch bằng GitHub Actions',
-      'Dự báo SARIMAX, XGBoost, Kịch bản BOG & SHAP',
-      'Giám sát & đối soát sai số dự báo thực tế',
+      'Pipeline Hợp nhất Bronze–Silver–Gold (8 nguồn)',
+      'Thu thập Dầu thô Brent & WTI + Tỷ giá USD/VND',
+      'Dữ liệu Thuế Xăng dầu (VAT, TTĐB, BVMT, Nhập khẩu)',
+      'SARIMAX V2 + Động cơ Chính sách Thuế theo luật',
+      'Phương pháp Cold-Start cho E10 RON95',
+      'Giám sát Dự báo & Đối soát Giá Thực tế',
     ],
     technologies: [
       'Python',
@@ -56,12 +56,12 @@ export const PROJECTS_VI: ProjectItem[] = [
       'MySQL',
       'TiDB Cloud',
       'SQLAlchemy',
+      'Statsmodels (SARIMAX)',
+      'Scikit-learn',
       'FastAPI',
       'Next.js',
       'TypeScript',
       'GitHub Actions',
-      'SARIMAX',
-      'XGBoost',
       'Pytest',
     ],
     href: 'https://github.com/dmins06/PetroTwin-',
@@ -70,167 +70,195 @@ export const PROJECTS_VI: ProjectItem[] = [
     portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
     visualType: 'petrotwin',
     caseStudy: {
-      slogan: 'Thu thập dữ liệu thị trường xăng dầu tự động, kiểm định chặt chẽ và dự báo minh bạch.',
+      slogan: 'Pipeline dữ liệu xăng dầu hợp nhất, động cơ thuế tất định và dự báo thuần SARIMAX.',
       repoBadge: 'dmins06/PetroTwin-',
       verifiedSummary:
-        'Đã xác minh trực tiếp trên nhánh main của dmins06/PetroTwin-: 103 commits từ dmins06 cùng 4 thành viên và github-actions[bot], các workflow cập nhật dữ liệu định kỳ & hướng sự kiện đang chạy, 7 kịch bản migration MySQL, backend FastAPI và giao diện Market Terminal Next.js 15.',
+        'Đã xác minh trực tiếp trên nhánh main mới nhất của dmins06/PetroTwin: 174 commits từ dmins06 cùng 4 thành viên và github-actions[bot], pipeline hợp nhất Bronze–Silver–Gold (dataset_id d15f0bcb467f88f56f75), 11 migration TiDB Cloud / MySQL (001–011), kiến trúc V2 thuần SARIMAX kèm Động cơ Chính sách Thuế theo luật, 11 notebook nghiên cứu Jupyter đã thực thi, backend FastAPI và dashboard Next.js 15.',
       statusNote:
-        'Nền tảng cốt lõi và các pipeline cập nhật dữ liệu tự động trên main đã hoàn thành và chạy ổn định (petrotwin-detect.yml & petrotwin-update.yml). Workflow kiểm tra nhánh riêng collector-live-check.yml (giới hạn cho feature/comeco-collector) có lịch sử lỗi ngày 16/11/2026 và kho phụ PetroTwin-Automation-Test không công khai (404).',
+        'Các pipeline lõi PetroTwin V2, gói mô hình ứng viên thuần SARIMAX (petrotwin-v2-sarimax-candidate) và các workflow GitHub Actions hướng sự kiện (petrotwin-detect.yml, petrotwin-update.yml, ci-regression.yml) đã được xác minh trên main. Giới hạn được ghi nhận minh bạch: 10 bản ghi thuế nhập khẩu bình quân gia quyền theo quý (IMPORT_DUTY:weighted_average_actual) giữ ở trạng thái NULL/chưa xác minh (không thay thế bằng thuế MFN), và gói chuyển giao cold-start E10 RON95 ở trạng thái tạm thời (provisional) cho tới khi đạt >=60 kỳ huấn luyện độc lập sau 2025.',
       overview: [
-        'PetroTwin (P01) là nền tảng kỹ thuật dữ liệu và dự báo chuỗi thời gian theo dõi kỳ điều chỉnh giá xăng dầu bán lẻ trong nước kết hợp giá dầu thô Brent quốc tế và tỷ giá USD/VND.',
-        'Được thiết kế để tách bạch rõ dữ liệu quan sát thực tế với dự báo có phiên bản và các kịch bản giả định Quỹ Bình ổn giá (BOG), hệ thống tự động hóa phát hiện thay đổi nguồn, kiểm định ETL, lưu trữ quan hệ trên TiDB Cloud / MySQL và đối soát độ chính xác sau khi giá thực tế công bố.',
+        'PetroTwin (P01) là nền tảng kỹ thuật dữ liệu và dự báo chuỗi thời gian theo dõi các kỳ điều chỉnh giá xăng dầu bán lẻ trong nước kết hợp chuẩn dầu thô Brent và WTI toàn cầu, tỷ giá USD/VND và các chính sách thuế xăng dầu theo quy định pháp luật.',
+        'Ở phiên bản PetroTwin V2, hệ thống chuyển sang pipeline dữ liệu hợp nhất Bronze–Silver–Gold tái lập từng byte, kiến trúc dự báo thuần SARIMAX kết hợp Động cơ Chính sách Thuế theo luật (bao phủ VAT, thuế tiêu thụ đặc biệt, thuế bảo vệ môi trường và thuế nhập khẩu), bảo toàn module BOG phụ trợ và triển khai phương pháp cold-start cho xăng E10 RON95.',
       ],
       problem: {
-        title: 'Dữ liệu Thị trường Phân mảnh & Tổng hợp Thủ công',
+        title: 'Dữ liệu Thị trường Phân mảnh, Biến động Thuế & Sản phẩm Xăng mới (Cold-Start)',
         summary:
-          'Việc theo dõi và mô hình hóa các kỳ điều chỉnh giá xăng dầu Việt Nam đòi hỏi đồng bộ nhiều nguồn dữ liệu khác nhau về tần suất và định dạng:',
+          'Mô hình hóa kỳ điều chỉnh giá xăng dầu bán lẻ Việt Nam đòi hỏi đồng bộ nhiều nguồn dữ liệu kinh tế, thị trường và văn bản pháp lý mà không gây rò rỉ thời gian (temporal leakage):',
         points: [
-          'Giá bán lẻ trong nước, dầu thô Brent và tỷ giá USD/VND cập nhật theo lịch trình và cấu trúc HTML/API khác nhau.',
-          'Ghép tệp CSV thủ công dễ phát sinh thiếu dữ liệu, lệch múi giờ, trùng lặp kỳ điều chỉnh và sai lệch lược đồ.',
-          'Các thử nghiệm dự báo thường thiếu truy vết phiên bản mô hình, khó đối soát lại dự đoán cũ khi có giá mới.',
+          'Giá bán lẻ trong nước (COMECO), giá dầu thô giao ngay (Brent & WTI), tỷ giá tham chiếu USD/VND và các nghị định/quyết định thuế cập nhật theo lịch trình không đồng đều (chu kỳ điều hành 7, 10 hoặc 15 ngày).',
+          'Các đợt điều chỉnh thuế theo văn bản pháp luật (VAT, Thuế BVMT, Thuế TTĐB và Thuế Nhập khẩu như Quyết định 482/QĐ-TTg hay Nghị quyết 54/2026/NQ-CP) tạo bước nhảy giá đột ngột mà mô hình thống kê thuần túy không thể tự suy ra.',
+          'Các mặt hàng mới như xăng E10 RON95 (triển khai từ giữa năm 2025) không đủ lịch sử độc lập để huấn luyện SARIMAX riêng lẻ, trong khi RON95-III ngừng công bố sau tháng 05/2026.',
         ],
         conclusion:
-          'Một hệ thống dự báo đáng tin cậy cần pipeline ETL tất định, cơ chế cách ly bản ghi lỗi rõ ràng và tự động hóa qua GitHub Actions gắn với cơ sở dữ liệu quan hệ.',
+          'Hệ thống dự báo tin cậy cần pipeline Bronze–Silver–Gold khớp thời điểm nghiêm ngặt (point-in-time), tách bạch động cơ thuế tất định khỏi dự báo thị trường, phương pháp chuyển giao cold-start không bịa dữ liệu giả và đối soát tự động với giá thực tế.',
       },
       solution: {
-        title: 'Pipeline Thu thập Hướng sự kiện, Cổng Quarantine & MLOps có Phiên bản',
+        title: 'Pipeline Hợp nhất Bronze–Silver–Gold, SARIMAX V2 & Động cơ Chính sách Thuế',
         paragraphs: [
-          'PetroTwin tách biệt khâu phát hiện và khâu xử lý nặng: petrotwin-detect.yml chạy theo lịch 30 phút/lần, băm nội dung nguồn qua change_detector.py và chỉ kích hoạt petrotwin-update.yml qua repository_dispatch khi phát hiện dữ liệu mới.',
-          'Khi được kích hoạt, pipeline Python chuẩn hóa dữ liệu, đẩy bản ghi bất thường sang quarantine.csv kèm báo cáo quality_report.json, nạp vào TiDB Cloud / MySQL qua 7 migration SQL, cập nhật gói mô hình SARIMAX / XGBoost / BOG & TreeSHAP (petrotwin-m4-v1) và phục vụ qua FastAPI cùng Next.js Market Terminal.',
+          'PetroTwin V2 điều phối 8 nhóm nguồn dữ liệu qua pipeline Bronze–Silver–Gold dạng module (src/petrotwin/unified/, CLI petrotwin-unified), áp dụng phép nối khớp thời điểm (available_at <= forecast_cutoff), cách ly bản ghi giá bằng 0, tạo tập dữ liệu Gold tái lập tuyệt đối theo mã băm SHA-256 và lưu trữ qua 11 migration MySQL / TiDB Cloud (bao gồm bảng thuế, bảng dầu thô, kho đăng ký dataset hợp nhất và sổ trạng thái SARIMAX).',
+          'Ở tầng dự báo, PetroTwin V2 chuẩn hóa hoàn toàn về SARIMAX theo từng mặt hàng với bộ biến ngoại sinh S8 (Brent, USD/VND, chênh lệch Brent–WTI, tỷ suất biến động trễ, độ biến động trượt 7 ngày), kết hợp Động cơ Chính sách Thuế theo luật (Phương pháp B điều chỉnh phần chênh lệch thuế), bảo toàn module xác suất/kịch bản BOG và áp dụng chuyển giao hiệu chỉnh MAP shrinkage (E10-T4) cho E10 RON95.',
         ],
       },
       keyFeatures: [
         {
-          category: 'Thu thập Tự động & Phát hiện Thay đổi',
+          category: 'Pipeline Hợp nhất Bronze–Silver–Gold & Thu thập Hướng sự kiện',
           items: [
-            'Các module collector chuyên biệt cho giá xăng dầu COMECO, dầu thô Brent và tỷ giá USD/VND (src/petrotwin/collectors/).',
-            'Phát hiện thay đổi bằng dấu vân tay nội dung trong change_detector.py kết hợp nhánh trạng thái state/detector.',
-            'Điều phối sự kiện (petrotwin-detect.yml -> petrotwin-update.yml) kèm cơ chế khóa chống chạy chồng chéo.',
+            'Pipeline GitHub Actions 2 giai đoạn (petrotwin-detect.yml chạy cron 30 phút bằng dấu vân tay nội dung -> petrotwin-update.yml qua repository_dispatch) kèm khóa chống trùng lặp và đồng bộ TiDB Cloud.',
+            'Tích hợp 8 nhóm dữ liệu: xăng dầu nội địa COMECO, dầu thô Brent Spot (DCOILBRENTEU) & WTI Spot (DCOILWTICO) từ EIA/FRED, tỷ giá USD/VND từ SBV/Algolab và 4 chuỗi chính sách thuế.',
+            'Áp dụng căn chỉnh point-in-time (available_at <= forecast_cutoff), cách ly tường minh 64 dòng dầu mazút giá 0 và tạo tập Gold trùng khớp từng byte theo SHA-256.',
           ],
         },
         {
-          category: 'Làm sạch ETL, Quarantine & Lưu trữ Cơ sở dữ liệu',
+          category: 'Dữ liệu Thuế Xăng dầu Lịch sử & Động cơ Chính sách Thuế theo Luật',
           items: [
-            'Pipeline hợp nhất (src/petrotwin/data/pipeline.py) tạo fuel_market_panel.csv, quality_report.json và manifest.json.',
-            'Tách bản ghi lỗi sang quarantine.csv và kiểm tra độ tươi dữ liệu trước khi công bố.',
-            '7 tệp migration SQL tuần tự (001–007) trên MySQL / TiDB Cloud với PyMySQL và SQLAlchemy 2.0.',
+            'Module dữ liệu thuế truy vết pháp lý (21/08/2018 đến nay; 29 nguồn chính thống từ vanban.chinhphu.vn, 316 chính sách) bao phủ VAT, Thuế Bảo vệ Môi trường (EPT), Thuế Tiêu thụ Đặc biệt (SCT) và Thuế Nhập khẩu (MFN & bình quân gia quyền thực tế).',
+            'Hàm tra cứu không rò rỉ dữ liệu (petrotwin.taxes.get_tax_policy) và Động cơ Chính sách Thuế (petrotwin-tax-engine-v2.0.0) áp dụng điều chỉnh chênh lệch chính sách (Phương pháp B) tránh tính trùng thuế.',
+            'Xử lý các mốc chuyển đổi thuế ngoài chu kỳ (như Quyết định 482/QĐ-TTg và gia hạn 01/01/2027 theo 54/2026/NQ-CP) với sai lệch 0,00 VND ở các kỳ không đổi thuế.',
           ],
         },
         {
-          category: 'Dự báo, Kịch bản BOG & Giải thích Mô hình',
+          category: 'Kiến trúc SARIMAX V2 & Phương pháp Cold-Start cho E10 RON95',
           items: [
-            'Gói mô hình có phiên bản (petrotwin-m4-v1) kết hợp SARIMAX, XGBoost, xác suất BOG và mô phỏng kịch bản.',
-            'Tối ưu siêu tham số bằng Optuna, kiểm thử walk-forward theo thời gian và giải thích đặc trưng bằng TreeSHAP.',
-            'Tự động ghi log dự báo và đối soát sai số độc lập sau mỗi kỳ điều chỉnh (src/petrotwin/monitoring/).',
+            'Gói mô hình ứng viên thuần SARIMAX (petrotwin-v2-sarimax-candidate) sử dụng tập ngoại sinh S8 (Brent, USD/VND, chênh lệch Brent–WTI, lợi suất trễ, biến động 7 ngày) cùng chiến lược cửa sổ W4 / W5b.',
+            'Chuyển giao Cold-Start E10 RON95 (E10-T4, provisional): kế thừa động lực SARIMAX đã hiệu chỉnh từ chuỗi RON95-III giao thoa (51 kỳ trùng lặp, r = 0,9980) qua MAP shrinkage + Động cơ Thuế mà không tạo dữ liệu giả trước 2025.',
+            'Bảo toàn nguyên vẹn từng byte hai module BOG Logistic Regression (bog_probability.joblib) và BOG Median Scenario (bog_scenario.joblib), đi kèm 11 notebook nghiên cứu Jupyter đã thực thi sạch.',
           ],
         },
         {
-          category: 'Dịch vụ FastAPI & Giao diện Next.js Market Terminal',
+          category: 'Lưu trữ TiDB Cloud, Đối soát Thực tế & Hệ thống FastAPI / Next.js',
           items: [
-            'Backend FastAPI (backend/app/main.py) triển khai trên Render tương thích Python 3.13.',
-            'Dashboard Next.js 15 / React 19 / TypeScript với biểu đồ Market Terminal hỗ trợ pan/zoom, bảng giải thích XAI và đa ngôn ngữ.',
-            'Bộ kiểm thử tự động Unit & Integration trên cả Python (Pytest) và Frontend (Vitest).',
+            '11 migration MySQL / TiDB Cloud tuần tự (001–011) quản lý dữ liệu quan sát, nhật ký dự báo, bảng thuế (008), bảng dầu thô (009), danh mục dataset hợp nhất (010) và sổ trạng thái SARIMAX (011).',
+            'Đối soát tự động sau công bố giá (actual-price reconciliation) ghép các dự báo đang chờ với giá thực tế mới phát hành để tính MAE/RMSE và độ chính xác xu hướng trung thực.',
+            'Dịch vụ FastAPI trên Render tách bạch các probe /live, /health, /ready phục vụ giao diện Next.js 15 / React 19 Liquid Glass trên Vercel, kiểm định bởi hơn 330 test Pytest và 16 test Vitest.',
           ],
         },
       ],
       architecture: {
-        badge: 'ETL HƯỚNG SỰ KIỆN · TIDB/MYSQL · FASTAPI · NEXT.JS 15',
+        badge: 'BRONZE–SILVER–GOLD · TIDB/MYSQL (11 SQL) · SARIMAX V2 · FASTAPI · NEXT.JS 15',
         summary:
-          'Pipeline dữ liệu hướng sự kiện kích hoạt qua GitHub Actions, lưu trữ dữ liệu thị trường đã kiểm định và gói mô hình vào TiDB Cloud / MySQL, đồng thời hiển thị qua FastAPI và Next.js trên Vercel.',
+          'Nền tảng kỹ thuật dữ liệu hướng sự kiện từ 8 nguồn đi qua pipeline Bronze–Silver–Gold khớp thời điểm vào TiDB Cloud / MySQL, vận hành tầng dự báo thuần SARIMAX + Động cơ Chính sách Thuế theo luật và giao diện Next.js 15 có đối soát tự động.',
         layers: [
           {
             name: 'Bộ phát hiện thay đổi định kỳ',
-            role: 'petrotwin-detect.yml kiểm tra mỗi 30 phút bằng dấu vân tay nội dung cho nguồn xăng dầu, Brent và FX.',
+            role: 'petrotwin-detect.yml kiểm tra mỗi 30 phút bằng dấu vân tay nội dung cho COMECO, Brent/WTI, USD/VND và thuế trước khi kích hoạt cập nhật.',
           },
           {
-            name: 'Pipeline ETL & Cổng Chất lượng',
-            role: 'Chuẩn hóa mốc thời gian, ghép bảng thị trường, cách ly bản ghi lỗi và ghi manifest cho từng lần chạy.',
+            name: 'Pipeline Hợp nhất Bronze–Silver–Gold',
+            role: 'src/petrotwin/unified/ căn chỉnh 8 nguồn với available_at <= forecast_cutoff, cách ly bản ghi giá 0 và xuất CSV Gold trùng mã băm SHA-256.',
           },
           {
-            name: 'Cơ sở dữ liệu MySQL / TiDB Cloud',
-            role: '7 migration SQL lưu quan sát thị trường, lịch sử đối soát, log dự báo và metadata kho mô hình.',
+            name: 'TiDB Cloud / MySQL (001–011)',
+            role: '11 migration SQL lưu quan sát thị trường, biểu thuế, chuỗi WTI/Brent, danh mục dataset hợp nhất, log dự báo và sổ trạng thái SARIMAX.',
           },
           {
-            name: 'Động cơ Dự báo & Giám sát',
-            role: 'Chạy SARIMAX, XGBoost, xác suất kịch bản BOG và giải thích TreeSHAP theo kiểm thử walk-forward.',
+            name: 'SARIMAX V2 & Động cơ Chính sách Thuế',
+            role: 'Chạy SARIMAX theo từng mặt hàng (ngoại sinh S8), Động cơ Thuế theo luật (Phương pháp B), chuyển giao E10-T4 và module BOG bảo toàn.',
           },
           {
-            name: 'FastAPI Backend (/health, forecast)',
-            role: 'Nạp gói mô hình petrotwin-m4-v1 đã xác minh và cung cấp API dự báo, kịch bản và đối soát.',
+            name: 'Dịch vụ FastAPI & Đối soát Thực tế',
+            role: 'Cung cấp các endpoint /live, /health, /ready, forecast, history và monitoring trên Render đồng thời đối soát giá thực tế với dự báo chờ.',
           },
           {
-            name: 'Next.js 15 Market Terminal',
-            role: 'Triển khai trên Vercel (petro-twin-three.vercel.app) với biểu đồ giá tương tác và bảng giải thích XAI.',
+            name: 'Dashboard Next.js 15 Liquid Glass',
+            role: 'Triển khai trên Vercel (petro-twin-three.vercel.app) hiển thị chuỗi thị trường, dự báo PetroTwin-v2, chuyển đổi thuế ngoài chu kỳ và bảng đối soát.',
           },
         ],
       },
+      benchmarks: [
+        {
+          group: 'TẬP TEST KHÓA 2026 (n=218)',
+          label: 'SARIMAX V2 + Động cơ Chính sách Thuế',
+          metric: 'MAE 1.241,74 VND/L',
+          qualification:
+            'Giảm 5,5% MAE so với Champion V1 (1.313,56) và giảm 14,5% so với Naive Persistence (1.451,70); đạt 70,64% độ chính xác xu hướng trên 5 mặt hàng chính.',
+          tone: 'verified',
+        },
+        {
+          group: 'KỲ CHUYỂN ĐỔI THUẾ (n=8)',
+          label: 'Tác động Quyết định 482/QĐ-TTg',
+          metric: 'Giảm 19,4% MAE',
+          qualification:
+            'MAE giảm từ 2.541,19 xuống 2.048,43 VND/L ở các kỳ thay đổi thuế và không gây sai lệch (0,00 VND) trên toàn bộ 210 kỳ không đổi thuế.',
+          tone: 'verified',
+        },
+        {
+          group: 'COLD-START E10 (n=60, TẠM THỜI)',
+          label: 'Chuyển giao E10-T4 + Động cơ Thuế',
+          metric: 'MAE 883,34 VND/L',
+          qualification:
+            'Giảm 19,1% MAE so với Naive (1.091,50), độ chính xác xu hướng 73,33% và giảm 46,5% MAE ở kỳ đổi thuế E10 (DA 100%). Giữ trạng thái provisional cho tới khi đạt >=60 kỳ huấn luyện độc lập.',
+          tone: 'internal',
+        },
+      ],
+      historicalNote:
+        'Thử nghiệm Lịch sử V1: Các phiên bản V1 trước đây (được lưu trữ trong gói dự phòng petrotwin-m4-v1) từng đánh giá mô hình XGBoost dự phòng và giải thích TreeSHAP song song với SARIMAX. Trong PetroTwin V2, XGBoost và SHAP đã được ngừng sử dụng và gỡ bỏ hoàn toàn khỏi mã dự báo hiện hành, API, giao diện, pyproject.toml, render.yaml và CI (xem docs/XGBOOST_REMOVAL_REPORT.md và PR #45).',
       responsibilities: [
-        'Dẫn dắt nhóm 5 thành viên xuyên suốt các mảng kỹ thuật dữ liệu, mô hình dự báo, backend API và giao diện terminal.',
-        'Định nghĩa kiến trúc mã nguồn, hợp đồng dữ liệu, quy trình migration và phân công tiến độ theo cột mốc.',
-        'Thiết kế và duy trì các bộ thu thập dữ liệu, kiểm định pipeline ETL, tích hợp TiDB Cloud / MySQL và tự động hóa GitHub Actions.',
+        'Dẫn dắt nhóm 5 thành viên xuyên suốt các mảng kỹ thuật dữ liệu, mô hình hóa chuỗi thời gian, tích hợp dữ liệu thuế, backend API và giao diện dashboard.',
+        'Định nghĩa kiến trúc mã nguồn, hợp đồng dữ liệu Bronze–Silver–Gold, quy trình quản trị migration SQL (001–011) và tiêu chí nghiệm thu.',
+        'Thiết kế và duy trì các bộ thu thập dữ liệu thị trường/thuế, kiểm định ETL hợp nhất, lưu trữ TiDB Cloud / MySQL và tự động hóa GitHub Actions.',
       ],
       contributions: [
-        'Đóng góp 103 commits trên dmins06/PetroTwin- cho các module collector, tự động hóa workflow, tích hợp MLOps backend và giao diện Market Terminal.',
-        'Xây dựng cơ chế phát hiện thay đổi bằng dấu vân tay nội dung (petrotwin-detect.yml -> petrotwin-update.yml) tự động commit dữ liệu và đồng bộ TiDB Cloud.',
-        'Triển khai cổng kiểm tra chất lượng, xuất tệp quarantine, giao diện XAI trung thực với mô hình và hoàn thiện tự động hóa E2E qua các PR #33–#36.',
+        'Đóng góp 174 commits trên dmins06/PetroTwin cho các bộ thu thập (COMECO, Brent, WTI, USD/VND, thuế), pipeline Bronze–Silver–Gold, chuyển đổi SARIMAX V2 và ổn định vận hành.',
+        'Xây dựng cơ chế thu thập hướng sự kiện theo dấu vân tay (petrotwin-detect.yml -> petrotwin-update.yml), đồng bộ TiDB Cloud và CI hồi quy Python 3.13 + MySQL 8.',
+        'Thực hiện hợp nhất kiến trúc V2 gỡ bỏ phụ thuộc XGBoost/SHAP đã ngừng dùng, xử lý mốc chuyển đổi thuế ngoài chu kỳ và kiểm chứng 11 notebook nghiên cứu cùng bộ đối soát.',
       ],
       engineeringHighlights: [
         {
-          title: 'Pipeline GitHub Actions Hướng sự kiện 2 Giai đoạn',
+          title: 'Pipeline Hợp nhất Bronze–Silver–Gold Tái lập Tuyệt đối',
           detail:
-            'Workflow nhẹ chạy định kỳ mỗi 30 phút chỉ kích hoạt job cập nhật dữ liệu và đối soát mô hình nặng khi phát hiện mã băm nguồn thay đổi.',
+            'Hợp nhất 8 nguồn dữ liệu thị trường và thuế với căn chỉnh available_at <= forecast_cutoff, cách ly 64 bản ghi giá 0 và tạo bộ dữ liệu Gold trùng khớp SHA-256 qua các lần dựng độc lập.',
         },
         {
-          title: 'Kiến trúc Chất lượng Dữ liệu Ưu tiên Quarantine',
+          title: 'Tách bạch Dự báo Thống kê & Chính sách Thuế Tất định',
           detail:
-            'Bản ghi sai định dạng hoặc ngoài ngưỡng được tách riêng vào quarantine.csv kèm báo cáo quality_report.json thay vì âm thầm lọt vào tập đặc trưng.',
+            'Mô hình hóa thuế theo văn bản luật (VAT, EPT, SCT, Thuế Nhập khẩu) bằng động cơ quy tắc minh bạch thay vì học máy hộp đen, giảm 19,4% MAE kỳ đổi thuế với 0,00 VND sai lệch ở kỳ thường.',
         },
         {
-          title: 'Migration SQL & Đối soát Dự báo Độc lập',
+          title: 'Chuyển giao Cold-Start E10 RON95 Không Tạo Dữ liệu Giả',
           detail:
-            '7 kịch bản SQL quản lý dữ liệu thị trường, lịch sử dự báo và metadata đăng ký mô hình bền vững trên TiDB Cloud / MySQL.',
+            'Không bịa lịch sử giá E10 trước năm 2025; chuyển giao động lực SARIMAX đã hiệu chỉnh từ chuỗi RON95-III trùng lặp (r = 0,9980) dưới cơ chế quản trị provisional minh bạch.',
         },
         {
-          title: 'Minh bạch Trạng thái Vận hành',
+          title: '11 SQL Migrations & Probe Sẵn sàng Sản xuất',
           detail:
-            'Tách bạch rõ tự động hóa trên nhánh main đang chạy đạt (petrotwin-detect.yml, petrotwin-update.yml) với workflow kiểm tra thủ công collector-live-check.yml trên nhánh cũ.',
+            '11 kịch bản SQL tuần tự trên TiDB Cloud / MySQL quản lý dữ liệu thị trường, biểu thuế, siêu dữ liệu dataset và sổ trạng thái SARIMAX cùng 3 probe FastAPI /live, /health, /ready.',
         },
       ],
       techStackTable: [
         {
-          category: 'Kỹ thuật Dữ liệu & ETL',
-          technology: 'Python, Pandas, NumPy, PyYAML, Pydantic Settings',
-          versionOrDetail: 'Python >=3.11 (CI 3.12 / 3.13.15), Pandas >=2.2, NumPy >=1.26',
+          category: 'Kỹ thuật Dữ liệu & ETL Hợp nhất',
+          technology: 'Python, Pandas, NumPy, PyArrow, PyYAML, Pydantic Settings',
+          versionOrDetail: 'Python >=3.11 (Render 3.13.15), CLI Bronze–Silver–Gold (petrotwin-unified)',
         },
         {
-          category: 'Thu thập & HTTP',
+          category: 'Thu thập & Nguồn Dữ liệu',
           technology: 'Requests, urllib3, BeautifulSoup4',
-          versionOrDetail: 'Collectors cho giá bán lẻ COMECO, dầu thô Brent và tỷ giá USD/VND',
+          versionOrDetail: 'COMECO nội địa, EIA/FRED Brent & WTI, SBV USD/VND, Cổng TTĐT Chính phủ (Thuế)',
         },
         {
-          category: 'Cơ sở dữ liệu & ORM',
+          category: 'Cơ sở dữ liệu & Migration',
           technology: 'TiDB Cloud / MySQL, SQLAlchemy, PyMySQL',
-          versionOrDetail: 'SQLAlchemy >=2.0, PyMySQL[rsa] >=1.1, 7 tệp SQL migration',
+          versionOrDetail: 'SQLAlchemy >=2.0, PyMySQL[rsa] >=1.1, 11 SQL migrations (001–011)',
         },
         {
-          category: 'Dự báo & XAI',
-          technology: 'Statsmodels (SARIMAX), XGBoost, Scikit-learn, Optuna, SHAP',
-          versionOrDetail: 'Gói petrotwin-m4-v1 kèm TreeSHAP và kịch bản BOG',
+          category: 'Dự báo & Động cơ Thuế',
+          technology: 'Statsmodels (SARIMAX), Scikit-learn, Optuna, Rule-Based Tax Engine',
+          versionOrDetail: 'Gói V2 thuần SARIMAX (ngoại sinh S8), chuyển giao E10-T4, bảo toàn BOG',
         },
         {
           category: 'Backend API',
           technology: 'FastAPI, Uvicorn',
-          versionOrDetail: 'FastAPI >=0.110, Uvicorn >=0.27 (triển khai Render)',
+          versionOrDetail: 'FastAPI >=0.110, Uvicorn >=0.27; tách probe /live, /health, /ready trên Render',
         },
         {
-          category: 'Frontend Terminal',
-          technology: 'Next.js, React, TypeScript, Tailwind CSS',
-          versionOrDetail: 'Next.js 15.5.29, React 19.0.9, TypeScript ^5.8.2 (Vercel)',
+          category: 'Dashboard Frontend',
+          technology: 'Next.js, React, TypeScript, Tailwind CSS v4',
+          versionOrDetail: 'Next.js 15.5.29, React 19.0.9, TypeScript ^5.8.2, Vitest ^5.1.2 (Vercel)',
         },
         {
-          category: 'CI/CD & Kiểm thử',
-          technology: 'GitHub Actions, Pytest, Vitest, Ruff, HTTPX',
-          versionOrDetail: 'Cron change detector, repository_dispatch, kiểm thử unit & E2E',
+          category: 'CI/CD, Nghiên cứu & Kiểm thử',
+          technology: 'GitHub Actions, Pytest, Ruff, JupyterLab, Matplotlib, Plotly',
+          versionOrDetail: '330+ Pytest + 16 Vitest tests, 11 notebook đã thực thi, cron & dispatch CI',
         },
       ],
     },
@@ -431,9 +459,234 @@ export const PROJECTS_VI: ProjectItem[] = [
     },
   },
   {
+    id: 'agentix',
+    projectCode: 'P07',
+    number: '03',
+    title: 'Agentix',
+    subtitle: 'AI Agent Harness Thực thi Tự chủ',
+    description:
+      'AI Agent Harness tương thích Harbor 0.27.0 được phát triển cho VNPT AI Hackathon 2026 (Track 2: The Builder), thiết kế để thực thi tác vụ tự chủ trên dữ liệu có cấu trúc, bảng tính, tài liệu, ứng dụng web nội bộ và môi trường desktop với điều phối đa mô hình LLM, tối ưu ngữ cảnh, kiểm định đầu ra tự động và ghi vết ATIF-v1.8.',
+    role: 'Phát triển AI Agent Harness',
+    category: 'Kỹ thuật AI · Kỹ thuật Harness · Điều phối LLM',
+    year: '2026',
+    status: 'submitted',
+    statusBadge: 'ĐÃ NỘP BÀI',
+    focus: [
+      'Vòng đời Agent tương thích Harbor 0.27.0',
+      'Điều phối đa mô hình LLM (v-swift → v-pro)',
+      'Xử lý tệp, XLSX, PDF & hình ảnh đa phương thức',
+      'Bộ chuyển đổi Web ERP, X11 & Desktop API',
+      'Kiểm định đầu ra, Giới hạn tần suất & Retry',
+      'Ghi vết ATIF-v1.8, Ẩn danh Secret & Docker Read-Only',
+    ],
+    technologies: [
+      'Python 3.12',
+      'Harbor 0.27.0',
+      'Docker',
+      'HTTPX',
+      'OpenPyXL',
+      'Pytest',
+      'X11',
+      'ATIF v1.8',
+      'VNPT AI LLM Gateway',
+      'PyPDF',
+      'Pillow',
+    ],
+    href: 'https://github.com/dmins06/Agentix',
+    repoUrl: 'https://github.com/dmins06/Agentix',
+    portfolioUrl: 'https://my-portfolio-six-blond-38.vercel.app/',
+    visualType: 'agentix',
+    caseStudy: {
+      slogan: 'Thực thi tác vụ đa phương thức tự chủ với đầu ra được kiểm định và quỹ đạo tái lập.',
+      repoBadge: 'dmins06/Agentix',
+      verifiedSummary:
+        'Đã xác minh trên nhánh main của dmins06/Agentix: submission/minh_harness/ (agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py, tools/env_tools.py, gui_x11.py, gui_desktop.py), submission.json (minh_harness.agent:MinhAgent), Dockerfile linux/amd64 read-only, 42 bài kiểm thử Pytest và báo cáo work/reports/examples_progress.md.',
+      statusNote:
+        'Cuộc thi: VNPT AI Hackathon 2026 — Track 2: The Builder (Vòng 2 — Private Test, Đã nộp bài). Các kết quả benchmark phát triển (6/6 bài mẫu đạt Reward 1.000 qua Docker verifier; 5/5 nhánh public đại diện tự kiểm theo instruction) là mốc kiểm chứng nội bộ, không phải điểm hay thứ hạng chính thức của cuộc thi. Lịch sử kho mã nguồn xác nhận repo này là harness Harbor 0.27.0 độc lập và không nhúng bộ công cụ Agentix Workflow, Knowledge hay FlowMap trước đây.',
+      overview: [
+        'Agentix (P07) là AI Agent Harness tương thích Harbor 0.27.0 được phát triển cho VNPT AI Hackathon 2026 — Track 2: The Builder, nhằm thực thi tự chủ các tác vụ nghiệp vụ trên dữ liệu cấu trúc, bảng tính Excel, tài liệu PDF, ảnh phiếu viết tay, ứng dụng web nội bộ và giao diện desktop.',
+        'Hệ thống tập trung vào điều phối đa mô hình LLM, chọn lọc mô hình theo giai đoạn, nén ngữ cảnh hiệu quả, thực thi công cụ an toàn, kiểm định đầu ra tự động, ẩn danh bí mật và đánh giá agent tái lập theo chuẩn ATIF-v1.8 trong container giới hạn tài nguyên.',
+      ],
+      problem: {
+        title: 'Vòng lặp Công cụ Đa phương thức Dễ lỗi dưới Giới hạn Quota & Container Cô lập',
+        summary:
+          'Xây dựng agent harness tự chủ giải quyết đồng thời tác vụ tệp, web và GUI bên trong container Docker cô lập đặt ra nhiều thách thức kỹ thuật hệ thống:',
+        points: [
+          'Giới hạn dùng chung trên toàn API key (20 RPM / 200K TPM) cùng lịch sử ảnh chụp màn hình và HTML phình to dễ gây nghẽn quota hoặc vượt cửa sổ ngữ cảnh nếu thiếu chiến lược nén chủ động.',
+          'Bảng tính Excel, PDF scan, hóa đơn viết tay, web nội bộ có xác thực, ứng dụng X11 và Desktop API đòi hỏi các bộ chuyển đổi công cụ riêng biệt mà không để rò rỉ cookie phiên hay GUI token.',
+          'Đầu ra rỗng, sửa nhầm tệp đầu vào gốc, lời gọi công cụ bị cắt cụt JSON hoặc vòng lặp cuộn GUI vô ích dễ dẫn đến lỗi âm thầm hoặc vượt quá thời gian của Harbor.',
+        ],
+        conclusion:
+          'Thực thi tự chủ tin cậy đòi hỏi các bộ chuyển đổi công cụ tất định, bộ giới hạn token/request dùng chung, điều phối có kiểm soát thời hạn, kiểm định tự động trước khi kết thúc và ghi vết ATIF-v1.8 minh bạch.',
+      },
+      solution: {
+        title: 'Bộ Điều phối Harbor 0.27.0, Công cụ Đa phương thức & Cổng Kiểm định Tự động',
+        paragraphs: [
+          'MinhAgent kế thừa Harbor 0.27.0 BaseAgent (AgentCapabilities(base_url=True, atif=True)) và tự nhận diện chế độ tác vụ (không GUI, X11 DISPLAY=:99 hoặc Desktop API gui.local:8000). Hệ thống điều phối tối đa 40 bước trong ngân sách nội bộ 520 giây với cơ chế định tuyến 2 pha (v-swift cho khảo sát/thu thập dữ liệu, chuyển sang v-pro với reasoning_effort="low" cho tổng hợp quy chế) qua bộ giới hạn trượt SharedRateLimiter.',
+          'Mọi thao tác tệp, Excel, PDF, web và GUI chạy cô lập trong container tác vụ trong khi giữ kín /app/.session và /app/.gui_token. Trước khi chấp nhận finish_task, OutputVerifier kiểm tra mã băm SHA-256 tệp đầu vào được bảo vệ, cấu trúc .xlsx/.json/.csv và trạng thái sẵn sàng GUI 3 miền, đồng thời TrajectoryRecorder ghi nguyên tử quỹ đạo ATIF-v1.8 đã ẩn danh bí mật.',
+        ],
+      },
+      keyFeatures: [
+        {
+          category: 'Vòng đời Harbor, Điều phối Đa mô hình & Hiệu quả Ngữ cảnh',
+          items: [
+            'Điểm vào Harbor 0.27.0 BaseAgent (minh_harness.agent:MinhAgent) khai báo trong submission.json với dependencies khóa phiên bản chạy offline.',
+            'GatewayModelClient gọi VNPT AI LLM Gateway với kiểm soát allowlist, chia tải 2 pha v-swift → v-pro cho bài có quy chế PDF và ưu tiên v-pro cho định vị thị giác Desktop API.',
+            'Nén chủ động kết quả công cụ cũ (bảo toàn read_pdf, read_text_file, inspect_xlsx), lược ảnh cũ, khử trùng lặp gui_progress và phục hồi khẩn cấp khi gặp ContextLengthExceededError.',
+          ],
+        },
+        {
+          category: 'Bộ Chuyển đổi Tệp, Bảng tính, PDF, Ảnh & Web Nội bộ',
+          items: [
+            'Công cụ Excel phía harness (inspect_xlsx hỗ trợ xuất JSON & mặc định 60 cột, update_xlsx_cells, write_xlsx bảo toàn chính xác kiểu int/float bằng OpenPyXL 3.1.5).',
+            'Công cụ tài liệu đa phương thức: read_pdf kết hợp trích xuất văn bản pypdf và kết xuất ảnh trang pypdfium2 cho PDF scan/đóng dấu, cùng inspect_image bằng Pillow 13.0.0.',
+            'Bộ chuyển đổi web_request đọc kín /app/.session bên trong container, hỗ trợ tải tệp nhị phân (save_to), trích xuất toàn bộ bảng HTML lớn sang JSON (save_tables_json) và không tự retry thao tác ghi.',
+          ],
+        },
+        {
+          category: 'Thực thi GUI X11 & Desktop API với Trạng thái 3 Miền',
+          items: [
+            'Bộ chuyển đổi X11 (tools/gui_x11.py): chụp DISPLAY=:99 qua import -window root kèm crop phóng to và lưới tọa độ 50px/100px, thao tác xdotool và gõ tiếng Việt UTF-8 qua clipboard (xclip/xsel + Ctrl+V).',
+            'Bộ chuyển đổi Desktop API (tools/gui_desktop.py): xác thực Bearer kín từ /app/.gui_token, tự dò lược đồ thao tác từ /openapi.json, hỗ trợ 7 thao tác cơ bản và chuỗi desktop_sequence.',
+            'Quản lý trạng thái GUI 3 miền độc lập (gui_state.py: policy, list_survey, record_processing), phát hiện vòng lặp cuộn màn hình và VisionAudit kiểm chứng ảnh được gửi tới HTTP payload.',
+          ],
+        },
+        {
+          category: 'Kiểm định Tự động, Giới hạn Quota, ATIF-v1.8 & Docker Read-Only',
+          items: [
+            'OutputVerifier chụp mã băm SHA-256 thư mục /app/files và /app/du_lieu_cu, kiểm tra tồn tại và cấu trúc hợp lệ của .xlsx/.json/.csv tại /app/output/* cùng điều kiện hoàn tất GUI.',
+            'SharedRateLimiter kiểm soát 20 RPM, 200.000 TPM toàn key (v-flash 80K, v-swift 66,7K, v-pro 53,3K TPM), retry giới hạn cho lỗi tạm thời 429/502/503/504 và quản lý hạn mức nội bộ 520 giây.',
+            'Ghi nguyên tử quỹ đạo ATIF-v1.8 (trajectory.py) kết hợp SecretRedactor (ẩn API key, Bearer, Cookie, session=, gui-) trong image Docker linux/amd64, uid 65534 và rootfs read-only.',
+          ],
+        },
+      ],
+      architecture: {
+        badge: 'HARBOR 0.27.0 · VNPT LLM GATEWAY · CÔNG CỤ ĐA PHƯƠNG THỨC · ATIF v1.8 · DOCKER',
+        summary:
+          'Kiến trúc khái niệm dựa trên mã nguồn thực tế trong submission/minh_harness/: từ Yêu cầu Tác vụ và ảnh chụp container qua bộ điều phối đa mô hình, công cụ đa phương thức, thực thi cô lập, kiểm định đầu ra tự động tới ghi vết ATIF-v1.8 đã ẩn danh bí mật.',
+        layers: [
+          {
+            name: 'Yêu cầu Tác vụ & Ảnh chụp /app',
+            role: 'Nhận diện chế độ (không GUI, X11, Desktop API), băm SHA-256 thư mục đầu vào được bảo vệ và liệt kê cấu trúc /app ban đầu.',
+          },
+          {
+            name: 'Bộ Điều phối Agent (MinhAgent)',
+            role: 'Vận hành tối đa 40 bước trong ngân sách 520s với nén ngữ cảnh chủ động, trạng thái GUI 3 miền và cơ chế chống vòng lặp.',
+          },
+          {
+            name: 'VNPT LLM Gateway Client',
+            role: 'Định tuyến v-swift → v-pro qua HTTPX 0.29.0 đi qua bộ giới hạn trượt dùng chung 20 RPM / 200K TPM kèm retry có chặn.',
+          },
+          {
+            name: 'Công cụ Đa phương thức',
+            role: 'Điều phối công cụ tệp/XLSX/PDF/ảnh, yêu cầu Web ERP xác thực kín, thao tác X11 (:99) và chuỗi lệnh Desktop API.',
+          },
+          {
+            name: 'Cổng Kiểm định Đầu ra',
+            role: 'OutputVerifier đối chiếu tính nguyên vẹn đầu vào, kiểm định cấu trúc .xlsx/.json/.csv và xác nhận hoàn tất nghiệp vụ GUI.',
+          },
+          {
+            name: 'ATIF-v1.8 & Docker Read-Only',
+            role: 'TrajectoryRecorder ghi nguyên tử tệp ATIF-v1.8 đã qua SecretRedactor bên trong container linux/amd64, uid 65534, rootfs chỉ đọc.',
+          },
+        ],
+      },
+      benchmarks: [
+        {
+          group: 'BÀI MẪU CHẤM CHÍNH THỨC',
+          label: '6 / 6 Bài Mẫu (Docker Verifier)',
+          metric: 'Reward 1.000 (6/6)',
+          qualification:
+            'Toàn bộ 6 bài mẫu (d1–d6) đạt Reward 1.000 (F=1, G=1, P=1, 0 ngoại lệ, ATIF-v1.8 hợp lệ) khi chạy với API VNPT thật và Harbor Docker verifier.',
+          tone: 'verified',
+        },
+        {
+          group: 'BÀI PUBLIC TỰ KIỂM NỘI BỘ',
+          label: '5 / 5 Nhánh Public Đại diện',
+          metric: '5 / 5 Đã tự kiểm',
+          qualification:
+            'Đã chạy thực tế và tự kiểm đối chiếu instruction trên 5 nhánh: GUI X11, Desktop API, bảng lương XLSX+PDF, ảnh phiếu thu viết tay và Web ERP+PDF. Bài public không có verifier nên KHÔNG gán Reward 1.000.',
+          tone: 'internal',
+        },
+        {
+          group: 'TRẠNG THÁI CUỘC THI CHÍNH THỨC',
+          label: 'VNPT AI Hackathon 2026 — Vòng 2',
+          metric: 'Đã nộp (Chờ kết quả)',
+          qualification:
+            'Đã nộp bài cho Track 2 — The Builder (Vòng 2: Private Test). Điểm số và thứ hạng chính thức từ Ban Tổ chức chưa được công bố/xác nhận.',
+          tone: 'pending',
+        },
+      ],
+      responsibilities: [
+        'Thiết kế và phát triển toàn diện AI Agent Harness tương thích Harbor 0.27.0 (minh_harness) cho VNPT AI Hackathon 2026 — Track 2: The Builder.',
+        'Xây dựng kiến trúc điều phối đa mô hình, giới hạn RPM/TPM dùng chung, nén ngữ cảnh, bộ chuyển đổi công cụ đa phương thức và cổng kiểm định đầu ra.',
+        'Kiểm định đóng gói container theo tiêu chuẩn Vòng 2 (linux/amd64, uid 65534 không root, rootfs read-only, dependencies cài offline).',
+      ],
+      contributions: [
+        'Phát triển các module lõi gồm agent.py, models.py, gui_state.py, verify.py, trajectory.py, vision_audit.py và tools/ (env_tools.py, gui_x11.py, gui_desktop.py).',
+        'Xây dựng 42 bài kiểm thử Pytest đơn vị & bất đồng bộ (test_minh_harness.py, test_gui_efficiency.py, test_vision_audit.py) kiểm chứng rate limit, compaction, ẩn danh bí mật, tuân thủ GUI và bảo toàn kiểu XLSX.',
+        'Thực thi đánh giá thực tế qua Docker verifier đạt 6/6 Reward 1.000 ở bài mẫu và tự kiểm 5/5 nhánh public đại diện trước khi nộp bài Vòng 2.',
+      ],
+      engineeringHighlights: [
+        {
+          title: 'Định tuyến Đa mô hình 2 Pha & Giới hạn Quota Dùng chung',
+          detail:
+            'Kết hợp v-swift (trần 66,7K TPM) cho bước khảo sát/thu thập nhanh với v-pro (trần 53,3K TPM, reasoning_effort="low") cho tổng hợp quy chế và định vị Desktop GUI trong khung 20 RPM / 200K TPM toàn key.',
+        },
+        {
+          title: 'Nén Ngữ cảnh Thông minh & Kiểm toán Vision Delivery',
+          detail:
+            'Chủ động rút gọn kết quả công cụ cũ và lược bỏ ảnh base64 cũ trong khi bảo toàn tài liệu quy chế PDF/XLSX, kèm VisionAudit xác nhận ảnh hiện tại đi tới HTTP request.',
+        },
+        {
+          title: 'Bảo mật Secret Không Rò rỉ & Ghi vết ATIF-v1.8',
+          detail:
+            'Nạp kín /app/.session và /app/.gui_token trong bộ công cụ và lọc toàn bộ log quỹ đạo ATIF-v1.8 qua SecretRedactor trước khi ghi nguyên tử xuống đĩa.',
+        },
+        {
+          title: 'Kiểm định Chặt chẽ & Đóng gói Container Giới hạn Tài nguyên',
+          detail:
+            'Kết hợp OutputVerifier trước khi finish_task, kiểm tra mã băm SHA-256 tệp đầu vào, bảo vệ deadline 520s và image Docker linux/amd64 chạy ổn định với uid 65534 và rootfs chỉ đọc.',
+        },
+      ],
+      techStackTable: [
+        {
+          category: 'Nền tảng & Framework Lõi',
+          technology: 'Python 3.12, Harbor 0.27.0',
+          versionOrDetail: 'python:3.12-slim-bookworm, harbor==0.27.0 (BaseAgent + ATIF)',
+        },
+        {
+          category: 'LLM Gateway & HTTP Client',
+          technology: 'VNPT AI LLM Gateway, HTTPX',
+          versionOrDetail: 'httpx==0.29.0, chuẩn OpenAI Chat Completions (v-flash, v-swift, v-pro)',
+        },
+        {
+          category: 'Bảng tính, PDF & Thị giác',
+          technology: 'OpenPyXL, PyPDF, PyPDFium2, Pillow',
+          versionOrDetail: 'openpyxl==3.1.5, et-xmlfile==2.0.0, pypdf==7.4.2, pypdfium2==5.16.1, pillow==13.0.0',
+        },
+        {
+          category: 'Tương tác GUI & Web',
+          technology: 'X11 (DISPLAY=:99), Desktop API, Internal Web Adapter',
+          versionOrDetail: 'xdotool, clipboard UTF-8 xclip/xsel, ImageMagick import, tự dò /openapi.json',
+        },
+        {
+          category: 'Giám sát & Bảo mật',
+          technology: 'ATIF v1.8, SecretRedactor, OutputVerifier',
+          versionOrDetail: 'Ghi nguyên tử trajectory.json chuẩn ATIF-v1.8, ẩn danh token, đối chiếu SHA-256',
+        },
+        {
+          category: 'Container hóa & Kiểm thử',
+          technology: 'Docker, Pytest',
+          versionOrDetail: 'linux/amd64, uid 65534, rootfs read-only; 42 bài kiểm thử trong work/tests/',
+        },
+      ],
+    },
+  },
+  {
     id: 'resuvo',
     projectCode: 'P04',
-    number: '03',
+    number: '04',
     title: 'Resuvo',
     subtitle: 'Nền tảng Đánh giá & Tối ưu CV theo Tiêu chí ATS bằng AI',
     description:
@@ -697,11 +950,11 @@ export const SKILL_CATEGORIES_VI: SkillCategory[] = [
     index: '05',
     title: 'Trí tuệ Nhân tạo & Học máy',
     description:
-      'Ứng dụng mô hình thống kê và học máy, xử lý đặc trưng, đánh giá mô hình và tích hợp API AI vào hệ thống thực tế.',
+      'Ứng dụng mô hình thống kê và học máy, dự báo chuỗi thời gian, xử lý đặc trưng, đánh giá mô hình và tích hợp API AI vào hệ thống thực tế.',
     skills: [
       'Scikit-learn',
-      'XGBoost & SARIMAX',
-      'Giải thích SHAP',
+      'Statsmodels & SARIMAX',
+      'Dự báo Chuỗi thời gian',
       'Đánh giá Mô hình',
       'Tiền xử lý Dữ liệu',
       'Google Gemini API',
@@ -740,6 +993,25 @@ export const SKILL_CATEGORIES_VI: SkillCategory[] = [
     ],
     diagramType: 'leadership',
   },
+  {
+    id: 'ai-agent-harness',
+    index: '08',
+    title: 'AI Agent & Harness Engineering',
+    description:
+      'Thiết kế AI Agent Harness tương thích Harbor với điều phối đa mô hình LLM, tối ưu ngữ cảnh, công cụ đa phương thức, kiểm định đầu ra tự động và đánh giá quỹ đạo ATIF.',
+    skills: [
+      'AI Agent Architecture',
+      'Harness Engineering',
+      'LLM Orchestration',
+      'Context Engineering',
+      'Tool Calling',
+      'Agent Evaluation',
+      'Token Management',
+      'Multimodal Task Execution',
+      'Harbor Framework',
+    ],
+    diagramType: 'agent',
+  },
 ];
 
 export const EDUCATION_ENTRY_VI: TimelineEntry = {
@@ -765,11 +1037,11 @@ export const TIMELINE_ENTRIES_VI: TimelineEntry[] = [
     institution: 'PetroTwin (P01)',
     location: 'TP. Hồ Chí Minh, Việt Nam',
     description:
-      'Dẫn dắt nhóm 5 thành viên xây dựng nền tảng dữ liệu thị trường xăng dầu tự động, kết hợp thu thập hướng sự kiện trên GitHub Actions, cổng quarantine, lưu trữ TiDB Cloud / MySQL, dịch vụ FastAPI và giao diện Next.js Market Terminal.',
+      'Dẫn dắt nhóm 5 thành viên xây dựng PetroTwin V2 — nền tảng kỹ thuật dữ liệu thị trường xăng dầu và dự báo SARIMAX hợp nhất pipeline Bronze–Silver–Gold từ 8 nguồn, dữ liệu thuế lịch sử, TiDB Cloud / MySQL, FastAPI và dashboard Next.js 15.',
     highlights: [
-      'Thiết kế pipeline cron + repository_dispatch 2 giai đoạn cho dữ liệu xăng dầu, Brent và tỷ giá USD/VND',
-      'Triển khai kiểm định quarantine, 7 tệp migration SQL và hệ thống đối soát sai số dự báo thực tế',
-      'Đóng góp 103 commits điều phối collectors, kiểm định ETL, tích hợp MLOps backend và giao diện',
+      'Xây dựng pipeline hợp nhất Bronze–Silver–Gold (COMECO, Brent, WTI, USD/VND, VAT/EPT/SCT/Thuế Nhập khẩu) khớp thời điểm',
+      'Triển khai 11 migration TiDB Cloud / MySQL, Động cơ Chính sách Thuế theo luật, chuyển giao E10 RON95 và đối soát thực tế',
+      'Đóng góp 174 commits trên main điều phối collectors, chuyển đổi SARIMAX V2, 11 notebook nghiên cứu và tự động hóa CI',
     ],
   },
   {
@@ -783,13 +1055,27 @@ export const TIMELINE_ENTRIES_VI: TimelineEntry[] = [
     highlights: [
       'Thiết kế kiến trúc ETL 3 tập dữ liệu (applications, performance, market) với kiểm định lược đồ Pandera',
       'Chuẩn hóa đơn vị (kg/km/min), giữ kiểu số nullable, chặn rò rỉ dữ liệu mẫu và xuất Parquet/báo cáo QA',
-      'Thiết lập Pytest, Ruff và GitHub Actions CI (Python 3.11 & 3.12); đang điều phối thu thập dữ liệu & EDA',
+      'Thiết lập Pytest, Ruff và GitHub Actions CI (Python 3.11 & 3.12); đang điều phối thu thập dữ liệu (đã gộp nhánh M4 market) & EDA',
+    ],
+  },
+  {
+    id: 'agentix-harness',
+    period: '2026 — ĐÃ NỘP BÀI',
+    title: 'Phát triển AI Agent Harness',
+    institution: 'Agentix (P07) · VNPT AI Hackathon 2026',
+    location: 'TP. Hồ Chí Minh, Việt Nam',
+    description:
+      'Phát triển và nộp bài AI Agent Harness tương thích Harbor 0.27.0 cho VNPT AI Hackathon 2026 (Track 2 — The Builder) thực thi tác vụ tự chủ trên tệp, bảng tính, PDF, ảnh, web nội bộ, X11 và Desktop API.',
+    highlights: [
+      'Xây dựng điều phối đa mô hình qua VNPT Gateway (v-swift → v-pro) kèm giới hạn 20 RPM / 200K TPM và bảo vệ deadline 520s',
+      'Triển khai bộ công cụ đa phương thức (OpenPyXL, PyPDF/PyPDFium2, Pillow, Web ERP, X11 UTF-8, Desktop API) với trạng thái GUI 3 miền',
+      'Đạt 6/6 bài mẫu Reward 1.000 (Docker verifier), tự kiểm 5/5 nhánh public đại diện và đóng gói image Docker read-only',
     ],
   },
   {
     id: 'resuvo-leadership',
     period: '2026 — HOÀN THÀNH',
-    title: 'Trưởng nhóm | Lập trình Full-stack | Kỹ sư Tích hợp AI',
+    title: 'Trưởng nhóm, Lập trình Full-stack & Kỹ sư Tích hợp AI',
     institution: 'Resuvo (P04)',
     location: 'TP. Hồ Chí Minh, Việt Nam',
     description:
@@ -867,22 +1153,32 @@ export const COMPETITIONS_VI: CompetitionItem[] = [
     name: 'VNPT AI Hackathon 2026',
     organizer: 'VNPT AI',
     track: 'Track 2 — The Builder',
+    stage: 'Vòng 2 — Private Test',
+    projectName: 'Agentix (P07)',
+    projectId: 'agentix',
     category: 'AI Agent & Harness Engineering',
     year: '2026',
     role: 'Thí sinh',
-    status: 'in-progress',
-    statusLabel: 'Đang tham gia',
+    status: 'submitted',
+    statusLabel: 'Đã nộp bài',
     description:
-      'Phát triển AI Agent Harness hướng tới thực thi tác vụ tự chủ, điều phối LLM thông minh, quản lý ngữ cảnh hiệu quả và vận hành tin cậy trong môi trường thực thi có giới hạn tài nguyên.',
+      'Phát triển và nộp bài AI Agent Harness thực thi tự chủ cho VNPT AI Hackathon 2026, tập trung vào điều phối LLM, thực thi tác vụ đa phương thức, tối ưu ngữ cảnh, kiểm định đầu ra tự động và vận hành trong container.',
     technologies: [
       'AI Agent Architecture',
       'Harness Engineering',
       'LLM Orchestration',
       'Context Engineering',
-      'Token Optimization',
-      'Agent Benchmarking',
-      'Harbor Framework',
-      'Docker Containerization',
+      'Tool Calling',
+      'Token Management',
+      'Multimodal Task Execution',
+      'Harbor 0.27.0',
+      'ATIF v1.8',
+      'Docker',
+    ],
+    benchmarks: [
+      { label: 'Bài mẫu (Docker Verifier)', value: '6 / 6 · Reward 1.000' },
+      { label: 'Bài Public (Tự kiểm nội bộ)', value: '5 / 5 Đã tự kiểm' },
+      { label: 'Vòng 2 Private Test', value: 'Đã nộp · Chờ kết quả' },
     ],
   },
 ];

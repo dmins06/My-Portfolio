@@ -1,6 +1,13 @@
 # Diminn — Portfolio
 
-Portfolio tương tác của **Lê Hoàng Duy Minh**, giới thiệu định hướng Data Engineering & AI, các dự án, hồ sơ, kỹ năng, chứng chỉ và thông tin liên hệ. Giao diện hỗ trợ tiếng Việt/Anh và chuyển từ ảnh hero sang màn hình laptop bằng animation.
+Portfolio tương tác song ngữ Việt/Anh của **Lê Hoàng Duy Minh**, giới thiệu định hướng nghề nghiệp **Data Engineer** (chính), **Data Scientist** & **AI Engineer** (bổ trợ), 4 dự án tiêu biểu, hồ sơ năng lực, 8 nhóm kỹ năng kỹ thuật, chứng chỉ, cuộc thi & hackathon và thông tin liên hệ.
+
+## Dự án tiêu biểu (04)
+
+1. **PetroTwin (`P01`)** — *Data Engineering & Time-Series Forecasting (V2)*: Pipeline hợp nhất Bronze–Silver–Gold từ 8 nguồn dữ liệu (COMECO, Brent & WTI Spot, USD/VND, và thuế xăng dầu lịch sử VAT/TTĐB/BVMT/Nhập khẩu), 11 migration TiDB Cloud / MySQL, kiến trúc dự báo thuần SARIMAX kết hợp Động cơ Chính sách Thuế theo luật, chuyển giao cold-start cho E10 RON95 và đối soát giá thực tế tự động.
+2. **Drone Analytics (`P05`)** — *Data Engineering & Research (In Development)*: Pipeline ETL Python 3 tập dữ liệu (`applications`, `performance`, `market`) truy vết nguồn gốc, chuẩn hóa đơn vị và kiểm định lược đồ Pandera với CI Python 3.11 & 3.12.
+3. **Agentix (`P07`)** — *AI Agent & Harness Engineering (Submitted — VNPT AI Hackathon 2026, Track 2: The Builder)*: AI Agent Harness tương thích Harbor `0.27.0` thực thi tự chủ đa phương thức (file, XLSX, PDF, ảnh, Web ERP nội bộ, X11, Desktop API) với điều phối đa mô hình (`v-swift` → `v-pro`), giới hạn 20 RPM / 200K TPM, `OutputVerifier`, ghi quỹ đạo `ATIF-v1.8`, `SecretRedactor` và đóng gói Docker `uid 65534` read-only.
+4. **Resuvo (`P04`)** — *Full-stack Development & AI Integration (Completed)*: Nền tảng đánh giá & tối ưu CV chuẩn ATS với React 19 + FastAPI modular monolith, 5 cấp bậc chấm điểm thích ứng, chuẩn hóa kỹ năng ESCO, gợi ý Gemini ẩn danh PII và CI 5 cổng kiểm định.
 
 ## Chạy dự án
 
@@ -24,27 +31,27 @@ Vite hiển thị địa chỉ local trong terminal. Dùng bản production đ�
 
 - React 18, TypeScript, Vite 6.
 - Tailwind CSS; Web Animations API và CSS cho scene chính; Framer Motion cho drawer/modal.
-- `src/components/ValmonteStage.tsx`: điều phối hero, laptop, chuyển dự án, wheel/touch/bàn phím và resize.
-- `src/components/LaptopProjectScreen.tsx`: màn hình dự án đang được xem.
-- `src/components/StudioDrawer.tsx`: hồ sơ, kỹ năng, chứng chỉ, cuộc thi & hackathon, liên hệ.
-- `src/components/CompetitionCard.tsx`: thẻ cuộc thi/hackathon tái sử dụng (ẩn các trường tùy chọn chưa có dữ liệu xác minh).
-- `src/components/ProjectCaseStudyModal.tsx`: nội dung chi tiết dự án.
+- `src/components/ValmonteStage.tsx`: điều phối hero, laptop, chuyển đổi linh hoạt 4 dự án (không phụ thuộc cứng số lượng 3 dự án), wheel/touch/bàn phím và resize.
+- `src/components/LaptopProjectScreen.tsx`: màn hình dự án đang được xem (PetroTwin V2, Drone Analytics, Agentix conceptual architecture view, Resuvo).
+- `src/components/StudioDrawer.tsx`: hồ sơ, 8 nhóm kỹ năng (ưu tiên Data Engineering + nhóm `08 / AI Agent & Harness Engineering`), chứng chỉ & GitHub, cuộc thi & hackathon (liên kết trực tiếp sang case study dự án), liên hệ & CV.
+- `src/components/CompetitionCard.tsx`: thẻ cuộc thi/hackathon tái sử dụng hỗ trợ `track`, `stage`, `project`, benchmark phát triển và nút **View Project / Xem dự án** mở case study tương ứng.
+- `src/components/ProjectCaseStudyModal.tsx`: nội dung chi tiết dự án kèm sơ đồ kiến trúc SVG riêng cho từng dự án, khối benchmark phân loại rõ phạm vi kiểm định và ghi chú thử nghiệm lịch sử.
 - `src/components/DeferredOverlay.tsx`: trạng thái tải/lỗi khi mở nội dung được tải riêng.
-- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung tiếng Anh/Việt (bao gồm danh sách cuộc thi).
+- `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung song ngữ Anh/Việt đồng bộ (hồ sơ, 4 dự án, 8 nhóm kỹ năng, kinh nghiệm, chứng chỉ, cuộc thi).
 - `src/i18n/`: ngôn ngữ và nhãn giao diện.
 - `src/index.css`: bố cục desktop/mobile và hiệu ứng.
-- `public/`: ảnh hero, video laptop, avatar, favicon và CV.
+- `public/`: ảnh hero, video laptop, avatar, favicon và CV (`Le_Hoang_Duy_Minh_CV.pdf`).
 
 ## Điều khiển
 
-- Cuộn xuống hoặc vuốt lên: vào laptop/chuyển sang dự án tiếp theo.
+- Cuộn xuống hoặc vuốt lên: vào laptop/chuyển sang dự án tiếp theo (`01/04` → `04/04` rồi quay vòng).
 - Cuộn lên hoặc vuốt xuống: về dự án trước; từ dự án đầu tiên sẽ trở về hero.
 - Trong cảnh laptop, vuốt ngang cũng chuyển dự án.
 - `ArrowDown`, `PageDown`, `Space`: tiến; `ArrowUp`, `PageUp`: lùi.
 - `ArrowLeft`/`ArrowRight`: chuyển dự án trong cảnh laptop.
 - Các nút điều hướng và màn hình laptop cũng có thể dùng để chuyển cảnh.
 - `Escape` đóng drawer hoặc chi tiết dự án đã mở.
-- Nút VI/EN đổi ngôn ngữ; lựa chọn được lưu ở trình duyệt.
+- Nút VI/EN đổi ngôn ngữ trực tiếp (bao gồm cả modal chi tiết đang mở); lựa chọn được lưu ở trình duyệt.
 
 ## Tối ưu animation mobile và desktop
 
@@ -52,7 +59,7 @@ Vite hiển thị địa chỉ local trong terminal. Dùng bản production đ�
 
 Gradient mask của ảnh hero/laptop được giữ cố định theo lớp ảnh và breakpoint. Không nội suy các custom property kế thừa (`--m0`, `--mt`, `--mb`, `--ms`) trong lúc chuyển cảnh: cách cũ khiến trình duyệt phải tính lại style và vẽ lại các lớp ảnh lớn liên tục. Chuyển động chính vẫn dùng transform/opacity, giữ bố cục và hình ảnh đích.
 
-Chỉ màn hình dự án đang xem được dựng trong DOM. Hai dự án còn lại không còn nằm ẩn bên dưới. `will-change` của các lớp ảnh lớn chỉ được bật khi chuyển cảnh; sự kiện resize được gom vào một lần xử lý mỗi animation frame.
+Chỉ màn hình dự án đang xem được dựng trong DOM. Các dự án còn lại không còn nằm ẩn bên dưới. `will-change` của các lớp ảnh lớn chỉ được bật khi chuyển cảnh; sự kiện resize được gom vào một lần xử lý mỗi animation frame.
 
 Hiệu ứng đung đưa thẻ được tạm dừng khi tab bị ẩn hoặc người xem mở drawer/modal. Gợi ý cuộn dừng animation khi bị ẩn. Các bản hero desktop/mobile hủy animation cũ trước khi chạy lại để tránh tích lũy animation trên bản đang ẩn.
 
@@ -64,7 +71,7 @@ Drawer hồ sơ và modal chi tiết được tách thành các chunk tải khi 
 
 Video dùng preload của trình duyệt. Scene chờ phát video và khung hình giải mã trước khi chuyển; giữ khung hình cuối trong đoạn hòa sang ảnh laptop tĩnh. Nếu video chưa sẵn sàng, phát bị từ chối hoặc bị kẹt, scene dùng đường hòa ảnh dự phòng. Chế độ `prefers-reduced-motion` bỏ chuyển động không cần thiết. Resize sử dụng cảnh đích kể cả khi scene chưa hoàn tất.
 
-## Kết quả đo
+## Kết quả đo tối ưu scene (28/12/2026)
 
 So sánh bản production trước tối ưu (`3aa9021`) với bản tối ưu ngày 28/12/2026, trên cùng máy bằng headless Chrome, viewport mobile 390×844 và desktop 1440×900, CPU throttling 4×. Trace ghi từ thao tác vào laptop đến khi scene mở khóa. Đây là phép đo mô phỏng một lượt cho mỗi cấu hình, không phải benchmark trên thiết bị thật hay cam kết 60 FPS.
 
@@ -85,20 +92,17 @@ p95 là khoảng cách mà 95% mẫu khung hình không vượt quá. Kết qu�
 
 ## Kiểm tra trước khi phát hành
 
-1. Chạy `npm run build`; mở `npm run preview`.
-2. Kiểm tra 1440×900, 1280×720, 820×1180, 390×844, 375×667 và 844×390.
-3. Đi hero → dự án 1 → dự án 2 → dự án 1 → hero, rồi lặp lại; thử cuộn liên tiếp trong khi scene đang bận.
-4. Vuốt mobile, dùng bàn phím và đổi kích thước khi đang chuyển cảnh. Kiểm tra không có chữ hero chồng lên laptop khi qua breakpoint 820 px.
-5. Mở/đóng hồ sơ, liên hệ, chi tiết dự án; đổi VI/EN. Kiểm tra animation đóng và tương tác sau khi đóng.
-6. Bật Reduced Motion trong công cụ mô phỏng; chặn request `laptop-spin.mp4` hoặc thử mạng chậm để kiểm tra đường dự phòng.
-7. Trong DevTools Performance, bật CPU throttling 4×, ghi một lượt chuyển hero → laptop và so sánh Paint/Layout/Recalculate Style. Trong Network, kiểm tra drawer/modal không tải trước khi mở.
-
-Build TypeScript/Vite và 12 kịch bản scene/responsive đã qua kiểm tra, cùng với vuốt mobile, bàn phím, mở/đóng overlay, đổi ngôn ngữ và khả năng phục hồi khi chunk overlay tải lỗi. Các luồng được kiểm tra bằng công cụ trình duyệt có sẵn ngoài repository; không thêm dependency kiểm thử vào dự án. Safari/Firefox và hiệu năng trên điện thoại vật lý vẫn cần xác nhận riêng trước khi đưa ra cam kết về tốc độ trên các thiết bị đó.
+1. Chạy `npx tsc --noEmit && npm run build`; mở `npm run preview`.
+2. Kiểm tra desktop (`1440×900`) và mobile (`390×844`).
+3. Đi hero → `01/04` (PetroTwin V2) → `02/04` (Drone Analytics) → `03/04` (Agentix) → `04/04` (Resuvo) → vòng về `01/04` → quay lại hero; kiểm tra chuyển tới/lui, bàn phím và vuốt mobile.
+4. Mở `Profile & Stack` → kiểm tra About Me, 4 mốc dự án trong timeline, nhóm kỹ năng `01` (featured) tới `08 / AI Agent & Harness Engineering`, và tab `04 / Competitions & Hackathons` → nhấn **View Project** mở thẳng case study Agentix (`P07`).
+5. Đổi ngôn ngữ VI/EN (`dự án (04)` / `portfolio`), kiểm tra case study PetroTwin V2 (benchmark khóa 2026 và mục thử nghiệm lịch sử V1 tách biệt) và Agentix (phân biệt rõ bài mẫu verifier, bài public tự kiểm và trạng thái nộp bài Vòng 2).
+6. Kiểm tra tải xuống CV (`/Le_Hoang_Duy_Minh_CV.pdf`) từ cả tab Profile lẫn Contact drawer.
 
 ## Nội dung và triển khai
 
-Cập nhật cả `portfolioData.ts` và `portfolioDataVi.ts` khi thay nội dung dự án. Thay CV/ảnh trong `public/` và kiểm tra đường dẫn tương ứng.
+Cập nhật cả `src/data/portfolioData.ts`, `src/data/portfolioDataVi.ts` và `src/i18n/translations.ts` khi thay đổi nội dung. Thay CV/ảnh trong `public/` và kiểm tra đường dẫn tương ứng.
 
 Triển khai lên static hosting bằng lệnh build `npm run build`, thư mục xuất bản `dist/`. Các asset hiện dùng đường dẫn bắt đầu từ `/`, nên cấu hình hiện tại dành cho website ở gốc domain; triển khai dưới một subpath cần chỉnh cả Vite base và đường dẫn asset.
 
-Repo hiện có các file `dist/` và `node_modules/` được theo dõi từ trước. Luôn cài theo lockfile và build lại khi triển khai; không dựa vào bundle `dist/` cũ. Commit tối ưu chỉ cập nhật mã nguồn và README, không đưa cache hay dependency cục bộ vào bản vá.
+Repo hiện có các file `dist/` và `node_modules/` được theo dõi từ trước. Luôn cài theo lockfile và build lại khi triển khai; không dựa vào bundle `dist/` cũ. Các commit chỉ cập nhật mã nguồn và tài liệu (`src/`, `index.html`, `README.md`), không đưa cache hay dependency cục bộ vào bản vá.

@@ -1118,6 +1118,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
                 projectDetails: t.projects.projectDetails,
                 github: t.projects.github,
                 liveDemo: t.projects.liveDemo,
+                clickNextCase: t.projects.clickNextCase,
               }}
             />
           </div>
@@ -1128,6 +1129,12 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         <div
           className="screen-hit"
           onClick={goNext}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              goNext();
+            }
+          }}
           role="button"
           tabIndex={modeState === 'case' ? 0 : -1}
           aria-label="Next project case"
@@ -1191,7 +1198,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         </button>
 
         <button ref={tag2Ref} type="button" className="tag t2 pre" onClick={toCase}>
-          {isVi ? 'dự án (03)' : 'portfolio'}
+          {isVi ? `dự án (${String(projects.length).padStart(2, '0')})` : 'portfolio'}
         </button>
 
         <button

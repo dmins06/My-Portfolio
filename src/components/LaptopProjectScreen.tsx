@@ -9,6 +9,7 @@ interface LaptopProjectScreenProps {
     projectDetails: string;
     github: string;
     liveDemo: string;
+    clickNextCase: string;
   };
 }
 
@@ -21,7 +22,7 @@ const PetroTwinDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
         <span className="inline-block w-[10px] h-[10px] rounded-full bg-[#e3a88a]" />
         <span className="inline-block w-[10px] h-[10px] rounded-full bg-[#74b48a]" />
         <span className="ml-[8px] text-[13px] font-semibold tracking-[0.08em] text-[#f0d6c6]">
-          PETROTWIN // MARKET TERMINAL &amp; ETL PIPELINE
+          PETROTWIN V2 // UNIFIED ETL &amp; SARIMAX FORECASTING
         </span>
       </div>
       <span className="px-[10px] py-[3px] text-[11px] font-semibold tracking-[0.12em] bg-[#2a1118] border border-[#6e2433] text-[#f0d6c6]">
@@ -31,18 +32,18 @@ const PetroTwinDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
 
     {/* Main Data Visualization Grid */}
     <div className="grid grid-cols-12 gap-[18px] my-[16px] flex-1 min-h-0">
-      {/* Left: Event-driven ETL stages */}
+      {/* Left: Unified Bronze-Silver-Gold & V2 Pipeline stages */}
       <div className="col-span-5 flex flex-col justify-between bg-[#160a0e] border border-[#3a1821] p-[14px]">
         <div className="text-[11px] tracking-[0.14em] text-[#cfa89c] uppercase mb-[8px]">
-          EVENT-DRIVEN DATA PIPELINE
+          UNIFIED BRONZE–SILVER–GOLD PIPELINE
         </div>
         <div className="space-y-[8px]">
           {[
-            { idx: '01', name: 'CHANGE DETECTOR', meta: '30m Cron · Content Hash' },
-            { idx: '02', name: 'MARKET COLLECTORS', meta: 'COMECO · Brent · USD/VND' },
-            { idx: '03', name: 'QUARANTINE GATE', meta: 'quality_report + CSV audit' },
-            { idx: '04', name: 'TIDB CLOUD / MYSQL', meta: '7 SQL Migrations · ORM' },
-            { idx: '05', name: 'SARIMAX + XGBOOST', meta: 'petrotwin-m4-v1 · TreeSHAP' },
+            { idx: '01', name: 'CHANGE DETECTOR', meta: '30m Cron · Content Fingerprint' },
+            { idx: '02', name: '8 MARKET & TAX FEEDS', meta: 'COMECO · Brent · WTI · FX · Taxes' },
+            { idx: '03', name: 'PIT ALIGN & QUARANTINE', meta: 'available_at <= cutoff · SHA-256' },
+            { idx: '04', name: 'TIDB CLOUD / MYSQL', meta: '11 SQL Migrations · State Ledger' },
+            { idx: '05', name: 'SARIMAX V2 + TAX ENGINE', meta: 'Rule-Based Tax · E10 Transfer' },
           ].map((step, i) => (
             <div
               key={step.idx}
@@ -61,14 +62,14 @@ const PetroTwinDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
         </div>
       </div>
 
-      {/* Right: Forecast Chart & Verified Metrics */}
+      {/* Right: Forecast Chart & Verified V2 Metrics */}
       <div className="col-span-7 flex flex-col gap-[14px]">
         <div className="flex-1 bg-[#160a0e] border border-[#3a1821] p-[14px] flex flex-col">
           <div className="flex items-center justify-between mb-[8px]">
             <span className="text-[11px] tracking-[0.12em] text-[#cfa89c]">
-              RETAIL FUEL SERIES &amp; BOG SCENARIOS
+              SARIMAX V2 · TAX POLICY DELTA &amp; BOG SCENARIOS
             </span>
-            <span className="text-[10px] text-[#f0d6c6]">FORECAST HORIZON →</span>
+            <span className="text-[10px] text-[#f0d6c6]">DA 70.64% · n=218 →</span>
           </div>
           <svg viewBox="0 0 420 155" className="w-full flex-1 block">
             <defs>
@@ -135,9 +136,9 @@ const PetroTwinDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
 
         <div className="grid grid-cols-3 gap-[10px]">
           {[
-            { k: 'COMMITS', v: '103', sub: 'dmins06 on main' },
-            { k: 'MIGRATIONS', v: '001–007', sub: 'TiDB / MySQL' },
-            { k: 'STACK', v: 'FASTAPI', sub: '+ Next.js 15' },
+            { k: 'V2 TEST MAE', v: '1,242', sub: '-5.5% vs V1 (VND/L)' },
+            { k: 'MIGRATIONS', v: '001–011', sub: 'TiDB / MySQL' },
+            { k: 'E10 TRANSFER', v: '883', sub: '-19.1% vs Naive' },
           ].map((m) => (
             <div key={m.k} className="bg-[#160a0e] border border-[#3a1821] px-[12px] py-[10px]">
               <div className="text-[9.5px] tracking-[0.14em] text-[#cfa89c]">{m.k}</div>
@@ -368,6 +369,157 @@ const ResuvoDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
   </div>
 );
 
+const AgentixDisplay: React.FC<{ project: ProjectItem }> = ({ project }) => (
+  <div className="w-full h-full flex flex-col justify-between p-[26px] bg-[#0e0709] text-[#f8ece4] font-mono-tech select-none">
+    {/* Terminal Header */}
+    <div className="flex items-center justify-between border-b border-[#3a1821] pb-[12px]">
+      <div className="flex items-center gap-[10px]">
+        <span className="inline-block w-[10px] h-[10px] rounded-full bg-[#c94a59]" />
+        <span className="inline-block w-[10px] h-[10px] rounded-full bg-[#e3a88a]" />
+        <span className="inline-block w-[10px] h-[10px] rounded-full bg-[#74b48a]" />
+        <span className="ml-[8px] text-[13px] font-semibold tracking-[0.08em] text-[#f0d6c6]">
+          AGENTIX // HARBOR 0.27.0 AGENT HARNESS · ARCHITECTURE VIEW
+        </span>
+      </div>
+      <span className="px-[10px] py-[3px] text-[11px] font-semibold tracking-[0.12em] bg-[#6b0d21] border border-[#b45355] text-white">
+        {project.projectCode} · {project.statusBadge}
+      </span>
+    </div>
+
+    {/* Main Architecture & Evaluation Grid */}
+    <div className="grid grid-cols-12 gap-[18px] my-[16px] flex-1 min-h-0">
+      {/* Left: Verified Execution Workflow & Model Orchestration */}
+      <div className="col-span-7 flex flex-col justify-between bg-[#160a0e] border border-[#3a1821] p-[14px]">
+        <div className="flex items-center justify-between mb-[6px]">
+          <span className="text-[11px] tracking-[0.14em] text-[#cfa89c] uppercase">
+            AUTONOMOUS EXECUTION WORKFLOW
+          </span>
+          <span className="text-[9.5px] tracking-[0.1em] text-[#e3a88a]">
+            CONCEPTUAL DIAGRAM
+          </span>
+        </div>
+
+        <div className="space-y-[7px]">
+          {[
+            {
+              idx: '01',
+              name: 'AGENT ORCHESTRATOR',
+              meta: 'MinhAgent(BaseAgent) · 40-Step Loop · 520s Internal Deadline',
+              highlight: false,
+            },
+            {
+              idx: '02',
+              name: 'VNPT LLM GATEWAY',
+              meta: '2-Phase Routing (v-swift → v-pro) · Shared 20 RPM / 200K TPM',
+              highlight: true,
+            },
+            {
+              idx: '03',
+              name: 'MULTIMODAL TOOL ADAPTERS',
+              meta: 'XLSX · PDF · Image · Web ERP · X11 (:99) · Desktop API',
+              highlight: false,
+            },
+            {
+              idx: '04',
+              name: 'VERIFIER & CONTEXT GUARD',
+              meta: 'OutputVerifier · SHA-256 Protected Inputs · Compaction',
+              highlight: false,
+            },
+            {
+              idx: '05',
+              name: 'TRAJECTORY & ISOLATION',
+              meta: 'ATIF-v1.8 Atomic Flush · SecretRedactor · Docker UID 65534 RO',
+              highlight: false,
+            },
+          ].map((stage) => (
+            <div
+              key={stage.idx}
+              className={`px-[10px] py-[6.5px] border ${
+                stage.highlight
+                  ? 'bg-[#6b0d21] border-[#b45355] text-white'
+                  : 'bg-[#1c0d12] border-[#35161f] text-[#f3dfd3]'
+              }`}
+            >
+              <div className="text-[11px] font-bold tracking-[0.04em]">
+                {stage.idx} / {stage.name}
+              </div>
+              <div className="text-[9.5px] text-[#cfa89c] mt-[2px] leading-snug">
+                {stage.meta}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Right: Verified Dev Benchmarks & Runtime Constraints */}
+      <div className="col-span-5 flex flex-col gap-[12px]">
+        <div className="flex-1 bg-[#160a0e] border border-[#3a1821] p-[14px] flex flex-col justify-between">
+          <div className="text-[11px] tracking-[0.12em] text-[#cfa89c] uppercase">
+            DEV BENCHMARKS (NOT OFFICIAL SCORE)
+          </div>
+
+          <div className="space-y-[8px] my-[6px]">
+            <div className="p-[9px] bg-[#1c0d12] border-l-2 border-[#74b48a]">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-[#cfa89c]">OFFICIAL EXAMPLES</span>
+                <span className="text-[13px] font-bold text-[#74b48a]">6 / 6 · 1.000</span>
+              </div>
+              <div className="text-[9.5px] text-[#f3dfd3] mt-[2px]">
+                Docker Verifier · F/G/P=1 · 0 Exceptions
+              </div>
+            </div>
+
+            <div className="p-[9px] bg-[#1c0d12] border-l-2 border-[#e3a88a]">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-[#cfa89c]">PUBLIC (INTERNAL)</span>
+                <span className="text-[13px] font-bold text-[#e3a88a]">5 / 5 VERIFIED</span>
+              </div>
+              <div className="text-[9.5px] text-[#f3dfd3] mt-[2px]">
+                X11 · Desktop · XLSX · Vision · Web ERP
+              </div>
+            </div>
+
+            <div className="p-[9px] bg-[#2a1118] border border-[#6e2433]">
+              <div className="flex items-center justify-between">
+                <span className="text-[10px] text-[#f0d6c6]">ROUND 2 PRIVATE</span>
+                <span className="text-[11px] font-bold text-white">SUBMITTED</span>
+              </div>
+              <div className="text-[9.5px] text-[#cfa89c] mt-[2px]">
+                VNPT AI Hackathon 2026 · Track 2
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-[10px]">
+          <div className="bg-[#160a0e] border border-[#3a1821] px-[12px] py-[9px]">
+            <div className="text-[9px] tracking-[0.14em] text-[#cfa89c]">RATE LIMITER</div>
+            <div className="text-[17px] font-bold text-white mt-[2px]">20 RPM</div>
+            <div className="text-[9.5px] text-[#cfa89c]">200K TPM Shared</div>
+          </div>
+          <div className="bg-[#160a0e] border border-[#3a1821] px-[12px] py-[9px]">
+            <div className="text-[9px] tracking-[0.14em] text-[#cfa89c]">TEST SUITE</div>
+            <div className="text-[17px] font-bold text-white mt-[2px]">42 TESTS</div>
+            <div className="text-[9.5px] text-[#cfa89c]">Pytest · Offline</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {/* Tech pills row (bottom spacing reserved for action bar) */}
+    <div className="flex flex-wrap gap-[6px] pb-[56px]">
+      {project.technologies.slice(0, 9).map((tech) => (
+        <span
+          key={tech}
+          className="px-[8px] py-[3px] text-[10.5px] bg-[#1e0e14] border border-[#4a1e2a] text-[#ead3c1]"
+        >
+          {tech}
+        </span>
+      ))}
+    </div>
+  </div>
+);
+
 export const LaptopProjectScreen: React.FC<LaptopProjectScreenProps> = ({
   project,
   onOpenCaseStudy,
@@ -380,6 +532,7 @@ export const LaptopProjectScreen: React.FC<LaptopProjectScreenProps> = ({
     >
       {project.visualType === 'petrotwin' && <PetroTwinDisplay project={project} />}
       {project.visualType === 'drone-analytics' && <DroneAnalyticsDisplay project={project} />}
+      {project.visualType === 'agentix' && <AgentixDisplay project={project} />}
       {project.visualType === 'resuvo' && <ResuvoDisplay project={project} />}
 
       {/* Interactive Action Bar pinned to bottom of the laptop display (above screen-hit) */}
@@ -427,7 +580,7 @@ export const LaptopProjectScreen: React.FC<LaptopProjectScreenProps> = ({
         </div>
 
         <span className="font-mono-tech text-[10.5px] text-[#cfa89c] tracking-[0.08em]">
-          CLICK SCREEN FOR NEXT CASE →
+          {labels.clickNextCase}
         </span>
       </div>
     </div>

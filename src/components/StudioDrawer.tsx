@@ -21,6 +21,7 @@ export type StudioDrawerMode = 'profile' | 'contact' | null;
 interface StudioDrawerProps {
   mode: StudioDrawerMode;
   onClose: () => void;
+  onOpenProjectById?: (projectId: string) => void;
 }
 
 interface ContributionDay {
@@ -157,7 +158,11 @@ const GithubMiniCalendar: React.FC<{
   );
 };
 
-export const StudioDrawer: React.FC<StudioDrawerProps> = ({ mode, onClose }) => {
+export const StudioDrawer: React.FC<StudioDrawerProps> = ({
+  mode,
+  onClose,
+  onOpenProjectById,
+}) => {
   const {
     locale,
     personalInfo,
@@ -541,6 +546,7 @@ export const StudioDrawer: React.FC<StudioDrawerProps> = ({ mode, onClose }) => 
                           key={competition.id}
                           competition={competition}
                           labels={t.competitions}
+                          onViewProject={onOpenProjectById}
                         />
                       ))}
                     </div>

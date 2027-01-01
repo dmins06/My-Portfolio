@@ -1,15 +1,17 @@
 import React from 'react';
-import { ArrowUpRight, Trophy } from 'lucide-react';
+import { ArrowUpRight, BookOpen, Trophy } from 'lucide-react';
 import type { CompetitionItem, CompetitionStatus } from '../data/portfolioData';
 import type { UiTranslations } from '../i18n/translations';
 
 interface CompetitionCardProps {
   competition: CompetitionItem;
   labels: UiTranslations['competitions'];
+  onViewProject?: (projectId: string) => void;
 }
 
 const STATUS_BADGE_STYLES: Record<CompetitionStatus, string> = {
   'in-progress': 'bg-[#4a0d18] text-[#f0d6c6] border-[#4a0d18]',
+  submitted: 'bg-[#6b0d21] text-white border-[#821f2d]',
   completed: 'bg-[#efe3da] text-[#4a0d18] border-[#c8a89a]',
   upcoming: 'bg-[#f7efe8] text-[#6c4a50] border-[#dfcbc0]',
 };
@@ -17,10 +19,17 @@ const STATUS_BADGE_STYLES: Record<CompetitionStatus, string> = {
 export const CompetitionCard: React.FC<CompetitionCardProps> = ({
   competition,
   labels,
+  onViewProject,
 }) => {
   const metadata = [
     competition.track
       ? { label: labels.trackLabel, value: competition.track, accent: true }
+      : null,
+    competition.stage
+      ? { label: labels.stageLabel, value: competition.stage, accent: true }
+      : null,
+    competition.projectName
+      ? { label: labels.projectLabel, value: competition.projectName, accent: false }
       : null,
     competition.category
       ? { label: labels.categoryLabel, value: competition.category, accent: false }
@@ -34,6 +43,7 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({
   const hasBenchmarks =
     Array.isArray(competition.benchmarks) && competition.benchmarks.length > 0;
   const hasOfficialUrl = Boolean(competition.officialUrl?.trim());
+  const hasLinkedProject = Boolean(competition.projectId && onViewProject);
   const hasTechnologies =
     Array.isArray(competition.technologies) && competition.technologies.length > 0;
 
@@ -138,7 +148,7 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({
                 <span className="font-mono-tech text-[10px] uppercase tracking-[0.1em] text-[#6c4a50]">
                   {metric.label}
                 </span>
-                <span className="text-xs font-extrabold text-[#4a0d18]">
+                <span className="text-xs font-extrabold text-[#4a0d18] text-right">
                   {metric.value}
                 </span>
               </div>
@@ -147,18 +157,31 @@ export const CompetitionCard: React.FC<CompetitionCardProps> = ({
         </div>
       )}
 
-      {/* Optional Official Competition Link */}
-      {hasOfficialUrl && (
-        <div className="pt-2 border-t border-[#efe3da]">
-          <a
-            href={competition.officialUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#4a0d18] text-white text-xs font-bold uppercase tracking-[0.08em] no-underline hover:bg-[#821f2d] transition-colors shadow-[0_3px_0_rgba(0,0,0,0.2)]"
-          >
-            <span>{labels.officialLinkLabel}</span>
-            <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
-          </a>
+      {/* Action Footer: View Project + Optional Official Link */}
+      {(hasLinkedProject || hasOfficialUrl) && (
+        <div className="pt-3 border-t border-[#efe3da] flex flex-wrap items-center gap-2.5">
+          {hasLinkedProject && (
+            <button
+              type="button"
+              onClick={() => onViewProject!(competition.projectId!)}
+              className="inline-flex items-center gap-1.5 px-4 py-2 bg-[#4a0d18] text-white text-xs font-bold uppercase tracking-[0.08em] cursor-pointer border-0 hover:bg-[#821f2d] transition-colors shadow-[0_3px_0_rgba(0,0,0,0.2)]"
+            >
+              <BookOpen className="w-3.5 h-3.5" aria-hidden="true" />
+              <span>{labels.viewProjectLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </button>
+          )}
+          {hasOfficialUrl && (
+            <a
+              href={competition.officialUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 bg-[#f7efe8] border border-[#c8a89a] text-[#4a0d18] text-xs font-bold uppercase tracking-[0.08em] no-underline hover:bg-[#efe3da] transition-colors"
+            >
+              <span>{labels.officialLinkLabel}</span>
+              <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+            </a>
+          )}
         </div>
       )}
     </article>

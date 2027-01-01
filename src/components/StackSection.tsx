@@ -186,6 +186,31 @@ const TechnicalMiniDiagram: React.FC<{ type: SkillCategory['diagramType'] }> = (
     );
   }
 
+  if (type === 'agent') {
+    return (
+      <svg
+        viewBox="0 0 260 64"
+        className="w-full h-14 border border-rule bg-paper p-2"
+        aria-hidden="true"
+      >
+        <rect x="10" y="16" width="54" height="32" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="37" y="35" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.5" fill="#111111">
+          ORCH
+        </text>
+        <line x1="64" y1="32" x2="86" y2="32" stroke="#111111" strokeWidth="1.2" />
+        <rect x="86" y="16" width="66" height="32" fill="#111111" />
+        <text x="119" y="35" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.5" fill="#FAFAF8">
+          LLM/TOOLS
+        </text>
+        <line x1="152" y1="32" x2="174" y2="32" stroke="#111111" strokeWidth="1.2" />
+        <rect x="174" y="16" width="76" height="32" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+        <text x="212" y="35" textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="7.5" fill="#111111">
+          VERIFY+ATIF
+        </text>
+      </svg>
+    );
+  }
+
   return (
     <svg
       viewBox="0 0 260 64"
@@ -359,19 +384,23 @@ export const StackSection: React.FC = () => {
         </div>
       )}
 
-      {/* Secondary 3-Column x 2-Row Editorial Grid (Categories 02 - 07) */}
+      {/* Secondary Editorial Grid (Categories 02+) */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-        {secondaryCategories.map((category, idx) => (
-          <div
-            key={category.id}
-            className={`stack-col-card flex flex-col justify-between p-6 sm:p-10 hover:bg-paper/60 transition-colors border-rule ${
-              idx < secondaryCategories.length - 1 ? 'border-b' : ''
-            } ${idx % 2 === 0 ? 'md:border-r' : 'md:border-r-0'} ${
-              idx >= 4 ? 'md:border-b-0' : 'md:border-b'
-            } ${(idx + 1) % 3 !== 0 ? 'lg:border-r' : 'lg:border-r-0'} ${
-              idx >= 3 ? 'lg:border-b-0' : 'lg:border-b'
-            }`}
-          >
+        {secondaryCategories.map((category, idx) => {
+          const total = secondaryCategories.length;
+          const mdLastRowStart = Math.floor((total - 1) / 2) * 2;
+          const lgLastRowStart = Math.floor((total - 1) / 3) * 3;
+          return (
+            <div
+              key={category.id}
+              className={`stack-col-card flex flex-col justify-between p-6 sm:p-10 hover:bg-paper/60 transition-colors border-rule ${
+                idx < total - 1 ? 'border-b' : ''
+              } ${idx % 2 === 0 ? 'md:border-r' : 'md:border-r-0'} ${
+                idx >= mdLastRowStart ? 'md:border-b-0' : 'md:border-b'
+              } ${(idx + 1) % 3 !== 0 ? 'lg:border-r' : 'lg:border-r-0'} ${
+                idx >= lgLastRowStart ? 'lg:border-b-0' : 'lg:border-b'
+              }`}
+            >
             <div className="space-y-6">
               <div className="flex items-center justify-between font-mono text-xs uppercase tracking-technical text-muted">
                 <span>{category.index}</span>
@@ -411,7 +440,8 @@ export const StackSection: React.FC = () => {
               </div>
             </div>
           </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

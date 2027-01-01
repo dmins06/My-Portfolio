@@ -27,7 +27,7 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
         viewBox="0 0 880 310"
         className="w-full min-w-[680px] h-auto block"
         role="img"
-        aria-label="System topology of PetroTwin from cron detection and market collectors through quarantine ETL, TiDB/MySQL, model package petrotwin-m4-v1, FastAPI, and Next.js Market Terminal"
+        aria-label="System topology of PetroTwin V2 from cron detection and 8 market/tax sources through Bronze-Silver-Gold unified ETL, TiDB/MySQL (11 migrations), SARIMAX V2 + Rule-Based Tax Policy Engine, E10 cold-start transfer, FastAPI, and Next.js dashboard"
       >
         <rect width="880" height="310" fill="#FAFAF8" />
         <rect x="12" y="12" width="856" height="286" fill="none" stroke="#111111" strokeWidth="1.2" />
@@ -42,10 +42,10 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
           fontWeight="700"
           fill="#FAFAF8"
         >
-          PETROTWIN (P01) // EVENT-DRIVEN DATA ENGINEERING &amp; MLOPS TOPOLOGY
+          PETROTWIN V2 (P01) // UNIFIED BRONZE–SILVER–GOLD &amp; SARIMAX-ONLY TOPOLOGY
         </text>
 
-        {/* Column 1: Triggers & Sources */}
+        {/* Column 1: Triggers & 8 Sources */}
         <g transform="translate(32, 66)">
           <rect x="0" y="0" width="180" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
           <text x="14" y="24" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
@@ -55,71 +55,74 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
             petrotwin-detect.yml
           </text>
           <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            30m Cron · Hash Fingerprints
+            30m Cron · Content Hash
           </text>
 
           <rect x="0" y="116" width="180" height="96" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
           <text x="14" y="140" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#777777">
-            02 // UPSTREAM FEEDS
+            02 // 8 UPSTREAM SOURCES
           </text>
-          <text x="14" y="162" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#111111">
-            COMECO · Brent · FX
+          <text x="14" y="160" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#111111">
+            COMECO · Brent · WTI · FX
           </text>
-          <text x="14" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Collectors &amp; Lock Guard
+          <text x="14" y="178" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            VAT · EPT · SCT · Import Duty
+          </text>
+          <text x="14" y="194" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            EIA/FRED · SBV · Gov Portal
           </text>
         </g>
 
-        {/* Column 2: Pipeline & Storage Core */}
+        {/* Column 2: Unified Pipeline & V2 Model Core */}
         <g transform="translate(260, 66)">
           <rect x="0" y="0" width="345" height="212" fill="#FAFAF8" stroke="#111111" strokeWidth="1.5" />
           <rect x="0" y="0" width="345" height="28" fill="#111111" />
           <text x="14" y="18" fontFamily="IBM Plex Mono, monospace" fontSize="10" fontWeight="700" fill="#FAFAF8">
-            PETROTWIN-UPDATE PIPELINE &amp; DATA LAYER
+            UNIFIED PIPELINE &amp; V2 MODELING LAYER
           </text>
 
           <rect x="16" y="44" width="150" height="72" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="26" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-            ETL &amp; Quarantine
+          <text x="26" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            Bronze→Silver→Gold
           </text>
-          <text x="26" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            fuel_market_panel.csv
+          <text x="26" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            PIT available_at &lt;= cutoff
           </text>
-          <text x="26" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            quarantine + quality_report
+          <text x="26" y="96" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Quarantine · SHA-256 Gold
           </text>
 
           <rect x="180" y="44" width="149" height="72" fill="#111111" />
-          <text x="190" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
+          <text x="190" y="64" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#FAFAF8">
             TiDB Cloud / MySQL
           </text>
-          <text x="190" y="84" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
-            001–007 SQL Migrations
+          <text x="190" y="82" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            001–011 SQL Migrations
           </text>
-          <text x="190" y="98" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
-            Registry &amp; Monitoring
+          <text x="190" y="96" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Tax · Crude · State Ledger
           </text>
 
           <rect x="16" y="128" width="150" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="26" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
-            Model Package M4
+          <text x="26" y="148" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+            SARIMAX V2 + Tax
           </text>
-          <text x="26" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            SARIMAX · XGBoost · Optuna
+          <text x="26" y="166" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            Exog S8 · Rule Tax Engine
           </text>
-          <text x="26" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            BOG Scenarios · TreeSHAP
+          <text x="26" y="180" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            E10 Transfer · BOG Modules
           </text>
 
           <rect x="180" y="128" width="149" height="68" fill="#FAFAF8" stroke="#111111" strokeWidth="1" />
-          <text x="190" y="150" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
+          <text x="190" y="148" fontFamily="IBM Plex Mono, monospace" fontSize="9.5" fontWeight="700" fill="#111111">
             Reconciliation
           </text>
-          <text x="190" y="168" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+          <text x="190" y="166" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
             Actuals vs. Forecast Log
           </text>
-          <text x="190" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
-            MAE / RMSE Tracking
+          <text x="190" y="180" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#777777">
+            MAE 1,241.74 · DA 70.64%
           </text>
         </g>
 
@@ -133,18 +136,18 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
             FastAPI Service
           </text>
           <text x="14" y="66" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
-            Forecast &amp; Monitoring API
+            /live · /health · /ready · API
           </text>
 
           <rect x="0" y="116" width="196" height="96" fill="#111111" />
           <text x="14" y="140" fontFamily="IBM Plex Mono, monospace" fontSize="9" fill="#E5E5E5">
-            WEB TERMINAL // VERCEL
+            DASHBOARD // VERCEL
           </text>
           <text x="14" y="162" fontFamily="IBM Plex Mono, monospace" fontSize="11" fontWeight="700" fill="#FAFAF8">
             Next.js 15 + React 19
           </text>
           <text x="14" y="182" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
-            Pan/Zoom Charts · XAI View
+            Liquid Glass · Reconciliation
           </text>
         </g>
 
@@ -153,6 +156,220 @@ const CaseStudyArchitectureDiagram: React.FC<{ project: ProjectItem }> = ({ proj
         <line x1="212" y1="226" x2="260" y2="226" stroke="#111111" strokeWidth="1.5" />
         <line x1="605" y1="114" x2="652" y2="114" stroke="#111111" strokeWidth="1.5" />
         <line x1="605" y1="226" x2="652" y2="226" stroke="#111111" strokeWidth="1.5" />
+      </svg>
+    );
+  }
+
+  if (project.id === 'agentix') {
+    return (
+      <svg
+        viewBox="0 0 880 340"
+        className="w-full min-w-[680px] h-auto block"
+        role="img"
+        aria-label="Conceptual system architecture of Agentix (P07) Harbor 0.27.0 AI Agent Harness from Task Instruction through Agent Orchestrator, VNPT LLM Gateway, Tool Selection, Container Execution, Output Verification, ATIF-v1.8 Trajectory Recording, and Task Result"
+      >
+        <defs>
+          <marker id="agArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#111111" />
+          </marker>
+        </defs>
+        <rect width="880" height="340" fill="#FAFAF8" />
+        <rect x="12" y="12" width="856" height="316" fill="none" stroke="#111111" strokeWidth="1.2" />
+
+        {/* Top Bar */}
+        <rect x="12" y="12" width="856" height="32" fill="#111111" />
+        <text
+          x="26"
+          y="32"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="10.5"
+          fontWeight="700"
+          fill="#FAFAF8"
+        >
+          AGENTIX (P07) // HARBOR 0.27.0 AUTONOMOUS AGENT HARNESS WORKFLOW (CONCEPTUAL TOPOLOGY)
+        </text>
+
+        {/* Row 1: 4 Stages Left-to-Right */}
+        {/* 01 Task Instruction */}
+        <g transform="translate(28, 66)">
+          <rect x="0" y="0" width="186" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            01 // ENTRYPOINT
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            Task Instruction
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            /app Snapshot · Mode Detect
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            SHA-256 Input Integrity Hash
+          </text>
+        </g>
+
+        {/* 02 Agent Orchestrator */}
+        <g transform="translate(238, 66)">
+          <rect x="0" y="0" width="194" height="84" fill="#111111" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            02 // HARBOR BASEAGENT
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FAFAF8">
+            Agent Orchestrator
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            MinhAgent · 40 Steps · 520s
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            Compaction · 3-Domain State
+          </text>
+        </g>
+
+        {/* 03 LLM Gateway */}
+        <g transform="translate(456, 66)">
+          <rect x="0" y="0" width="194" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            03 // MULTI-MODEL ROUTING
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            VNPT LLM Gateway
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            v-swift → v-pro · HTTPX Retry
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            Shared 20 RPM / 200K TPM
+          </text>
+        </g>
+
+        {/* 04 Tool Selection */}
+        <g transform="translate(674, 66)">
+          <rect x="0" y="0" width="178" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            04 // ADAPTER ROUTER
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            Tool Selection
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            XLSX · PDF · Image · Web
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            X11 (:99) · Desktop API
+          </text>
+        </g>
+
+        {/* Row 1 Arrows */}
+        <line x1="214" y1="108" x2="235" y2="108" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+        <line x1="432" y1="108" x2="453" y2="108" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+        <line x1="650" y1="108" x2="671" y2="108" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+
+        {/* Vertical drop from 04 Tool Selection -> 05 Environment Execution */}
+        <line x1="763" y1="150" x2="763" y2="195" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+
+        {/* Row 2: 4 Stages Right-to-Left (05 -> 06 -> 07 -> 08) */}
+        {/* 05 Environment Execution */}
+        <g transform="translate(674, 198)">
+          <rect x="0" y="0" width="178" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            05 // DOCKER SANDBOX
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            Env Execution
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            BaseEnvironment · RO RootFS
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            Private Tokens · UID 65534
+          </text>
+        </g>
+
+        {/* 06 Output Verification */}
+        <g transform="translate(456, 198)">
+          <rect x="0" y="0" width="194" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            06 // QUALITY GATE
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            Output Verification
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            OutputVerifier · XLSX/JSON/CSV
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            Protected Input &amp; GUI Gate
+          </text>
+        </g>
+
+        {/* 07 Trajectory Recording */}
+        <g transform="translate(238, 198)">
+          <rect x="0" y="0" width="194" height="84" fill="#FAFAF8" stroke="#111111" strokeWidth="1.2" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#777777">
+            07 // OBSERVABILITY
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#111111">
+            Trajectory Recording
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            ATIF-v1.8 Atomic Flush
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#555555">
+            SecretRedactor · VisionAudit
+          </text>
+        </g>
+
+        {/* 08 Task Result */}
+        <g transform="translate(28, 198)">
+          <rect x="0" y="0" width="186" height="84" fill="#111111" />
+          <text x="12" y="20" fontFamily="IBM Plex Mono, monospace" fontSize="8.5" fill="#E5E5E5">
+            08 // DELIVERABLE
+          </text>
+          <text x="12" y="40" fontFamily="IBM Plex Mono, monospace" fontSize="10.5" fontWeight="700" fill="#FAFAF8">
+            Task Result
+          </text>
+          <text x="12" y="58" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            /app/output/* + trajectory.json
+          </text>
+          <text x="12" y="72" fontFamily="IBM Plex Mono, monospace" fontSize="8" fill="#E5E5E5">
+            AgentContext Tokens &amp; Status
+          </text>
+        </g>
+
+        {/* Row 2 Arrows (Right-to-Left) */}
+        <line x1="674" y1="240" x2="653" y2="240" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+        <line x1="456" y1="240" x2="435" y2="240" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+        <line x1="238" y1="240" x2="217" y2="240" stroke="#111111" strokeWidth="1.5" markerEnd="url(#agArrow)" />
+
+        {/* Multi-Step Feedback Loop (Verification / Observation -> Agent Orchestrator) */}
+        <path
+          d="M 553 198 L 553 174 L 335 174 L 335 153"
+          fill="none"
+          stroke="#111111"
+          strokeWidth="1.3"
+          strokeDasharray="4 3"
+          markerEnd="url(#agArrow)"
+        />
+        <text
+          x="444"
+          y="169"
+          textAnchor="middle"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8"
+          fill="#555555"
+        >
+          MULTI-STEP OBSERVATION / RETRY FEEDBACK LOOP (UP TO 40 STEPS)
+        </text>
+
+        {/* Bottom Caption */}
+        <text
+          x="28"
+          y="314"
+          fontFamily="IBM Plex Mono, monospace"
+          fontSize="8.5"
+          fill="#555555"
+        >
+          VERIFIED SOURCE: submission/minh_harness/ (agent.py · models.py · tools/ · verify.py · trajectory.py · gui_state.py)
+        </text>
       </svg>
     );
   }
@@ -462,11 +679,18 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
   }, [project, onClose]);
 
   const caseStudy = project?.caseStudy;
-  const isCompleted = project?.status === 'completed';
-  const statusPillClass = isCompleted
-    ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
-    : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
-  const statusDotClass = isCompleted ? 'bg-emerald-500' : 'bg-amber-500 animate-pulse';
+  const statusPillClass =
+    project?.status === 'completed'
+      ? 'border-emerald-700/45 text-emerald-700 dark:border-emerald-400/45 dark:text-emerald-400'
+      : project?.status === 'submitted'
+      ? 'border-[#821f2d]/60 text-[#6b0d21]'
+      : 'border-amber-700/45 text-amber-700 dark:border-amber-400/45 dark:text-amber-400';
+  const statusDotClass =
+    project?.status === 'completed'
+      ? 'bg-emerald-500'
+      : project?.status === 'submitted'
+      ? 'bg-[#821f2d]'
+      : 'bg-amber-500 animate-pulse';
 
   return (
     <AnimatePresence>
@@ -746,6 +970,68 @@ export const ProjectCaseStudyModal: React.FC<ProjectCaseStudyModalProps> = ({
                 </div>
               </div>
             </div>
+
+            {/* Optional Verified Benchmarks & Evaluation */}
+            {((caseStudy.benchmarks && caseStudy.benchmarks.length > 0) ||
+              caseStudy.historicalNote) && (
+              <div className="border-b border-rule">
+                <div className="px-6 sm:px-10 py-6 border-b border-rule flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <span className="tech-label">{t.modal.benchmarksLabel}</span>
+                  <span className="font-mono text-xs text-muted uppercase tracking-technical">
+                    {t.modal.benchmarksQualificationNote}
+                  </span>
+                </div>
+
+                <div className="p-6 sm:p-10 space-y-6">
+                  {caseStudy.benchmarks && caseStudy.benchmarks.length > 0 && (
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {caseStudy.benchmarks.map((item) => {
+                        const badgeClass =
+                          item.tone === 'verified'
+                            ? 'border-emerald-700/50 text-emerald-700 bg-emerald-50/50'
+                            : item.tone === 'internal'
+                            ? 'border-amber-700/50 text-amber-800 bg-amber-50/50'
+                            : 'border-[#821f2d]/50 text-[#6b0d21] bg-[#f7efe8]';
+                        return (
+                          <div
+                            key={`${item.group}-${item.label}`}
+                            className="border border-ink p-5 bg-paper flex flex-col justify-between gap-3"
+                          >
+                            <div className="space-y-2">
+                              <span
+                                className={`inline-block border px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-technical ${badgeClass}`}
+                              >
+                                {item.group}
+                              </span>
+                              <div className="font-mono text-xs font-semibold text-muted uppercase tracking-technical">
+                                {item.label}
+                              </div>
+                              <div className="font-mono text-xl sm:text-2xl font-bold text-ink">
+                                {item.metric}
+                              </div>
+                            </div>
+                            <p className="font-sans text-xs text-muted leading-relaxed pt-2 border-t border-rule">
+                              {item.qualification}
+                            </p>
+                          </div>
+                        );
+                      })}
+                    </div>
+                  )}
+
+                  {caseStudy.historicalNote && (
+                    <div className="border border-dashed border-rule p-4 sm:p-5 bg-paper space-y-1.5">
+                      <div className="font-mono text-[11px] font-bold uppercase tracking-technical text-muted">
+                        {t.modal.historicalExperimentsLabel}
+                      </div>
+                      <p className="font-sans text-xs sm:text-sm text-muted leading-relaxed">
+                        {caseStudy.historicalNote}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
 
             {/* My Responsibilities & Technical Contributions */}
             <div className="border-b border-rule">
