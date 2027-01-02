@@ -1,17 +1,27 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUpRight } from 'lucide-react';
 import { ProjectItem } from '../data/portfolioData';
 import { usePortfolioData } from '../data/usePortfolioData';
 import { LaptopProjectScreen } from './LaptopProjectScreen';
+import {
+  DEFAULT_ASSETS,
+  TET_2027_ASSETS,
+  isTet2027Theme,
+  resolveSeasonalTheme,
+} from '../seasonal/themeConfig';
+import {
+  TetGreetingBadge,
+  TetWordmarkBackDecor,
+  TetWordmarkFrontDecor,
+} from '../seasonal/TetHeroDecor';
+import { TetProjectDecor } from '../seasonal/TetProjectDecor';
 
 const CF = 'https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/';
 const HX = (u: string) =>
   'https://images.higgs.ai/?default=1&output=webp&url=' + encodeURIComponent(u) + '&w=2048&q=85';
 
-const ASSETS = {
-  plate: '/hero-plate.jpg',
+const SHARED_ASSETS = {
   casePlate: HX(CF + 'hf_20261204_135240_1f9d983c-0958-4d77-9e58-ccba9c43b525.png'),
-  cut: '/hero-cut.png',
   badge:
     'https://images.higgs.ai/?default=1&output=webp&url=' +
     encodeURIComponent(CF + 'hf_20261111_001143_65c037e6-0768-4b12-9f17-17be132ce16b.png') +
@@ -32,14 +42,15 @@ const BadgeInnerCard: React.FC<{
   githubUsername: string;
   email: string;
   focusLabel: string;
-}> = ({ avatarUrl, fullName, githubUsername, email, focusLabel }) => (
+  yearLabel?: string;
+}> = ({ avatarUrl, fullName, githubUsername, email, focusLabel, yearLabel = '2026' }) => (
   <div className="card">
     <h4>
       STUDENT
       <br />
       CARD
     </h4>
-    <div className="yr">2026</div>
+    <div className="yr">{yearLabel}</div>
     <div className="role">DATA SCIENCE AND AI</div>
     <div
       className="ph"
@@ -74,6 +85,16 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
 }) => {
   const { locale, toggleLocale, personalInfo, projects, t } = usePortfolioData();
   const isVi = locale === 'vi';
+  const seasonalTheme = useMemo(() => resolveSeasonalTheme(), []);
+  const isTet = isTet2027Theme(seasonalTheme);
+  const heroAssets = isTet ? TET_2027_ASSETS : DEFAULT_ASSETS;
+
+  useEffect(() => {
+    document.documentElement.dataset.seasonalTheme = seasonalTheme;
+    return () => {
+      delete document.documentElement.dataset.seasonalTheme;
+    };
+  }, [seasonalTheme]);
 
   const [caseIndex, setCaseIndex] = useState(0);
   const [modeState, setModeState] = useState<'hero' | 'case'>('hero');
@@ -1017,7 +1038,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
   ).padStart(2, '0')}`;
 
   return (
-    <div ref={stageRef} className="stage">
+    <div ref={stageRef} className="stage" data-seasonal-theme={seasonalTheme}>
       {/* ===================================================
           PHOTOGRAPHIC SCENE FRAME (1440x810 units)
          =================================================== */}
@@ -1025,12 +1046,15 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         <img
           ref={plateRef}
           className="plate"
-          src={ASSETS.plate}
-          alt="Studio hero stage"
+          src={heroAssets.plate}
+          alt={isTet ? 'DIMINN Tet 2027 studio hero stage' : 'Studio hero stage'}
           decoding="async"
         />
 
-        {/* Giant white gradient wordmark BEHIND cutout */}
+        {/* Layer 1: Background botanical hoa mai branches BEHIND wordmark */}
+        {isTet && <TetWordmarkBackDecor visible={modeState === 'hero'} />}
+
+        {/* Layer 2: Giant wordmark BEHIND cutout */}
         <svg
           ref={wmRef}
           className="wm pre"
@@ -1040,9 +1064,19 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         >
           <defs>
             <linearGradient id="wmGradDesktop" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="50%" stopColor="#f8ece4" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#ead3c1" stopOpacity="0.28" />
+              {isTet ? (
+                <>
+                  <stop offset="0%" stopColor="#F7EFE8" stopOpacity="1" />
+                  <stop offset="52%" stopColor="#F5DFB0" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#C9A45C" stopOpacity="0.34" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset="50%" stopColor="#f8ece4" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#ead3c1" stopOpacity="0.28" />
+                </>
+              )}
             </linearGradient>
           </defs>
           <text
@@ -1060,25 +1094,29 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
           </text>
         </svg>
 
-        {/* Pixel-aligned cutout IN FRONT of wordmark */}
+        {/* Layer 3: Pixel-aligned cutout IN FRONT of wordmark */}
         <img
           ref={cutRef}
           className="cut"
-          src={ASSETS.cut}
+          src={heroAssets.cut}
           alt=""
           aria-hidden="true"
           decoding="async"
         />
 
+        {/* Layer 4: Selective foreground blossoms, red envelopes & drifting petals */}
+        {isTet && <TetWordmarkFrontDecor visible={modeState === 'hero'} />}
+
         {/* Lanyard ID Badge */}
         <div ref={badgeRef} className="badge pre">
-          <img src={ASSETS.badge} alt="Diminn Engineer ID Lanyard" decoding="async" />
+          <img src={SHARED_ASSETS.badge} alt="Diminn Engineer ID Lanyard" decoding="async" />
           <BadgeInnerCard
             avatarUrl={personalInfo.avatarUrl}
             fullName="Le Hoang Duy Minh // Diminn"
             githubUsername={personalInfo.githubUsername}
             email={personalInfo.email}
             focusLabel="DATA ENG"
+            yearLabel={isTet ? '2027' : '2026'}
           />
           <div className="hit" onPointerEnter={handleBadgeHover} />
         </div>
@@ -1092,7 +1130,7 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         <video
           ref={transRef}
           className="trans"
-          src={ASSETS.trans}
+          src={SHARED_ASSETS.trans}
           muted
           playsInline
           preload="auto"
@@ -1103,10 +1141,18 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         <img
           ref={casePlateRef}
           className="caseplate"
-          src={ASSETS.casePlate}
+          src={SHARED_ASSETS.casePlate}
           alt="Portfolio showcase laptop"
           decoding="async"
         />
+
+        {/* Per-project bespoke Vietnamese Tet 2027 scene decorations */}
+        {isTet && (
+          <TetProjectDecor
+            visualType={activeProject.visualType}
+            visible={modeState === 'case'}
+          />
+        )}
 
         {/* Laptop Screen */}
         <div ref={screenRef} className="screen">
@@ -1155,9 +1201,19 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
         >
           <defs>
             <linearGradient id="wmGradMobile" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
-              <stop offset="50%" stopColor="#f8ece4" stopOpacity="0.9" />
-              <stop offset="100%" stopColor="#ead3c1" stopOpacity="0.3" />
+              {isTet ? (
+                <>
+                  <stop offset="0%" stopColor="#F7EFE8" stopOpacity="1" />
+                  <stop offset="52%" stopColor="#F5DFB0" stopOpacity="0.92" />
+                  <stop offset="100%" stopColor="#C9A45C" stopOpacity="0.34" />
+                </>
+              ) : (
+                <>
+                  <stop offset="0%" stopColor="#ffffff" stopOpacity="1" />
+                  <stop offset="50%" stopColor="#f8ece4" stopOpacity="0.9" />
+                  <stop offset="100%" stopColor="#ead3c1" stopOpacity="0.3" />
+                </>
+              )}
             </linearGradient>
           </defs>
           <text
@@ -1181,13 +1237,14 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
 
         <div ref={mBadgeWrapRef} className="m-only m-badge pre" aria-hidden="true">
           <div ref={mBadgeInnerRef} className="badge">
-            <img src={ASSETS.badge} alt="" decoding="async" />
+            <img src={SHARED_ASSETS.badge} alt="" decoding="async" />
             <BadgeInnerCard
               avatarUrl={personalInfo.avatarUrl}
               fullName="Le Hoang Duy Minh // Diminn"
               githubUsername={personalInfo.githubUsername}
               email={personalInfo.email}
               focusLabel="DATA ENG"
+              yearLabel={isTet ? '2027' : '2026'}
             />
           </div>
         </div>
@@ -1231,8 +1288,17 @@ export const ValmonteStage: React.FC<ValmonteStageProps> = ({
 
         {/* Centre Logo in Case Mode */}
         <button type="button" className="center-logo" onClick={toHero}>
-          DIMINN
+          {isTet ? (
+            <>
+              DIMINN <span className="tet-center-edition">· TẾT 2027</span>
+            </>
+          ) : (
+            'DIMINN'
+          )}
         </button>
+
+        {/* Restrained Lunar New Year 2027 Editorial Greeting (Hero Mode only) */}
+        {isTet && <TetGreetingBadge locale={locale} visible={modeState === 'hero'} />}
 
         {/* Scroll Hint (Hero Mode) */}
         <div ref={hintRef} className="hint pre">
