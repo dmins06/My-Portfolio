@@ -1065,6 +1065,354 @@ body.is-case .nav-case.dim {
 }
 
 /* =========================================================
+   TET 2027 SEASONAL EDITION (SCOPED TO tet-2027 THEME ONLY)
+   ========================================================= */
+[data-seasonal-theme='tet-2027'] {
+  --tet-burgundy: #4a0d18;
+  --tet-imperial: #821f2d;
+  --tet-red: #b52a32;
+  --tet-mai: #f5c542;
+  --tet-gold: #c9a45c;
+  --tet-ivory: #f7efe8;
+  --tet-ink: #171313;
+}
+
+.stage[data-seasonal-theme='tet-2027'] .tag {
+  background: var(--tet-ivory);
+  color: var(--tet-ink);
+  box-shadow:
+    inset 0 -2px 0 rgba(201, 164, 92, 0.55),
+    0 calc(3 * var(--n)) 0 rgba(23, 19, 19, 0.2),
+    0 calc(6 * var(--n)) calc(14 * var(--n)) rgba(23, 19, 19, 0.2);
+}
+
+.stage[data-seasonal-theme='tet-2027'] .tag:hover {
+  background: #ffffff;
+  box-shadow:
+    inset 0 -2px 0 var(--tet-gold),
+    0 calc(5 * var(--n)) 0 rgba(23, 19, 19, 0.24),
+    0 calc(10 * var(--n)) calc(18 * var(--n)) rgba(23, 19, 19, 0.22);
+}
+
+.stage[data-seasonal-theme='tet-2027'] .ticket {
+  background: var(--tet-ivory);
+  border: 1px solid rgba(201, 164, 92, 0.45);
+}
+
+.stage[data-seasonal-theme='tet-2027'] .ticket .rows div {
+  border-bottom-color: rgba(130, 31, 45, 0.38);
+}
+
+.stage[data-seasonal-theme='tet-2027'] .desc .case-cta {
+  background: var(--tet-ivory);
+  color: var(--tet-ink);
+  box-shadow:
+    inset 0 -2px 0 var(--tet-gold),
+    0 calc(3 * var(--n)) 0 rgba(23, 19, 19, 0.24);
+}
+
+.tet-center-edition {
+  color: var(--tet-gold);
+  font-weight: 500;
+  letter-spacing: 0.16em;
+  font-size: 0.78em;
+}
+
+/* Layered photographic-space seasonal decorations (1440x810 frame) */
+.tet-layer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tet-layer.is-visible {
+  opacity: 1;
+}
+
+.tet-wm-back {
+  z-index: 2;
+}
+
+.tet-wm-front {
+  z-index: 5;
+}
+
+.tet-branch {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 8px 16px rgba(23, 19, 19, 0.28));
+}
+
+.tet-branch-tl {
+  left: -34px;
+  top: -18px;
+  width: 390px;
+  transform-origin: 0% 18%;
+}
+
+.tet-branch-tr {
+  right: -28px;
+  top: -14px;
+  width: 380px;
+  transform-origin: 100% 16%;
+}
+
+.tet-fg-sprig {
+  position: absolute;
+  left: -18px;
+  top: 132px;
+  width: 215px;
+  transform-origin: 0% 85%;
+  opacity: 0.94;
+  filter: drop-shadow(0 10px 18px rgba(23, 19, 19, 0.3));
+}
+
+.tet-hero-lixi {
+  position: absolute;
+  right: 438px;
+  top: 162px;
+  width: 54px;
+  transform: rotate(11deg);
+  opacity: 0.95;
+}
+
+/* Gentle drifting golden mai petals */
+.tet-petals {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.tet-petal {
+  position: absolute;
+  top: -24px;
+  border-radius: 65% 35% 70% 30% / 55% 45% 55% 45%;
+  background: radial-gradient(circle at 35% 35%, #fce68a 0%, #f5c542 62%, #d8961c 100%);
+  opacity: 0;
+  will-change: transform, opacity;
+  animation: tetPetalDrift 15s linear infinite;
+}
+
+/* Per-project Case Mode seasonal decorations */
+.tet-case-decor {
+  position: absolute;
+  inset: 0;
+  z-index: 7;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tet-case-decor.is-visible {
+  opacity: 1;
+}
+
+.tet-case-item {
+  position: absolute;
+  pointer-events: none;
+  filter: drop-shadow(0 10px 20px rgba(23, 19, 19, 0.32));
+}
+
+/* Restrained Editorial Tet 2027 Greeting */
+.tet-greeting {
+  position: fixed;
+  left: calc(30 * var(--n));
+  bottom: calc(22 * var(--n));
+  z-index: 21;
+  pointer-events: none;
+  padding: calc(10 * var(--n)) calc(14 * var(--n));
+  border-left: 2px solid var(--tet-gold);
+  background: linear-gradient(
+    90deg,
+    rgba(23, 19, 19, 0.62) 0%,
+    rgba(74, 13, 24, 0.42) 72%,
+    rgba(74, 13, 24, 0) 100%
+  );
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  color: var(--tet-ivory);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.tet-greeting.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.tet-greeting-eyebrow {
+  display: flex;
+  align-items: center;
+  gap: calc(7 * var(--n));
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: calc(10.5 * var(--n));
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--tet-gold);
+  text-transform: uppercase;
+}
+
+.tet-greeting-dot {
+  width: calc(6 * var(--n));
+  height: calc(6 * var(--n));
+  border-radius: 50%;
+  background: var(--tet-mai);
+  box-shadow: 0 0 8px rgba(245, 197, 66, 0.65);
+  flex-shrink: 0;
+}
+
+.tet-greeting-tagline {
+  margin-top: calc(3 * var(--n));
+  font-family: 'Inter Tight', sans-serif;
+  font-size: calc(12.5 * var(--n));
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: rgba(247, 239, 232, 0.94);
+}
+
+.tet-greeting-wish {
+  margin-top: calc(2 * var(--n));
+  font-family: 'Caveat Brush', cursive;
+  font-size: calc(16 * var(--n));
+  letter-spacing: 0.03em;
+  color: var(--tet-mai);
+  line-height: 1.1;
+}
+
+/* Subtle Seasonal Motion Keyframes */
+.tet-sway-slow {
+  animation: tetSway 7.5s ease-in-out infinite alternate;
+}
+
+.tet-sway-alt {
+  animation: tetSwayAlt 8.2s ease-in-out infinite alternate;
+}
+
+.tet-sway-gentle {
+  animation: tetSwayGentle 6.4s ease-in-out infinite alternate;
+}
+
+.tet-float-slow {
+  animation: tetFloat 5.4s ease-in-out infinite alternate;
+}
+
+@keyframes tetSway {
+  0% {
+    transform: rotate(-1.4deg);
+  }
+  100% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes tetSwayAlt {
+  0% {
+    transform: rotate(1.5deg);
+  }
+  100% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes tetSwayGentle {
+  0% {
+    transform: rotate(-1.1deg) translateY(0px);
+  }
+  100% {
+    transform: rotate(1.3deg) translateY(3px);
+  }
+}
+
+@keyframes tetFloat {
+  0% {
+    transform: translateY(0px) rotate(9deg);
+  }
+  100% {
+    transform: translateY(-6px) rotate(13deg);
+  }
+}
+
+@keyframes tetPetalDrift {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.72;
+  }
+  55% {
+    transform: translate3d(38px, 420px, 0) rotate(165deg);
+    opacity: 0.62;
+  }
+  88% {
+    opacity: 0.35;
+  }
+  100% {
+    transform: translate3d(-18px, 820px, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+/* Pause ambient seasonal animations during transitions or background tab */
+body.busy .tet-sway-slow,
+body.busy .tet-sway-alt,
+body.busy .tet-sway-gentle,
+body.busy .tet-float-slow,
+body.busy .tet-petal,
+.stage[data-paused='true'] .tet-sway-slow,
+.stage[data-paused='true'] .tet-sway-alt,
+.stage[data-paused='true'] .tet-sway-gentle,
+.stage[data-paused='true'] .tet-float-slow,
+.stage[data-paused='true'] .tet-petal {
+  animation-play-state: paused;
+}
+
+@media (max-width: 820px) {
+  /* Keep mobile clean, lightweight, and visually balanced */
+  .tet-branch-tl,
+  .tet-branch-tr,
+  .tet-fg-sprig,
+  .tet-hero-lixi {
+    display: none;
+  }
+
+  .tet-case-decor .tet-case-item {
+    opacity: 0.85;
+  }
+
+  .tet-greeting {
+    left: 14px;
+    bottom: 64px;
+    padding: 7px 10px;
+    max-width: calc(100vw - 28px);
+  }
+
+  .tet-greeting-eyebrow {
+    font-size: 9.5px;
+    gap: 5px;
+  }
+
+  .tet-greeting-dot {
+    width: 5px;
+    height: 5px;
+  }
+
+  .tet-greeting-tagline {
+    font-size: 11px;
+  }
+
+  .tet-greeting-wish {
+    font-size: 14px;
+  }
+}
+
+/* =========================================================
    REDUCED MOTION
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
