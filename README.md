@@ -41,7 +41,7 @@ Vite hiển thị địa chỉ local trong terminal. Dùng bản production đ�
 - `src/data/portfolioData.ts`, `portfolioDataVi.ts`: nội dung song ngữ Anh/Việt đồng bộ (hồ sơ, 5 dự án, 8 nhóm kỹ năng, 5 mốc kinh nghiệm dự án, chứng chỉ, cuộc thi).
 - `src/i18n/`: ngôn ngữ và nhãn giao diện.
 - `src/index.css`: bố cục desktop/mobile và hiệu ứng.
-- `public/`: ảnh hero, video laptop, avatar, bộ favicon burgundy studio (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) và CV (`Le_Hoang_Duy_Minh_CV.pdf`).
+- `public/`: ảnh hero, video laptop, avatar, bộ favicon **dm Signature** (`favicon.svg`, `favicon.png`, `apple-touch-icon.png`) và CV (`Le_Hoang_Duy_Minh_CV.pdf`). Logo chữ thường nối nét, vàng mai `#F5C542` trên nền burgundy `#4A0D18`, đồng bộ theme Tết 2027. SVG là bản gốc với nét bo tròn co giãn theo `viewBox`, không phụ thuộc font; PNG 64×64 và Apple Touch Icon 180×180 xuất từ cùng SVG. Khi thay icon, tăng phiên bản `?v=` trong `index.html` để tránh cache cũ.
 
 ## Điều khiển
 
